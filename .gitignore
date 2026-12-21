@@ -69,6 +69,8 @@ apps-*/.env.local
 configs/compose.env
 configs/compose.env.local
 configs/*.local.yaml
+configs/api.docker.yaml
+configs/ingest.docker.yaml
 !configs/*.example.yaml
 !configs/*.example.env
 

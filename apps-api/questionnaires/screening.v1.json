@@ -261,46 +261,10 @@
       "required": true
     },
     {
-      "id": "SV2",
-      "section_id": "selbstverletzung",
-      "domain": "self_harm",
-      "label": "Hatten Sie in den letzten 7 Tagen Gedanken daran, sich das Leben zu nehmen?",
-      "type": "choice",
-      "option_set": "yes_no",
-      "required": true
-    },
-    {
       "id": "SV_CURRENT",
       "section_id": "selbstverletzung",
       "domain": "self_harm",
       "label": "Ist Ihre Belastung derzeit manchmal so hoch, dass Sie sich selber verletzen?",
-      "type": "choice",
-      "option_set": "yes_no",
-      "required": true
-    },
-    {
-      "id": "SUICIDE_PAST",
-      "section_id": "selbstverletzung",
-      "domain": "self_harm",
-      "label": "Haben Sie in der Vergangenheit schon einmal darüber nachgedacht, sich das Leben zu nehmen?",
-      "type": "choice",
-      "option_set": "yes_no",
-      "required": true
-    },
-    {
-      "id": "SUICIDE_ATTEMPT",
-      "section_id": "selbstverletzung",
-      "domain": "self_harm",
-      "label": "Haben Sie in der Vergangenheit schon einmal versucht, sich das Leben zu nehmen?",
-      "type": "choice",
-      "option_set": "yes_no",
-      "required": true
-    },
-    {
-      "id": "SUICIDE_CURRENT",
-      "section_id": "selbstverletzung",
-      "domain": "self_harm",
-      "label": "Ist Ihre Belastung derzeit so hoch, dass Sie manchmal darüber nachdenken, sich das Leben zu nehmen?",
       "type": "choice",
       "option_set": "yes_no",
       "required": true

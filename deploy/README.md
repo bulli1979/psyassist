@@ -130,7 +130,7 @@ Für Entra gilt: Die Rolle `PromChat.User` öffnet Chat und Patienten-App. `Prom
 
 Die Speicherorte sind nicht fest verdrahtet. Eine Factory liest `storage.*.strategy` aus der API-Config. Lokal liegen App-Daten unter `/data/db`, Dokumente unter `/data/documents`, Vektoren unter `/data/vectors` und der Graph unter `/data/graph`. In Produktion können dieselben Concerns auf PostgreSQL, S3, Qdrant und Neo4j umgestellt werden.
 
-Unter Docker hängt das Volume `prom_data` als `/data` im API-Container. Beispiele stehen in `configs/api.docker.yaml` und `configs/api.example.yaml`.
+Unter Docker hängt das Volume `prom_data` als `/data` im API-Container. Vorlagen: `configs/api.docker.example.yaml` → lokale `api.docker.yaml` (gitignored); Schema siehe `configs/api.example.yaml`.
 
 ---
 

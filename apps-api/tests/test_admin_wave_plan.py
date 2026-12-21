@@ -19,11 +19,23 @@ def test_get_wave_plan_seeds_into_store(client, auth_headers):
         "ace_d",
         "scl_k9",
         "anamnesebogen",
+        "pds_icd11",
+        "lpfs_bf",
     }
     assert "emi" not in {q["id"] for q in body["questionnaires"]}
     assert "sozio" not in {q["id"] for q in body["questionnaires"]}
     assert all(q["status"] == "active" for q in body["questionnaires"])
     assert body["plan"]["waves"][0]["questionnaire_ids"] == ["jipsi", "screening"]
+    assert set(body["bundle"]) == {"stationaer", "tagesklinik_tk", "ambulant"}
+    assert [w["wave_number"] for w in body["bundle"]["ambulant"]["waves"]] == [1]
+    assert len(body["bundle"]["tagesklinik_tk"]["waves"]) == 6
+
+    ambulant = client.get(
+        "/admin/wave-plan", headers=auth_headers, params={"care_setting": "ambulant"}
+    )
+    assert ambulant.status_code == 200
+    assert ambulant.json()["care_setting"] == "ambulant"
+    assert [w["wave_number"] for w in ambulant.json()["plan"]["waves"]] == [1]
 
     again = client.get("/admin/wave-plan", headers=auth_headers)
     assert again.status_code == 200
@@ -58,6 +70,7 @@ def test_put_wave_plan_and_affects_new_patient(client, auth_headers):
         json=patient_payload(
             age=33,
             sex="m",
+            care_setting="stationaer",
             primary_diagnosis="F41.0",
             admitted_at=datetime(2026, 2, 1, tzinfo=UTC).isoformat(),
         ),

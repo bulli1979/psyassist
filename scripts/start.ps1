@@ -32,14 +32,11 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
+& (Join-Path $PSScriptRoot "ensure-configs.ps1") -Root $Root
+
 $envFile = Join-Path $Root "configs\compose.env"
-$envExample = Join-Path $Root "configs\compose.example.env"
 if (-not (Test-Path $envFile)) {
-    if (-not (Test-Path $envExample)) {
-        throw "Weder configs\compose.env noch configs\compose.example.env gefunden."
-    }
-    Copy-Item $envExample $envFile
-    Write-Host "configs\compose.env aus Beispiel angelegt – Tenant/Client-IDs prüfen (oder AUTH_MODE=dev)." -ForegroundColor Yellow
+    throw "configs\compose.env fehlt — ensure-configs.ps1 sollte sie aus compose.example.env angelegt haben."
 }
 
 $compose = Join-Path $Root "deploy\docker-compose.yml"

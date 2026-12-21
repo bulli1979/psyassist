@@ -1,11 +1,35 @@
 # configs
 
-Dieser Ordner hält geteilte Beispiel- und lokale Konfigurationen. Hier liegt kein Anwendungscode. Secrets gehören nicht ins Repository.
+Geteilte **Example-**Konfigurationen für PsyAssist. Secrets und lokale Anpassungen gehören nicht ins Repository.
 
-`api.example.yaml` und `api.local.example.yaml` beschreiben Storage und Auth-Platzhalter der API. `api.docker.yaml` ist die Variante für Docker Compose. `patient.example.yaml` und `survey.example.yaml` betreffen die jeweiligen Web-Apps. `ingest.example.yaml` und `ingest.docker.yaml` steuern den Ingest-Worker. `compose.example.env` enthält die Compose-Umgebung (Tenant, Client-IDs und ähnliche Werte); lokal kopieren Sie sie nach `compose.env`.
+## Example → lokal (gitignored)
 
-Die Kubernetes-API- und Ingest-Configs liegen bewusst unter `../deploy/kubernetes/` (Kustomize darf nur Dateien unterhalb des Manifest-Baums einbinden). Siehe `../deploy/kubernetes/README.md`.
+| Example (im Repo) | Lokale Datei (nicht committen) | Zweck |
+|-------------------|-------------------------------|--------|
+| `compose.example.env` | `compose.env` | Docker Compose: Auth, URLs, Ollama, DB |
+| `auth.example.env` | (Inhalt in `compose.env`) | Auth-Keys als Referenz |
+| `api.docker.example.yaml` | `api.docker.yaml` | API-Storage/CORS im Compose-Stack |
+| `ingest.docker.example.yaml` | `ingest.docker.yaml` | Ingest-Worker im Compose-Stack |
+| `api.local.example.yaml` | `api.local.yaml` | API ohne Docker (`uvicorn`) |
+| `api.example.yaml` | — | Referenz-Schema Storage/Auth |
+| `patient.example.yaml` | — | Patienten-Web (Build-Zeit) |
+| `survey.example.yaml` | — | Umfrage-Web |
+| `ingest.example.yaml` | — | Ingest-Worker (lokal) |
 
-Dateien wie `*.local.yaml` und `compose.env` sind gitignored. Leiten Sie sie von den `*.example.*`-Vorlagen ab.
+Anlegen (PowerShell im Repo-Root):
 
-Strategien und Auth sind in `../APP_PLAN.md` erklärt. Den Stack starten Sie über `../deploy/README.md`.
+```powershell
+.\scripts\ensure-configs.ps1
+```
+
+`.\scripts\start.ps1` ruft dasselbe automatisch auf, bevor Compose startet.
+
+## Docker starten
+
+```powershell
+.\scripts\start.ps1
+```
+
+Manuell: `compose.env` aus `compose.example.env` kopieren, Tenant/Client-IDs eintragen (oder `AUTH_MODE=dev`). `api.docker.yaml` und `ingest.docker.yaml` aus den jeweiligen `*.example.*`-Dateien ableiten.
+
+Kubernetes-Configs: `../deploy/kubernetes/` (siehe README dort).

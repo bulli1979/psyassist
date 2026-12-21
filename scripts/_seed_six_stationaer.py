@@ -15,7 +15,16 @@ from prom_api.waves.window import wave_window_state
 
 GROUP1 = "c79a9166-87d6-4b1c-91dd-4cfea825fb92"
 NOW = utcnow()
-REPORT_QIDS = {"jipsi", "screening", "ace_d", "ebi", "scl_k9", "opd_sf"}
+REPORT_QIDS = {
+    "jipsi",
+    "screening",
+    "ace_d",
+    "ebi",
+    "scl_k9",
+    "opd_sf",
+    "pds_icd11",
+    "lpfs_bf",
+}
 
 
 def _dt(days_ago: float) -> datetime:
@@ -55,6 +64,8 @@ def fake_answers(qid: str, rng: random.Random) -> dict:
     if qid == "ebi":
         for i, key in enumerate(["EBI1", "EBI2", "EBI3", "EBI4", "EBI5", "EBI6"]):
             out[key] = 28 + i * 9
+    if qid == "screening":
+        out["MEDIEN3"] = "Fortnite und Playstation zocken"
     return out
 
 
@@ -65,11 +76,18 @@ def complete_session(storage, session, answers: dict, when: datetime, patient) -
     session.status = "completed"
     session.completed_at = when
     session.definition_version = definition.version
+    from prom_api.clinic.norms_demographics import (
+        session_norms_inputs,
+        store_respondent_demographics,
+    )
+
+    store_respondent_demographics(session, patient)
+    sex_norms, age_norms = session_norms_inputs(session, patient)
     session.metrics = compute_metrics_for_questionnaire(
         session.questionnaire_id,
         answers,
-        sex=patient.sex,
-        age=patient.age,
+        sex=sex_norms,
+        age=age_norms,
     )
     storage.data.upsert_survey(session)
 

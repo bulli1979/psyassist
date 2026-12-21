@@ -17,8 +17,8 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import Flowable, Paragraph, Spacer
 
-from gi_ps.render.blocks import SuicideBanner, body_style
-from gi_ps.render.report_doc import GiPsReportDoc, suicide_alert_for
+from gi_ps.render.blocks import body_style
+from gi_ps.render.report_doc import GiPsReportDoc
 from gi_ps.render.theme import FONT, FONT_BOLD, INK, MUTED, xml
 
 # Klinik-PDF-Reihenfolge bis Trauma. Keys = gi_ps c01xx aus screening.v1.json 1.3.0.
@@ -133,30 +133,6 @@ _SECTIONS: list[dict[str, Any]] = [
                 "ja",
             ),
             (
-                "c0125",
-                "Haben Sie in der Vergangenheit schon einmal darüber nachgedacht, sich das Leben zu nehmen?",
-                {1: "Ja", 0: "Nein"},
-                "ja",
-            ),
-            (
-                "c0126",
-                "Haben Sie in der Vergangenheit schon einmal versucht, sich das Leben zu nehmen?",
-                {1: "Ja", 0: "Nein"},
-                "ja",
-            ),
-            (
-                "c0127",
-                "Ist Ihre Belastung derzeit so hoch, dass Sie manchmal darüber nachdenken, sich das Leben zu nehmen?",
-                {1: "Ja", 0: "Nein"},
-                "ja",
-            ),
-            (
-                "c0123",
-                "Hatten Sie in den letzten 7 Tagen Gedanken daran, sich das Leben zu nehmen?",
-                {1: "Ja", 0: "Nein"},
-                "ja",
-            ),
-            (
                 "c0128",
                 "Haben Sie sich in der Vergangenheit jemals so wütend gefühlt, dass Sie jemand anderen angegriffen haben?",
                 {1: "Ja", 0: "Nein"},
@@ -242,15 +218,20 @@ _FAINT = Color(0.62, 0.66, 0.70)
 _HEADER_BG = Color(0.93, 0.94, 0.95)
 
 
-def write_screening_pdf(path: Path, survey, timepoint_label: str) -> None:
+def write_screening_pdf(
+    path: Path,
+    survey,
+    timepoint_label: str,
+    *,
+    addiction_free_text: dict[str, Any] | None = None,
+) -> None:
     """Klinisches Screening-Blatt: Abschnitte horizontal, Fragen lesbar umbrochen."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    alert = suicide_alert_for(survey)
     document = GiPsReportDoc(
         path,
         survey.patient_number,
         f"Screening · Messzeitpunkt {timepoint_label}",
-        suicide_alert=alert,
+        suicide_alert=False,
     )
     title = ParagraphStyle(
         "screen-title",
@@ -261,9 +242,6 @@ def write_screening_pdf(path: Path, survey, timepoint_label: str) -> None:
         spaceAfter=2,
     )
     story: list = []
-    if alert:
-        story.append(SuicideBanner(timepoints=[str(timepoint_label)]))
-        story.append(Spacer(1, 4))
     story.append(Paragraph("Screening", title))
     story.append(
         Paragraph(
@@ -273,6 +251,9 @@ def write_screening_pdf(path: Path, survey, timepoint_label: str) -> None:
     )
     story.append(Spacer(1, 4))
     story.append(_ScreeningSheet(survey))
+    if addiction_free_text:
+        story.append(Spacer(1, 6))
+        story.append(_AddictionMatchNote(addiction_free_text))
     document.build(story)
 
 
@@ -367,6 +348,14 @@ class _ScreeningSheet(Flowable):
             block_h = height + stretch
             if kind == "header":
                 _draw_header(canvas, payload, y, block_h, self.width, header_size)
+            elif kind == "note":
+                canvas.setFillColor(_KI_DISCLAIMER_RED)
+                canvas.setFont(FONT_BOLD, 6.6)
+                note_lines = _wrap(canvas, payload, FONT_BOLD, 6.6, self.width)
+                note_y = y - 7
+                for line in note_lines:
+                    canvas.drawString(0, note_y, line)
+                    note_y -= 8
             else:
                 question, answer, hot = payload
                 _draw_row(
@@ -391,6 +380,14 @@ def _layout_blocks(sections: list[dict[str, Any]]) -> list[tuple[str, Any]]:
         blocks.append(("header", section["label"]))
         for question, answer, hot in section["rows"]:
             blocks.append(("row", (question, answer, hot)))
+            if question == "Womit verbringen Sie die meiste Zeit?" and answer not in {"", "—"}:
+                blocks.append(
+                    (
+                        "note",
+                        "Hinweis: Die Hervorhebung dieser Antwort wurde durch KI erstellt "
+                        "und muss durch Fachpersonal überprüft werden.",
+                    )
+                )
     return blocks
 
 
@@ -399,6 +396,10 @@ def _measure(canvas, blocks, q_width, answer_width, font_size, leading, header_s
     for kind, payload in blocks:
         if kind == "header":
             measured.append(((kind, payload), header_size + gap + 4))
+            continue
+        if kind == "note":
+            note_lines = _wrap(canvas, payload, FONT_BOLD, 6.6, q_width + answer_width + 4)
+            measured.append(((kind, payload), len(note_lines) * 8 + gap))
             continue
         question, answer, hot = payload
         font = FONT_BOLD if hot else FONT
@@ -480,6 +481,66 @@ def _wrap(canvas, text: str, font: str, size: float, max_width: float) -> list[s
     if current:
         lines.append(current)
     return lines or ["—"]
+
+
+_HOT_MATCH = Color(0.55, 0.22, 0.18)
+_NOTE_BG = Color(0.97, 0.95, 0.92)
+_KI_DISCLAIMER_RED = Color(0.78, 0.12, 0.10)
+_KI_DISCLAIMER_TEXT = (
+    "Hinweis: Diese Einschätzung wurde durch KI (automatisierte Auswertung) erstellt "
+    "und muss durch Fachpersonal überprüft werden."
+)
+
+
+class _AddictionMatchNote(Flowable):
+    """KI-gestützter Abgleich MEDIEN3 (Hinweis, keine Diagnose)."""
+
+    def __init__(self, payload: dict[str, Any]) -> None:
+        super().__init__()
+        self.payload = payload
+        self.width = 0
+        self.height = 40 * mm
+
+    def wrap(self, availWidth, availHeight):
+        self.width = availWidth
+        return self.width, min(self.height, availHeight)
+
+    def draw(self):
+        canvas = self.canv
+        matches = self.payload.get("matches") or []
+        raw = str(self.payload.get("raw_text") or "").strip()
+        low_only = bool(self.payload.get("low_risk_only"))
+        pad = 3 * mm
+        y0 = self.height - pad
+        canvas.setFillColor(_NOTE_BG)
+        canvas.roundRect(0, 2, self.width, self.height - 4, 3, fill=1, stroke=0)
+        canvas.setFillColor(MUTED)
+        canvas.setFont(FONT_BOLD, 7.2)
+        canvas.drawString(
+            pad,
+            y0 - 8,
+            "Abgleich Medien-Freitext (KI-Einschätzung, kein Diagnosewerkzeug)",
+        )
+        canvas.setFont(FONT, 7.0)
+        canvas.drawString(pad, y0 - 16, f"Patientenantwort: {raw[:200]}{'…' if len(raw) > 200 else ''}")
+        if matches:
+            labels = ", ".join(str(m.get("label_de") or m.get("id") or "") for m in matches)
+            canvas.setFillColor(_HOT_MATCH)
+            canvas.setFont(FONT_BOLD, 7.4)
+            canvas.drawString(pad, y0 - 24, f"Mögliche Bezüge: {labels}")
+        elif low_only:
+            canvas.setFillColor(INK)
+            canvas.drawString(pad, y0 - 24, "Kein suchtspezifischer Treffer (alltägliche Aktivität).")
+        else:
+            canvas.setFillColor(INK)
+            canvas.drawString(pad, y0 - 24, "Kein Treffer im Sucht-/Medien-Katalog.")
+
+        disclaimer_y = y0 - 31
+        canvas.setFillColor(_KI_DISCLAIMER_RED)
+        canvas.setFont(FONT_BOLD, 6.8)
+        max_w = self.width - 2 * pad
+        for i, line in enumerate(_wrap(canvas, _KI_DISCLAIMER_TEXT, FONT_BOLD, 6.8, max_w)):
+            canvas.drawString(pad, disclaimer_y - i * 8, line)
 
 
 def _build_sections(survey) -> list[dict[str, Any]]:

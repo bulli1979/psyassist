@@ -468,6 +468,27 @@
         }
       ]
     },
+    "lpfs_bf_4": {
+      "title": "LPFS-BF Zustimmung (1–4)",
+      "options": [
+        {
+          "value": 1,
+          "label": "trifft überhaupt nicht zu"
+        },
+        {
+          "value": 2,
+          "label": "trifft eher nicht zu"
+        },
+        {
+          "value": 3,
+          "label": "trifft eher zu"
+        },
+        {
+          "value": 4,
+          "label": "trifft genau zu"
+        }
+      ]
+    },
     "opd_sf_agreement": {
       "title": "OPD-SF Zustimmung",
       "options": [

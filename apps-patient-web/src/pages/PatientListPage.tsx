@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { graphFetch } from '../api/graph';
+import { appConfig } from '../config';
 import { EmiMark } from '../components/EmiMark';
 import { Spinner } from '../components/Spinner';
 import { OmegaBadge } from '../components/OmegaBadge';
 import { useAuth } from '../auth/AuthContext';
 import { CARE_LABEL, careRank } from '../careSettings';
-import { downloadMeasurementsCsv, type MeasurementExportRow } from '../exportMeasurements';
 import type { PatientListItem, PatientListStatus } from '../types';
 
 const SEX: Record<string, string> = {
@@ -123,13 +123,26 @@ export function PatientListPage() {
       if (trimmed) {
         params.set('q', trimmed);
       }
-      const data = await graphFetch<{ rows: MeasurementExportRow[] }>(
-        `/measurements?${params.toString()}`,
-        { method: 'GET' },
-        getAccessToken,
+      const headers = new Headers();
+      const token = await getAccessToken();
+      if (token) {
+        headers.set('Authorization', `Bearer ${token}`);
+      }
+      const response = await fetch(
+        `${appConfig.apiBaseUrl.replace(/\/$/, '')}/graph/measurements.xlsx?${params.toString()}`,
+        { method: 'GET', headers },
       );
+      if (!response.ok) {
+        throw new Error((await response.text().catch(() => '')) || 'Export fehlgeschlagen');
+      }
+      const blob = await response.blob();
       const stamp = new Date().toISOString().slice(0, 10);
-      downloadMeasurementsCsv(data.rows ?? [], `messergebnisse-${stamp}.csv`);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `befragungen-${stamp}.xlsx`;
+      link.click();
+      URL.revokeObjectURL(url);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Export fehlgeschlagen');
     } finally {
@@ -192,11 +205,11 @@ export function PatientListPage() {
           className="btn btn-secondary"
           disabled={loading || exporting || visible.length === 0}
           aria-busy={exporting || undefined}
-          title="Gefilterte Liste, ohne Name und Geburtsdatum. Dieselbe Patienten-ID steht je Messzeitpunkt in einer Zeile."
+          title="Excel mit einem Blatt je Messzeitpunkt: alle Fragen und errechneten Werte als Spalten, Patienten anonymisiert."
           onClick={() => void downloadMeasurements()}
         >
           {exporting && <Spinner />}
-          {exporting ? 'Export läuft…' : 'Messergebnisse herunterladen'}
+          {exporting ? 'Export läuft…' : 'Befragungen herunterladen'}
         </button>
         <p className="muted list-summary" role={loading ? 'status' : undefined}>
           {loading && <Spinner />}

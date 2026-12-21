@@ -120,6 +120,12 @@ class PostgresDataStore:
         return SurveySession.model_validate(row[0]) if row else None
 
     def upsert_survey(self, session: SurveySession) -> SurveySession:
+        if session.status == "completed" and (
+            session.respondent_age is None or session.respondent_sex not in ("m", "f")
+        ):
+            from prom_api.clinic.norms_demographics import store_respondent_demographics
+
+            store_respondent_demographics(session, self.get_patient(session.patient_id))
         payload = session.model_dump(mode="json")
         with self._conn() as conn:
             conn.execute(

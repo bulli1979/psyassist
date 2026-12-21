@@ -9,7 +9,7 @@ def test_patient_create_provisions_only_mz1_until_admission(client, auth_headers
     created = client.post(
         "/graph/patients",
         headers=auth_headers,
-        json=patient_payload(sex="f"),
+        json=patient_payload(sex="f", care_setting="stationaer"),
     )
     assert created.status_code == 201
     body = created.json()
@@ -63,6 +63,26 @@ def test_patient_create_provisions_only_mz1_until_admission(client, auth_headers
     assert any(item["status"] == "completed" and item["fillable"] is False for item in again_items)
 
 
+def test_ambulant_keeps_only_mz1_after_admission(client, auth_headers):
+    created = client.post(
+        "/graph/patients",
+        headers=auth_headers,
+        json=patient_payload(sex="f", care_setting="ambulant"),
+    )
+    assert created.status_code == 201
+    body = created.json()
+    assert len(body["waves"]) == 1
+    assert body["waves"][0]["description"] == "Ambulante Aufnahmebefragung."
+
+    patched = client.patch(
+        f"/graph/patients/{body['id']}",
+        headers=auth_headers,
+        json={"admitted_at": datetime(2026, 1, 15, tzinfo=UTC).isoformat()},
+    )
+    assert patched.status_code == 200
+    assert [w["wave_number"] for w in patched.json()["waves"]] == [1]
+
+
 def test_unknown_access_code(client):
     r = client.post("/survey/access", json={"code": "ZZZZZZZZZZ"})
     assert r.status_code == 404
@@ -74,6 +94,7 @@ def test_future_wave_not_released_until_valid_from(client, auth_headers):
         "/graph/patients",
         headers=auth_headers,
         json=patient_payload(
+            care_setting="stationaer",
             admitted_at=datetime.now(UTC).isoformat(),
         ),
     )

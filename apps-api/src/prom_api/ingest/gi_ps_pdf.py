@@ -72,6 +72,7 @@ def load_gi_ps() -> types.SimpleNamespace:
     _register_fonts(sys.modules["gi_ps.render.theme"])
     for name in _AFTER_FONTS:
         _load(name, root)
+    _disable_suicide_gi_ps()
     return types.SimpleNamespace(
         items=sys.modules["gi_ps.catalog"].ITEMS,
         surveys_from_records=sys.modules["gi_ps.models"].surveys_from_records,
@@ -134,6 +135,25 @@ def _records(rows: list[dict[str, Any]], items: Any) -> list[dict[str, Any]]:
             }
         )
     return records
+
+
+def _disable_suicide_gi_ps() -> None:
+    """Zusammenfassung und Legacy-Bytecode: keine Suizid-Kopfzeile/-Auswertung."""
+    import gi_ps.clinical as clinical
+    import gi_ps.render.report_doc as report_doc
+
+    report_doc.suicide_alert_for = lambda _survey: False  # type: ignore[attr-defined]
+
+    def _empty_suicide_record(_surveys):  # noqa: ANN001
+        return {
+            "frage": "",
+            "gi_ps_item": 55,
+            "excel_spalte": 0,
+            "ja_bei": [],
+            "antworten": [],
+        }
+
+    clinical.suicide_record = _empty_suicide_record  # type: ignore[attr-defined]
 
 
 def _register_fonts(theme: Any) -> None:

@@ -50,7 +50,6 @@ def test_map_promis_and_screening_keys():
     assert mapped[screening_to_gi_ps()["TRAUMA1"]] == 0
     codes = screening_to_gi_ps()
     assert codes["SV1"] == "c0122"
-    assert codes["SV2"] == "c0123"
     assert codes["DROGEN1"] == "c0131"
     assert codes["MEDIEN1"] == "c0135"
     assert codes["MEDIK_OPIATE"] == "c0138"
@@ -142,8 +141,8 @@ def test_generate_reports_after_jipsi_and_screening(tmp_path):
 
     result = generate_reports_after_session(storage, jipsi.uuid)
     assert result["status"] == "ok"
-    assert "befragung-mz-1.pdf" in result["files"]
-    assert "screening-mz-1.pdf" in result["files"]
+    assert "befragung-mz-B1-MZ1.pdf" in result["files"]
+    assert "screening-mz-B1-MZ1.pdf" in result["files"]
     assert "zusammenfassung.pdf" in result["files"]
 
     refreshed = storage.data.get_patient(patient.id)
@@ -159,3 +158,116 @@ def test_generate_reports_after_jipsi_and_screening(tmp_path):
     status_pdf = storage.documents.get(slot["gesundheitsstatus"])
     assert status_pdf is not None
     assert _pdf_pages(status_pdf) == 1
+
+
+def _pdf_text_by_page(payload: bytes) -> list[str]:
+    import io
+
+    from pypdf import PdfReader
+
+    return [(page.extract_text() or "") for page in PdfReader(io.BytesIO(payload)).pages]
+
+
+@pytest.mark.skipif(
+    __import__("sys").version_info < (3, 13),
+    reason="gi_ps-Berichte brauchen Python 3.13",
+)
+def test_screening_pdf_marks_media_highlight_as_ai_assessment(tmp_path):
+    storage = _bundle(tmp_path)
+    patient = Patient(
+        patient_number="1008",
+        care_setting="stationaer",
+        primary_diagnosis="F32.1",
+        age=37,
+        sex="f",
+    )
+    storage.data.upsert_patient(patient)
+    now = utcnow()
+    wave = MeasurementWave(
+        patient_id=patient.id,
+        wave_number=1,
+        label="vor Aufnahme",
+        access_code="ABCDEFGHJK",
+        questionnaire_ids=["screening"],
+        valid_from=now - timedelta(days=1),
+        valid_until=now + timedelta(days=3),
+    )
+    storage.data.upsert_wave(wave)
+    screening = SurveySession(
+        patient_id=patient.id,
+        wave_id=wave.id,
+        questionnaire_id="screening",
+        status="completed",
+        answers={"MEDIEN3": "Fortnite und Playstation zocken", "ALK1": 0},
+        metrics={
+            "addiction_free_text": {
+                "item_id": "MEDIEN3",
+                "raw_text": "Fortnite und Playstation zocken",
+                "matches": [{"id": "gaming", "label_de": "Computerspiele / Gaming"}],
+            }
+        },
+        completed_at=now,
+    )
+    storage.data.upsert_survey(screening)
+    wave.session_uuids = [screening.uuid]
+    storage.data.upsert_wave(wave)
+
+    result = generate_reports_after_session(storage, screening.uuid)
+    assert result["status"] == "ok"
+    refreshed = storage.data.get_patient(patient.id)
+    assert refreshed is not None
+    slot = (refreshed.profile.get("reports") or [])[0]
+    pages = _pdf_text_by_page(storage.documents.get(slot["screening"]))
+
+    first_page = " ".join(pages[0].split())
+    question = first_page.index("Womit verbringen Sie die meiste Zeit?")
+    answer = first_page.index("Fortnite und Playstation zocken", question)
+    notice = first_page.index(
+        "Hinweis: Die Hervorhebung dieser Antwort wurde durch KI erstellt "
+        "und muss durch Fachpersonal überprüft werden."
+    )
+    assert question < answer < notice
+
+    whole = " ".join("\n".join(pages).split())
+    assert (
+        "Hinweis: Diese Einschätzung wurde durch KI (automatisierte Auswertung) erstellt "
+        "und muss durch Fachpersonal überprüft werden."
+    ) in whole
+
+
+@pytest.mark.skipif(
+    __import__("sys").version_info < (3, 13),
+    reason="gi_ps-Berichte brauchen Python 3.13",
+)
+def test_screening_pdf_without_media_answer_has_no_highlight_notice(tmp_path):
+    storage = _bundle(tmp_path)
+    patient = Patient(patient_number="1009", care_setting="stationaer", age=30, sex="m")
+    storage.data.upsert_patient(patient)
+    now = utcnow()
+    wave = MeasurementWave(
+        patient_id=patient.id,
+        wave_number=1,
+        access_code="ABCDEFGHJL",
+        questionnaire_ids=["screening"],
+        valid_from=now - timedelta(days=1),
+        valid_until=now + timedelta(days=3),
+    )
+    storage.data.upsert_wave(wave)
+    screening = SurveySession(
+        patient_id=patient.id,
+        wave_id=wave.id,
+        questionnaire_id="screening",
+        status="completed",
+        answers={"ALK1": 0},
+        completed_at=now,
+    )
+    storage.data.upsert_survey(screening)
+    wave.session_uuids = [screening.uuid]
+    storage.data.upsert_wave(wave)
+
+    generate_reports_after_session(storage, screening.uuid)
+    refreshed = storage.data.get_patient(patient.id)
+    assert refreshed is not None
+    slot = (refreshed.profile.get("reports") or [])[0]
+    text = "\n".join(_pdf_text_by_page(storage.documents.get(slot["screening"])))
+    assert "Hervorhebung dieser Antwort wurde durch KI" not in text

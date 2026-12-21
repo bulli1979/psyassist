@@ -6,6 +6,8 @@ import type { SurveySession } from '../types';
 import { rememberWaveCode } from '../waveCode';
 import { SurveyLayout } from '../components/SurveyLayout';
 import { LoadingStatus, Spinner } from '../components/Spinner';
+import { AddictionFreeTextPanel } from '../components/AddictionFreeTextPanel';
+import type { AddictionFreeText } from '../lib/addictionFreeText';
 
 function isYesNo(options: { label: string }[]) {
   if (options.length !== 2) {
@@ -53,6 +55,7 @@ export function SurveySessionPage() {
   const [pendingNav, setPendingNav] = useState<'forward' | 'back' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
+  const [addictionFreeText, setAddictionFreeText] = useState<AddictionFreeText | null>(null);
   const [linkInvalid, setLinkInvalid] = useState(false);
   const answersRef = useRef(answers);
   const indexRef = useRef(0);
@@ -61,6 +64,7 @@ export function SurveySessionPage() {
   const tail = useRef(Promise.resolve());
   const savingRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [medienPreview, setMedienPreview] = useState<AddictionFreeText | null>(null);
 
   useEffect(() => {
     if (returnCode) {
@@ -115,6 +119,28 @@ export function SurveySessionPage() {
   useEffect(() => {
     void loadSession();
   }, [loadSession]);
+
+  useEffect(() => {
+    if (session?.questionnaire_id !== 'screening' || current?.id !== 'MEDIEN3') {
+      setMedienPreview(null);
+      return;
+    }
+    const raw = answers.MEDIEN3;
+    const text = raw === undefined || raw === null ? '' : String(raw).trim();
+    if (text.length < 3) {
+      setMedienPreview(null);
+      return;
+    }
+    const handle = window.setTimeout(() => {
+      void apiFetch<AddictionFreeText>('/survey/addiction-match', {
+        method: 'POST',
+        body: JSON.stringify({ text }),
+      })
+        .then((data) => setMedienPreview(data))
+        .catch(() => setMedienPreview(null));
+    }, 450);
+    return () => window.clearTimeout(handle);
+  }, [answers, current?.id, session?.questionnaire_id]);
 
   useEffect(() => {
     const node = scrollRef.current;
@@ -201,13 +227,16 @@ export function SurveySessionPage() {
         if (flight.current !== ticket) {
           return;
         }
-        await apiFetch(`/survey/sessions/${uuid}/complete`, {
+        const completeBody = await apiFetch<{
+          addiction_free_text?: AddictionFreeText;
+        }>(`/survey/sessions/${uuid}/complete`, {
           method: 'POST',
           body: JSON.stringify({}),
         });
         if (flight.current !== ticket) {
           return;
         }
+        setAddictionFreeText(completeBody.addiction_free_text ?? null);
         setFinished(true);
         setSession((s) => (s ? { ...s, status: 'completed' } : s));
       } else {
@@ -353,6 +382,9 @@ export function SurveySessionPage() {
         <div className="survey-screen">
           <h1>Vielen Dank</h1>
           <p className="muted">Ihre Antworten wurden übermittelt.</p>
+          {session?.questionnaire_id === 'screening' ? (
+            <AddictionFreeTextPanel data={addictionFreeText} />
+          ) : null}
           {returnCode ? (
             <Link className="btn btn-primary" to="/meine">
               Weitere Fragebögen
@@ -477,6 +509,10 @@ export function SurveySessionPage() {
             autoComplete="off"
             onChange={(event) => onField(event.target.value)}
           />
+        ) : null}
+
+        {session?.questionnaire_id === 'screening' && current.id === 'MEDIEN3' ? (
+          <AddictionFreeTextPanel data={medienPreview} />
         ) : null}
 
         {error && <p className="error-text">{error}</p>}

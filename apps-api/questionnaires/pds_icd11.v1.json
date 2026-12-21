@@ -1,0 +1,432 @@
+{
+  "id": "pds_icd11",
+  "version": "1.0.0",
+  "title": "PDS-ICD-11 – Schweregrad Persönlichkeitsstörung (ICD-11)",
+  "short_title": "PDS-ICD-11",
+  "locale": "de-DE",
+  "status": "active",
+  "description": "14 Items zur ICD-11-Persönlichkeitsfunktion. Items 1–10: 5-stufig (Punkte 2-1-0-1-2); Items 11–14: 4-stufig (0–3). Summe 0–32. Quelle: Bach et al., PDS-ICD-11 (deutsch).",
+  "source_files": [
+    "pds-icd-11-german.pdf"
+  ],
+  "scoring": {
+    "type": "pds_icd11_sum",
+    "sum_score": {
+      "min": 0,
+      "max": 32
+    }
+  },
+  "sections": [
+    {
+      "id": "pds",
+      "title": "PDS-ICD-11",
+      "description": "Bitte wählen Sie für jeden Bereich die Aussage, die Sie im Allgemeinen am besten beschreibt."
+    }
+  ],
+  "items": [
+    {
+      "id": "PDS01",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "1. Identität: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich weiß oft nicht, wer ich bin, besonders in Gesellschaft anderer Menschen."
+        },
+        {
+          "value": 1,
+          "label": "Ich bin manchmal verwirrt darüber, wer ich bin, besonders in Gesellschaft anderer Menschen."
+        },
+        {
+          "value": 2,
+          "label": "Ich habe ein stabiles Bild von mir selbst."
+        },
+        {
+          "value": 3,
+          "label": "Mein Selbstbild ist insgesamt zu starr und einseitig (z.B. in Bezug auf die Arbeit oder eine andere Person)."
+        },
+        {
+          "value": 4,
+          "label": "Mein Selbstbild ist viel zu einseitig und lässt sich nicht verändern, egal was passiert."
+        }
+      ]
+    },
+    {
+      "id": "PDS02",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "2. Selbstwert: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Die meiste Zeit fühle ich mich wertlos, was sich auf meine Beziehungen zu anderen Menschen auswirkt."
+        },
+        {
+          "value": 1,
+          "label": "Es fällt mir oft schwer, mich selbst zu mögen, was sich manchmal auf meine Beziehungen zu anderen Menschen auswirkt."
+        },
+        {
+          "value": 2,
+          "label": "Ich bin normalerweise zufrieden damit, wie ich bin."
+        },
+        {
+          "value": 3,
+          "label": "Ich habe oft das Gefühl, besser zu sein als andere, was sich auf meine Beziehungen zu anderen Menschen auswirkt."
+        },
+        {
+          "value": 4,
+          "label": "Ich fühle mich anderen überlegen, was sich auf meine Beziehungen zu anderen Menschen auswirkt."
+        }
+      ]
+    },
+    {
+      "id": "PDS03",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "3. Selbstwahrnehmung: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich habe keine Stärken."
+        },
+        {
+          "value": 1,
+          "label": "Ich habe wenige Stärken."
+        },
+        {
+          "value": 2,
+          "label": "Ich kann meine Stärken und Schwächen gut einschätzen."
+        },
+        {
+          "value": 3,
+          "label": "Ich habe nur wenige Schwächen oder Unzulänglichkeiten."
+        },
+        {
+          "value": 4,
+          "label": "Ich habe keine Schwächen oder Unzulänglichkeiten."
+        }
+      ]
+    },
+    {
+      "id": "PDS04",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "4. Ziele: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich bin kaum in der Lage, mir Ziele zu setzen und sie zu verfolgen."
+        },
+        {
+          "value": 1,
+          "label": "Es fällt mir manchmal schwer, mir Ziele zu setzen und sie zu verfolgen."
+        },
+        {
+          "value": 2,
+          "label": "Ich habe kein Problem damit, mir realistische Ziele zu setzen und sie zu verfolgen."
+        },
+        {
+          "value": 3,
+          "label": "Es fällt mir manchmal schwer, meine Ziele zu ändern, selbst wenn sie zu schwer zu erreichen sind."
+        },
+        {
+          "value": 4,
+          "label": "Es fällt mir regelmäßig schwer, meine Ziele zu ändern, selbst wenn sie fast unmöglich zu erreichen sind."
+        }
+      ]
+    },
+    {
+      "id": "PDS05",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "5. Interesse an Beziehungen: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich habe kein Interesse daran, mit anderen Menschen Zeit zu verbringen, und tue alles, um andere zu meiden."
+        },
+        {
+          "value": 1,
+          "label": "Ich habe wenig Interesse daran, mit anderen Menschen Zeit zu verbringen und meide sie deshalb."
+        },
+        {
+          "value": 2,
+          "label": "Ich habe ein gutes Gleichgewicht zwischen dem Alleinsein und dem Zusammensein mit anderen."
+        },
+        {
+          "value": 3,
+          "label": "Ich fühle mich manchmal schlecht, wenn ich nicht mit anderen zusammen bin."
+        },
+        {
+          "value": 4,
+          "label": "Ich fühle mich oft schlecht, wenn ich nicht mit anderen zusammen bin."
+        }
+      ]
+    },
+    {
+      "id": "PDS06",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "6. Perspektivübernahme: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich denke nie über die Gedanken und Gefühle anderer Menschen nach."
+        },
+        {
+          "value": 1,
+          "label": "Ich denke oft nicht über die Gedanken und Gefühle anderer Menschen nach."
+        },
+        {
+          "value": 2,
+          "label": "Ich kann mich gut in die Gedanken und Gefühle anderer Menschen hineinversetzen."
+        },
+        {
+          "value": 3,
+          "label": "Ich denke oft zu viel darüber nach, wie andere denken und fühlen."
+        },
+        {
+          "value": 4,
+          "label": "Ich denke immer zu viel darüber nach, wie andere denken und fühlen."
+        }
+      ]
+    },
+    {
+      "id": "PDS07",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "7. Gegenseitigkeit in Beziehungen: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Andere Menschen beschweren sich immer darüber, dass ich in Beziehungen zu egoistisch bin."
+        },
+        {
+          "value": 1,
+          "label": "Andere Menschen haben sich manchmal darüber beschwert, dass ich in Beziehungen zu egoistisch bin."
+        },
+        {
+          "value": 2,
+          "label": "Ich kann enge und für beide Seiten befriedigende Beziehungen aufbauen und aufrechterhalten."
+        },
+        {
+          "value": 3,
+          "label": "Ich bin manchmal nicht in der Lage, Beziehungen zu beenden, selbst wenn sie schädlich für mich sind."
+        },
+        {
+          "value": 4,
+          "label": "Ich bin kaum in der Lage, Beziehungen zu beenden, selbst wenn sie schädlich für mich sind."
+        }
+      ]
+    },
+    {
+      "id": "PDS08",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "8. Umgang mit Meinungsverschiedenheiten: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich gerate oft mit anderen Menschen in Meinungsverschiedenheiten, die zu ernsthaften Beziehungsproblemen führen."
+        },
+        {
+          "value": 1,
+          "label": "Ich gerate manchmal mit anderen Menschen in Meinungsverschiedenheiten, die zu Beziehungsproblemen führen."
+        },
+        {
+          "value": 2,
+          "label": "Ich kann mit Meinungsverschiedenheiten in Beziehungen auf kooperative Weise umgehen."
+        },
+        {
+          "value": 3,
+          "label": "Ich vermeide oft Meinungsverschiedenheiten, indem ich anderen nachgebe, auch wenn es für mich von Nachteil ist."
+        },
+        {
+          "value": 4,
+          "label": "Ich vermeide Meinungsverschiedenheiten und Konflikte mit anderen um jeden Preis."
+        }
+      ]
+    },
+    {
+      "id": "PDS09",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "9. Gefühlskontrolle und -ausdruck: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich kann meine Gefühle oft nicht kontrollieren, was zu ernsthaften Problemen mit anderen führt."
+        },
+        {
+          "value": 1,
+          "label": "Ich habe manchmal Schwierigkeiten, meine Gefühle zu kontrollieren, was zu gewissen Problemen mit anderen führt."
+        },
+        {
+          "value": 2,
+          "label": "Ich bin im Allgemeinen in der Lage, meine Gefühle zu kontrollieren und auf angemessene Weise auszudrücken."
+        },
+        {
+          "value": 3,
+          "label": "Andere Menschen beschweren sich manchmal darüber, dass ich keine Gefühle zeige."
+        },
+        {
+          "value": 4,
+          "label": "Andere Menschen beschweren sich oft darüber, dass ich überhaupt keine Gefühle zeige."
+        }
+      ]
+    },
+    {
+      "id": "PDS10",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "10. Verhaltenskontrolle: Bitte wählen Sie die Aussage, die Sie im Allgemeinen am besten beschreibt.",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich handle oft so unüberlegt oder impulsiv, dass es zu ernsthaften Problemen führt."
+        },
+        {
+          "value": 1,
+          "label": "Ich handle manchmal aus einem Impuls heraus, ohne die Konsequenzen zu bedenken, was zu Problemen führt."
+        },
+        {
+          "value": 2,
+          "label": "Ich bin im Allgemeinen in der Lage, spontan zu sein und gleichzeitig mein Verhalten auf angemessene Weise zu kontrollieren."
+        },
+        {
+          "value": 3,
+          "label": "Ich bin manchmal so kontrolliert in meinem Verhalten, dass ich nicht so viel vom Leben habe wie andere."
+        },
+        {
+          "value": 4,
+          "label": "Ich bin oft so überkontrolliert in meinem Verhalten, dass ich kaum etwas vom Leben habe."
+        }
+      ]
+    },
+    {
+      "id": "PDS11",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "11. Realitätserleben bei Stress",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Mein Erleben von Situationen ist in der Regel richtig, selbst wenn ich mich gestresst fühle."
+        },
+        {
+          "value": 1,
+          "label": "Mein Erleben von Situationen ist etwas verzerrt, wenn ich mich gestresst fühle (z.B. das Schlimmste erwarten; sich abgelehnt fühlen, wenn andere einen kritisieren)."
+        },
+        {
+          "value": 2,
+          "label": "Ich verliere manchmal den Bezug zur Realität, wenn ich mich gestresst fühle (z.B. misstrauisch sein; sich von der Realität abgekoppelt fühlen; Dinge um sich herum wie im Traum erleben)."
+        },
+        {
+          "value": 3,
+          "label": "Ich verliere oft den Bezug zur Realität, wenn ich mich gestresst fühle (z.B. extremes Misstrauen; Dinge sehen oder hören, die andere Menschen nicht wahrnehmen können; außerkörperliche Erfahrungen machen)."
+        }
+      ]
+    },
+    {
+      "id": "PDS12",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "12. Selbstverletzendes Verhalten",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich verletze mich nie selbst."
+        },
+        {
+          "value": 1,
+          "label": "Ich verletze mich in seltenen Fällen selbst."
+        },
+        {
+          "value": 2,
+          "label": "Ich verletze mich zeitweise selbst."
+        },
+        {
+          "value": 3,
+          "label": "Ich verletze mich oft selbst."
+        }
+      ]
+    },
+    {
+      "id": "PDS13",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "13. Schädigendes Verhalten gegenüber anderen (absichtlich oder unabsichtlich)",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Ich füge anderen nie Schaden zu."
+        },
+        {
+          "value": 1,
+          "label": "Ich füge anderen in seltenen Fällen Schaden zu."
+        },
+        {
+          "value": 2,
+          "label": "Ich füge anderen zeitweise Schaden zu."
+        },
+        {
+          "value": 3,
+          "label": "Ich füge anderen oft Schaden zu."
+        }
+      ]
+    },
+    {
+      "id": "PDS14",
+      "section_id": "pds",
+      "domain": "personality_icd11",
+      "label": "Wenn Sie über Ihre Antworten auf die vorherigen Fragen nachdenken, wie sehr führen diese Merkmale zu Problemen in wichtigen Bereichen Ihres Lebens (z.B. persönlich, familiär, sozial, schulisch, beruflich)?",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittelmäßig"
+        },
+        {
+          "value": 3,
+          "label": "Sehr stark"
+        }
+      ]
+    }
+  ]
+}

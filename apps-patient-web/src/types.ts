@@ -28,6 +28,8 @@ export interface WaveReports {
   ebi?: string;
   scl_k9?: string;
   opd_sf?: string;
+  pds_icd11?: string;
+  lpfs_bf?: string;
 }
 
 export interface Patient {
@@ -106,6 +108,13 @@ export interface SurveySessionSummary {
   questionnaire_id?: string | null;
   wave_id?: string | null;
   answers?: Record<string, unknown>;
-  metrics?: { scores?: Record<string, number | string | null> };
+  metrics?: {
+    scores?: Record<string, number | string | null>;
+    addiction_free_text?: {
+      raw_text?: string;
+      matches?: { id: string; label_de: string; kind?: string }[];
+      low_risk_only?: boolean;
+    };
+  };
   completed_at?: string | null;
 }

@@ -1,5 +1,6 @@
 import type { Patient, PatientWaveSummary, SurveySessionSummary, WaveReports } from '../types';
 import { Spinner } from '../components/Spinner';
+import { formatAddictionCell, pickScreeningAddiction } from '../lib/addictionFreeText';
 
 const SCALES: { id: string; label: string }[] = [
   { id: 'funktion', label: 'Körperliche Funktion' },
@@ -29,7 +30,15 @@ const EXTRA_ROWS: {
     scoreKey: 'scl_percentile',
   },
   { id: 'opd', label: 'OPD-SF Summe', questionnaireId: 'opd_sf', scoreKey: 'opd_sf_sum' },
+  { id: 'pds', label: 'PDS-ICD-11 Summe', questionnaireId: 'pds_icd11', scoreKey: 'pds_sum' },
+  { id: 'lpfs', label: 'LPFS-BF Summe', questionnaireId: 'lpfs_bf', scoreKey: 'lpfs_sum' },
 ];
+
+const SCREENING_ADDICTION_ROW = {
+  id: 'medien_abgleich',
+  label: 'Screening · Medien-Freitext (Abgleich)',
+  questionnaireId: 'screening',
+} as const;
 
 const SEX: Record<string, string> = { m: 'männlich', f: 'weiblich', d: 'divers', u: 'unbekannt' };
 
@@ -247,6 +256,30 @@ export function ClinicalDetail({
                     })}
                   </tr>
                 ))}
+                <tr>
+                  <th>{SCREENING_ADDICTION_ROW.label}</th>
+                  {waveGroups.map((group) => {
+                    const block = pickScreeningAddiction(group.sessions);
+                    const cell = formatAddictionCell(block);
+                    const quote = block?.raw_text?.trim();
+                    return (
+                      <td key={group.wave || group.sessions[0].uuid}>
+                        <div className={block?.matches?.length ? 'addiction-hit' : undefined}>{cell}</div>
+                        {quote ? (
+                          <p className="addiction-quote muted" title={quote}>
+                            {quote.length > 72 ? `${quote.slice(0, 72)}…` : quote}
+                          </p>
+                        ) : null}
+                        {block ? (
+                          <p className="addiction-ki-note">
+                            Hinweis: Die Hervorhebung wurde durch KI erstellt und muss durch
+                            Fachpersonal überprüft werden.
+                          </p>
+                        ) : null}
+                      </td>
+                    );
+                  })}
+                </tr>
               </tbody>
             </table>
           </div>
@@ -290,6 +323,7 @@ export function ClinicalDetail({
                     </li>
                   ))}
                 </ul>
+                <ScreeningAddictionDetail sessions={group.sessions} />
                 <ReportLinks
                   patientId={patient.id}
                   report={reportFor(group.wave)}
@@ -353,6 +387,33 @@ function groupByWave(sessions: SurveySessionSummary[], waves: PatientWaveSummary
   return groups.sort((a, b) => waveSort(a.wave) - waveSort(b.wave));
 }
 
+function ScreeningAddictionDetail({ sessions }: { sessions: SurveySessionSummary[] }) {
+  const block = pickScreeningAddiction(sessions);
+  if (!block?.raw_text?.trim()) {
+    return null;
+  }
+  const matches = block.matches ?? [];
+  return (
+    <div className="screening-addiction-card">
+      <strong>Medien-Freitext (MEDIEN3)</strong>
+      <p className="muted">„{block.raw_text.trim()}“</p>
+      {matches.length > 0 ? (
+        <ul className="addiction-match-list">
+          {matches.map((m) => (
+            <li key={m.id}>{m.label_de}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="muted">Kein Treffer im Sucht-/Medien-Katalog (Hinweis, keine Diagnose).</p>
+      )}
+      <p className="addiction-ki-note">
+        Hinweis: Diese Einschätzung wurde durch KI (automatisierte Auswertung) erstellt und muss
+        durch Fachpersonal überprüft werden.
+      </p>
+    </div>
+  );
+}
+
 function ReportLinks({
   patientId,
   report,
@@ -379,6 +440,8 @@ function ReportLinks({
       { key: report.ebi, label: 'EBI' },
       { key: report.scl_k9, label: 'SCL-K-9' },
       { key: report.opd_sf, label: 'OPD-SF' },
+      { key: report.pds_icd11, label: 'PDS-ICD-11' },
+      { key: report.lpfs_bf, label: 'LPFS-BF' },
     ] as { key: string | undefined; label: string }[]
   ).filter((item): item is { key: string; label: string } => Boolean(item.key));
   if (links.length === 0) {

@@ -73,6 +73,39 @@ def test_survey_flow_save_and_complete_no_metrics_for_filler(client, auth_header
     assert get_done.status_code == 410
 
 
+def test_screening_complete_returns_addiction_free_text(client, auth_headers):
+    p = client.post(
+        "/graph/patients",
+        headers=auth_headers,
+        json=patient_payload(age=30, sex="d", primary_diagnosis="K51.9"),
+    ).json()
+    s = client.post(
+        f"/graph/patients/{p['id']}/survey-sessions",
+        headers=auth_headers,
+        params={"questionnaire": "screening"},
+    ).json()
+    uuid = s["uuid"]
+    client.post(
+        f"/survey/sessions/{uuid}/answers",
+        json={"answers": {"MEDIEN3": "Fortnite und Playstation zocken"}, "progress_index": 0},
+    )
+    done = client.post(f"/survey/sessions/{uuid}/complete", json={})
+    assert done.status_code == 200
+    body = done.json()
+    assert "metrics" not in body
+    block = body.get("addiction_free_text")
+    assert block is not None
+    match_ids = [m["id"] for m in block.get("matches") or []]
+    assert "gaming" in match_ids
+
+
+def test_addiction_match_preview_public(client):
+    r = client.post("/survey/addiction-match", json={"text": "Casino und Spielautomaten"})
+    assert r.status_code == 200
+    ids = [m["id"] for m in r.json().get("matches") or []]
+    assert "gambling" in ids
+
+
 def test_survey_missing_session(client):
     r = client.get("/survey/sessions/00000000-0000-0000-0000-000000000001")
     assert r.status_code == 404

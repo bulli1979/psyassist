@@ -37,15 +37,61 @@ def promis_to_gi_ps() -> dict[str, str]:
     return out
 
 
+_SCREENING_GI_PS_STABLE: dict[str, str] = {
+    "ESS1": "c0100",
+    "ESS2": "c0101",
+    "ESS3": "c0102",
+    "TRAUMA1": "c0103",
+    "TRAUMA2": "c0104",
+    "TRAUMA_VIOLENCE": "c0105",
+    "TRAUMA_JOB": "c0106",
+    "TRAUMA_WAR": "c0107",
+    "TRAUMA_CAPTIVITY": "c0108",
+    "ALK1": "c0109",
+    "ALK2": "c0110",
+    "ALK3": "c0111",
+    "ALK4": "c0112",
+    "ALK5": "c0113",
+    "NIKOTIN1": "c0114",
+    "NIKOTIN2": "c0115",
+    "NIKOTIN3": "c0116",
+    "NIKOTIN4": "c0117",
+    "NIKOTIN5": "c0118",
+    "NIKOTIN6": "c0119",
+    "NIKOTIN7": "c0120",
+    "NIKOTIN8": "c0121",
+    "SV1": "c0122",
+    "SV_CURRENT": "c0124",
+    "ANGER_ATTACK": "c0128",
+    "HURT_OTHERS": "c0129",
+    "CONVICTION": "c0130",
+    "DROGEN1": "c0131",
+    "Sucht1": "c0132",
+    "SEX2": "c0133",
+    "SEX3": "c0134",
+    "MEDIEN1": "c0135",
+    "MEDIEN2": "c0136",
+    "MEDIEN3": "c0137",
+    "MEDIK_OPIATE": "c0138",
+    "MEDIK_BENZO": "c0139",
+}
+
+
 @lru_cache(maxsize=1)
 def screening_to_gi_ps() -> dict[str, str]:
-    """Screening-Item-IDs in Definitionsreihenfolge → c0100…"""
-    items = load_questionnaire("screening").items
+    """Screening-Item-ID → gi_ps-Key (fest, unabhängig von Fragebogen-Reihenfolge)."""
     out: dict[str, str] = {}
-    for index, item in enumerate(items):
-        key = f"c0{100 + index:03d}"
+    for item_id, key in _SCREENING_GI_PS_STABLE.items():
+        out[item_id] = key
+        out[normalize_answer_key(item_id)] = key
+    q_index = 0
+    for item in load_questionnaire("screening").items:
+        if not item.id.startswith("Q13_"):
+            continue
+        key = f"c0{140 + q_index:03d}"
         out[item.id] = key
         out[normalize_answer_key(item.id)] = key
+        q_index += 1
     return out
 
 

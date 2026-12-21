@@ -140,6 +140,9 @@ class SurveySession(BaseModel):
     created_at: datetime = Field(default_factory=utcnow)
     updated_at: datetime = Field(default_factory=utcnow)
     completed_at: datetime | None = None
+    # Alter aus dem Altersfeld der Patientenakte, pro Auswertung gespeichert.
+    respondent_age: int | None = None
+    respondent_sex: str | None = None
 
 
 class MeasurementWave(BaseModel):

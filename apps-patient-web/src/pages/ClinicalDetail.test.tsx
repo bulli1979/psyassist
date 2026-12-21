@@ -80,4 +80,74 @@ describe('ClinicalDetail', () => {
     await user.click(screen.getByRole('button', { name: 'ACE-D' }));
     expect(onOpen).toHaveBeenCalledWith('p1', 'p1/ace_d-mz-1.pdf');
   });
+
+  it('kennzeichnet die hervorgehobene Medien-Angabe als KI-Einschätzung', () => {
+    render(
+      <ClinicalDetail
+        patient={{
+          ...patient,
+          profile: {
+            reports: [
+              {
+                messzeitpunkt: 'B1-MZ1',
+                screening: 'p1/screening-mz-B1-MZ1.pdf',
+                pds_icd11: 'p1/pds_icd11-mz-B1-MZ1.pdf',
+                lpfs_bf: 'p1/lpfs_bf-mz-B1-MZ1.pdf',
+              },
+            ],
+          },
+        }}
+        surveys={[
+          survey,
+          {
+            uuid: 's2',
+            questionnaire_id: 'screening',
+            status: 'completed',
+            answers: { MEDIEN3: 'Fortnite und Playstation zocken' },
+            metrics: {
+              addiction_free_text: {
+                item_id: 'MEDIEN3',
+                raw_text: 'Fortnite und Playstation zocken',
+                matches: [{ id: 'gaming', label_de: 'Computerspiele / Gaming' }],
+              },
+            },
+          },
+          {
+            uuid: 's3',
+            questionnaire_id: 'pds_icd11',
+            status: 'completed',
+            answers: {},
+            metrics: { scores: { pds_sum: 7 } },
+          },
+          {
+            uuid: 's4',
+            questionnaire_id: 'lpfs_bf',
+            status: 'completed',
+            answers: {},
+            metrics: { scores: { lpfs_sum: 25 } },
+          },
+        ]}
+        onOpen={vi.fn()}
+      />,
+    );
+
+    expect(screen.getAllByText('Fortnite und Playstation zocken').length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Computerspiele \/ Gaming/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(
+        'Hinweis: Die Hervorhebung wurde durch KI erstellt und muss durch Fachpersonal überprüft werden.',
+      ),
+    ).toHaveClass('addiction-ki-note');
+    expect(
+      screen.getByText(
+        'Hinweis: Diese Einschätzung wurde durch KI (automatisierte Auswertung) erstellt und muss durch Fachpersonal überprüft werden.',
+      ),
+    ).toHaveClass('addiction-ki-note');
+    expect(screen.getByText('PDS-ICD-11 Summe')).toBeInTheDocument();
+    expect(screen.getByText('7')).toBeInTheDocument();
+    expect(screen.getByText('LPFS-BF Summe')).toBeInTheDocument();
+    expect(screen.getByText('25')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'PDS-ICD-11' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'LPFS-BF' })).toBeInTheDocument();
+  });
 });

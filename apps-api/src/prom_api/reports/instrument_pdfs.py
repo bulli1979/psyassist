@@ -13,7 +13,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Flowable, SimpleDocTemplate
 
 from prom_api.models import SurveySession
-from prom_api.questionnaires.loader import load_questionnaire
+from prom_api.questionnaires.loader import load_questionnaire, resolve_questionnaire_definition
+from prom_api.scoring import pds_icd11_item_score
 
 INK = Color(0.12, 0.14, 0.16)
 MUTED = Color(0.45, 0.49, 0.53)
@@ -43,7 +44,7 @@ ACE_LABELS = {
     "ACE10": "Gefängnisaufenthalt eines Haushaltsmitglieds",
 }
 
-INSTRUMENT_PDFS = ("ace_d", "ebi", "scl_k9", "opd_sf")
+INSTRUMENT_PDFS = ("ace_d", "ebi", "scl_k9", "opd_sf", "pds_icd11", "lpfs_bf")
 
 
 def _ensure_fonts() -> None:
@@ -352,7 +353,9 @@ def write_scl_k9_pdf(
     q = load_questionnaire("scl_k9")
     items = [_as_int(_ans(session, item.id)) for item in q.items]
     scored = (
-        score_scl_k9(items, sex=sex, age=age) if sex and age is not None else score_scl_k9(items)
+        score_scl_k9(items, sex=sex, age=age)
+        if sex in ("m", "f") and age is not None
+        else score_scl_k9(items)
     )
     rows: list[tuple[str, str, float | None, bool]] = []
     for item, val in zip(q.items, items, strict=False):
@@ -415,9 +418,84 @@ def write_opd_sf_pdf(path: Path, session: SurveySession, *, patient_label: str, 
     return {"sum_score": total, "mean": mean, "n": len(values)}
 
 
+def write_pds_icd11_pdf(path: Path, session: SurveySession, *, patient_label: str, mz: str) -> dict[str, Any]:
+    q = resolve_questionnaire_definition("pds_icd11")
+    rows: list[tuple[str, str, float | None, bool]] = []
+    total = 0
+    answered = 0
+    for idx, item in enumerate(q.items, start=1):
+        raw = _as_int(_ans(session, item.id))
+        if raw is None:
+            continue
+        answered += 1
+        scored = pds_icd11_item_score(idx, raw)
+        total += scored
+        label = (item.label or item.id).strip()
+        hot = scored >= 2
+        rows.append((label, f"{scored} (Antwort {raw})", float(scored), hot))
+    sheet = _ResultSheet(
+        title="PDS-ICD-11 · Schweregrad Persönlichkeitsstörung",
+        subtitle=f"Patient {patient_label}  ·  MZ {mz}",
+        kpis=[
+            ("Summe", f"{total if answered else '—'} / 32"),
+            ("Items beantwortet", str(answered)),
+        ],
+        rows=rows,
+        note=(
+            "Items 1–10: Auswertung 2-1-0-1-2 über fünf Antwortstufen; Items 11–14: direkt 0–3. "
+            "Höhere Summe = stärkere Beeinträchtigung der Persönlichkeitsfunktion (ICD-11)."
+        ),
+        bar_max=3.0,
+    )
+    _build(path, "PDS-ICD-11", sheet)
+    return {"sum_score": total if answered else None, "n": answered}
+
+
+def write_lpfs_bf_pdf(path: Path, session: SurveySession, *, patient_label: str, mz: str) -> dict[str, Any]:
+    q = load_questionnaire("lpfs_bf")
+    values: list[int] = []
+    self_vals: list[int] = []
+    interp_vals: list[int] = []
+    rows: list[tuple[str, str, float | None, bool]] = []
+    for i, item in enumerate(q.items, start=1):
+        val = _as_int(_ans(session, item.id))
+        if val is None:
+            continue
+        values.append(val)
+        if i <= 6:
+            self_vals.append(val)
+        else:
+            interp_vals.append(val)
+        label = (item.label or item.id).strip()
+        hot = val >= 3
+        rows.append((label, str(val), float(val), hot))
+    total = sum(values) if values else None
+    sheet = _ResultSheet(
+        title="LPFS-BF 2.0 · Level of Personality Functioning (Kurzform)",
+        subtitle=f"Patient {patient_label}  ·  MZ {mz}",
+        kpis=[
+            ("Summe", f"{total if total is not None else '—'} / 48"),
+            ("Selbst (1–6)", f"{sum(self_vals) if self_vals else '—'} / 24"),
+            ("Interpersonal (7–12)", f"{sum(interp_vals) if interp_vals else '—'} / 24"),
+        ],
+        rows=rows,
+        note="Skala 1–4 je Item. Höhere Werte = stärkere Beeinträchtigung der Persönlichkeitsfunktion.",
+        bar_max=4.0,
+    )
+    _build(path, "LPFS-BF", sheet)
+    return {
+        "sum_score": total,
+        "self_sum": sum(self_vals) if self_vals else None,
+        "interpersonal_sum": sum(interp_vals) if interp_vals else None,
+        "n": len(values),
+    }
+
+
 WRITERS = {
     "ace_d": write_ace_d_pdf,
     "ebi": write_ebi_pdf,
     "scl_k9": write_scl_k9_pdf,
     "opd_sf": write_opd_sf_pdf,
+    "pds_icd11": write_pds_icd11_pdf,
+    "lpfs_bf": write_lpfs_bf_pdf,
 }

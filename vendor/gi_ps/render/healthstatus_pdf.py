@@ -7,9 +7,9 @@ from pathlib import Path
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import Paragraph, Spacer
 
-from gi_ps.render.blocks import SuicideBanner, body_style
+from gi_ps.render.blocks import body_style
 from gi_ps.render.health_charts import ChartLegend, SnapshotTScale
-from gi_ps.render.report_doc import GiPsReportDoc, suicide_alert_for
+from gi_ps.render.report_doc import GiPsReportDoc
 from gi_ps.render.theme import INK, MUTED, xml
 from gi_ps.scoring import is_norm_ok, score_survey_domains
 
@@ -17,12 +17,11 @@ from gi_ps.scoring import is_norm_ok, score_survey_domains
 def write_healthstatus_pdf(path: Path, survey, timepoint_label: str) -> None:
     """Ein Blatt je Messzeitpunkt: jede Domäne als horizontale T-Skala."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    alert = suicide_alert_for(survey)
     document = GiPsReportDoc(
         path,
         survey.patient_number,
         f"Gesundheitsstatus · Messzeitpunkt {timepoint_label}",
-        suicide_alert=alert,
+        suicide_alert=False,
     )
     title = ParagraphStyle(
         "health-title",
@@ -33,10 +32,6 @@ def write_healthstatus_pdf(path: Path, survey, timepoint_label: str) -> None:
         spaceAfter=1,
     )
     story: list = []
-    if alert:
-        story.append(SuicideBanner(timepoints=[timepoint_label]))
-        story.append(Spacer(1, 4))
-
     story.append(Paragraph("Gesundheitsstatus", title))
     story.append(
         Paragraph(

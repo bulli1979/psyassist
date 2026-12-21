@@ -1,3 +1,5 @@
+# Ingest-Worker im Docker-Stack. Lokal: nach ingest.docker.yaml kopieren (gitignored).
+
 api_base_url: "http://api:8080"
 watch_dir: /ingest-in
 

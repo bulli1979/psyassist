@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from prom_api.clinic.norms_demographics import session_norms_inputs, store_respondent_demographics
 from prom_api.clinic.patient_record import joined_diagnosis
 from prom_api.ingest.gi_ps_pdf import load_gi_ps
 from prom_api.models import SurveySession
@@ -94,7 +95,8 @@ def generate_reports_after_session(storage: StorageBundle, session_uuid: str) ->
         records.append(
             {
                 "patient_number": patient_number,
-                "timepoint": code,
+                # gi_ps erwartet numerische Messzeitpunkte; code bleibt für Report-Slots (B1-MZn).
+                "timepoint": wave_number,
                 "sequence": treatment_number * 100 + wave_number,
                 "answers": merged,
             }
@@ -129,6 +131,12 @@ def generate_reports_after_session(storage: StorageBundle, session_uuid: str) ->
                 mz = f"B1-MZ{mz}"
                 meta = wave_meta[mz]
             slot = reports.setdefault(mz, {"messzeitpunkt": mz})
+            sessions_for_mz: list[SurveySession] = []
+            for key, sess_list in wave_sessions.items():
+                code = f"B{key[0]}-MZ{key[1]}"
+                if code == mz or (mz.isdigit() and key == (1, int(mz))):
+                    sessions_for_mz = sess_list
+                    break
             if meta.get("prom"):
                 name_b = f"befragung-mz-{mz}.pdf"
                 gi.write_survey_pdf(dest / name_b, survey, label)
@@ -142,16 +150,15 @@ def generate_reports_after_session(storage: StorageBundle, session_uuid: str) ->
                 written_files.append(name_g)
             if meta.get("screening"):
                 name_s = f"screening-mz-{mz}.pdf"
-                gi.write_screening_pdf(dest / name_s, survey, label)
+                addiction_block = _screening_addiction_metrics(sessions_for_mz)
+                gi.write_screening_pdf(
+                    dest / name_s,
+                    survey,
+                    label,
+                    addiction_free_text=addiction_block,
+                )
                 slot["screening"] = _put(storage, patient.id, name_s, (dest / name_s).read_bytes())
                 written_files.append(name_s)
-
-            sessions_for_mz: list[SurveySession] = []
-            for key, sess_list in wave_sessions.items():
-                code = f"B{key[0]}-MZ{key[1]}"
-                if code == mz or (mz.isdigit() and key == (1, int(mz))):
-                    sessions_for_mz = sess_list
-                    break
 
             written_files.extend(
                 _write_instrument_pdfs(
@@ -213,8 +220,12 @@ def _write_instrument_pdfs(
         path = dest / name
         kwargs: dict[str, Any] = {"patient_label": patient_number, "mz": mz}
         if qid == "scl_k9":
-            kwargs["sex"] = patient.sex
-            kwargs["age"] = patient.age
+            if session.respondent_age is None:
+                store_respondent_demographics(session, patient)
+                storage.data.upsert_survey(session)
+            sex_norms, age_norms = session_norms_inputs(session, patient)
+            kwargs["sex"] = sex_norms
+            kwargs["age"] = age_norms
         try:
             writer(path, session, **kwargs)
         except Exception:  # noqa: BLE001
@@ -223,6 +234,16 @@ def _write_instrument_pdfs(
         slot[qid] = _put(storage, patient.id, name, path.read_bytes())
         written.append(name)
     return written
+
+
+def _screening_addiction_metrics(sessions: list[SurveySession]) -> dict[str, Any] | None:
+    for session in sessions:
+        if (session.questionnaire_id or "").casefold() != "screening":
+            continue
+        block = (session.metrics or {}).get("addiction_free_text")
+        if isinstance(block, dict) and (block.get("raw_text") or block.get("matches")):
+            return block
+    return None
 
 
 def _put(storage: StorageBundle, pid: str, name: str, payload: bytes) -> str:

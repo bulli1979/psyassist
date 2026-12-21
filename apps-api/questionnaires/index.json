@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "default_questionnaire_id": "jipsi",
   "questionnaires": [
     {
@@ -61,6 +61,18 @@
       "file": "opd_sf.v1.json",
       "status": "active",
       "title": "OPD-SF"
+    },
+    {
+      "id": "pds_icd11",
+      "file": "pds_icd11.v1.json",
+      "status": "active",
+      "title": "PDS-ICD-11"
+    },
+    {
+      "id": "lpfs_bf",
+      "file": "lpfs_bf.v1.json",
+      "status": "active",
+      "title": "LPFS-BF 2.0"
     }
   ]
 }

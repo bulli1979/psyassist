@@ -40,6 +40,22 @@ def test_jipsi_resolves_options_from_sets():
     assert eddep.options[0].label
 
 
+def test_pds_icd11_has_fourteen_items():
+    resolved = resolve_questionnaire_definition("pds_icd11")
+    assert len(resolved.items) == 14
+    assert resolved.items[0].id == "PDS01"
+    assert len(resolved.items[0].options) == 5
+    assert resolved.items[10].id == "PDS11"
+    assert len(resolved.items[10].options) == 4
+
+
+def test_lpfs_bf_has_twelve_items():
+    resolved = resolve_questionnaire_definition("lpfs_bf")
+    assert len(resolved.items) == 12
+    assert resolved.items[0].id == "LPFS01"
+    assert [opt.value for opt in resolved.items[0].options] == [1, 2, 3, 4]
+
+
 def test_opd_sf_has_twelve_items():
     resolved = resolve_questionnaire_definition("opd_sf")
     assert len(resolved.items) == 12
@@ -65,7 +81,6 @@ def test_screening_known_items():
         "TRAUMA_VIOLENCE",
         "ALK1",
         "SV1",
-        "SV2",
         "MEDIEN1",
         "MEDIK_OPIATE",
         "Q13_1",

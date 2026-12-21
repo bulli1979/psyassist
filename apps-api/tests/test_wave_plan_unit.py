@@ -14,6 +14,7 @@ from prom_api.waves.plan import (
     WaveAssignmentUpdate,
     filter_wave_plan_to_allowed,
     load_wave_plan,
+    load_wave_plan_bundle_defaults,
     load_wave_plan_defaults,
     save_wave_plan_assignments,
     seed_wave_plan_if_needed,
@@ -35,6 +36,10 @@ def test_defaults_have_six_waves():
     plan = load_wave_plan_defaults()
     assert len(plan.waves) == 6
     assert plan.waves[0].questionnaire_ids
+    bundle = load_wave_plan_bundle_defaults()
+    assert set(bundle.by_care_setting) == {"stationaer", "tagesklinik_tk", "ambulant"}
+    assert len(bundle.by_care_setting["tagesklinik_tk"].waves) == 6
+    assert [w.wave_number for w in bundle.by_care_setting["ambulant"].waves] == [1]
 
 
 def test_seed_writes_app_settings(tmp_path: Path):
@@ -42,9 +47,11 @@ def test_seed_writes_app_settings(tmp_path: Path):
     assert wave_plan_is_stored(storage) is False
     plan = seed_wave_plan_if_needed(storage, allowed_questionnaire_ids={"jipsi", "screening"})
     assert wave_plan_is_stored(storage) is True
-    assert len(plan.waves) == 6
+    assert set(plan.by_care_setting) == {"stationaer", "tagesklinik_tk", "ambulant"}
+    assert len(plan.by_care_setting["stationaer"].waves) == 6
+    assert [w.wave_number for w in plan.by_care_setting["ambulant"].waves] == [1]
     stored = storage.data.get_app_settings()["wave_plan"]
-    assert "waves" in stored
+    assert "by_care_setting" in stored
 
 
 def test_filter_drops_inactive_ids():

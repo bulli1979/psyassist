@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from pydantic import BaseModel, Field
 
 from prom_api.config import Settings, get_settings
 from prom_api.deps import get_storage
@@ -16,6 +18,7 @@ from prom_api.questionnaires.registry import (
 from prom_api.reports import generate_reports_after_session
 from prom_api.scoring import compute_metrics_for_questionnaire
 from prom_api.storage import StorageBundle
+from prom_api.surveys.addiction_match import match_free_text
 from prom_api.surveys.ask_once import omit_ask_once_ids, seed_ask_once_answers
 from prom_api.waves.provisioning import access_wave_by_code
 from prom_api.waves.window import WaveWindowError, assert_session_in_open_window
@@ -23,6 +26,16 @@ from prom_api.waves.window import WaveWindowError, assert_session_in_open_window
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/survey", tags=["survey"])
+
+
+class AddictionMatchBody(BaseModel):
+    text: str = Field(default="", max_length=2000)
+
+
+@router.post("/addiction-match")
+def addiction_match_preview(body: AddictionMatchBody):
+    """Live-Abgleich MEDIEN3 für das Survey-Frontend (Hinweis, keine Diagnose)."""
+    return match_free_text(body.text)
 
 
 def _after_complete(settings: Settings) -> str:
@@ -201,22 +214,34 @@ def complete(
     session = seed_ask_once_answers(storage, session)
 
     patient = storage.data.get_patient(session.patient_id) if session.patient_id else None
+    from prom_api.clinic.norms_demographics import (
+        session_norms_inputs,
+        store_respondent_demographics,
+    )
+
+    session.status = "completed"
+    session.completed_at = utcnow()
+    store_respondent_demographics(session, patient)
+    sex_norms, age_norms = session_norms_inputs(session, patient)
     session.metrics = compute_metrics_for_questionnaire(
         session.questionnaire_id,
         session.answers,
-        sex=patient.sex if patient else None,
-        age=patient.age if patient else None,
+        sex=sex_norms,
+        age=age_norms,
     )
-    session.status = "completed"
-    session.completed_at = utcnow()
     storage.data.upsert_survey(session)
 
     # Direkt: der Bericht des abgeschlossenen Bogens liegt vor, bevor die Antwort rausgeht.
     _run_report_job(storage, session.uuid)
 
-    return {
+    body: dict[str, Any] = {
         "status": "completed",
         "message": "Vielen Dank. Die Umfrage wurde abgeschickt.",
         "after_complete": after,
         "reports": "queued",
     }
+    if (session.questionnaire_id or "").casefold() == "screening":
+        block = (session.metrics or {}).get("addiction_free_text")
+        if isinstance(block, dict):
+            body["addiction_free_text"] = block
+    return body

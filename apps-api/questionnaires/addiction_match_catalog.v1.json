@@ -1,0 +1,501 @@
+{
+  "id": "addiction_match_catalog",
+  "version": "1.0.0",
+  "locale": "de-DE",
+  "updated": "2026-12-21",
+  "description": "Katalog für textuellen Abgleich (z. B. Screening MEDIEN3 «Womit verbringen Sie die meiste Zeit?»). Synonyme sind bewusst umgangssprachlich; Treffer sind Hinweise, keine Diagnose.",
+  "sources": [
+    "ICD-11 Kap. 06 (Substanzstörungen und Verhaltenssüchte)",
+    "Screening Sucht1-Beispiele (Kaufverhalten, Internet, Spiele, Sexualität, Glücksspiel, Sport)",
+    "Screening-Abschnitte Medien / Verhaltenssucht"
+  ],
+  "targets": {
+    "questionnaire": "screening",
+    "item_ids": ["MEDIEN3"],
+    "related_item_ids": ["Sucht1", "MEDIEN1", "MEDIEN2", "DROGEN1"]
+  },
+  "match": {
+    "case_insensitive": true,
+    "normalize_whitespace": true,
+    "normalize_umlauts": true,
+    "min_synonym_length": 2,
+    "word_boundary_preferred": true,
+    "output_schema": {
+      "matches": "array of entry id strings, leer wenn kein Treffer",
+      "method": "keyword | llm",
+      "confidence": "high | medium | low",
+      "note": "optional, kurz auf Deutsch"
+    }
+  },
+  "llm_prompt_hints": {
+    "task": "Ordne den Patientenfreitext nur Einträgen aus entries[].id zu. Keine neuen Kategorien. Bei harmlosen Alltagsangaben (Schlaf, Familie, Haushalt, normale Arbeit ohne Suchtbezug) → leere matches.",
+    "closed_vocabulary": true,
+    "language": "de"
+  },
+  "kinds": {
+    "behavioral_addiction_official": "ICD-11 als Verhaltenssucht (6C50, 6C51, …)",
+    "behavioral_addiction_related": "klinisch suchtnah, oft 6C5Y / Impulskontrolle",
+    "impulse_control": "ICD-11 Impulskontrollstörung, suchtähnlich",
+    "excessive_behavior": "exzessives Verhalten ohne eigene Sucht-ICD",
+    "substance": "ICD-11 Substanzbezug (6C40–6C4H)",
+    "everyday_low_risk": "häufige harmlose Antworten – typisch kein Suchthinweis"
+  },
+  "entries": [
+    {
+      "id": "gambling",
+      "label_de": "Glücksspiel / Wetten",
+      "kind": "behavioral_addiction_official",
+      "icd11": ["6C50", "6C50.0", "6C50.1"],
+      "synonyms": [
+        "glücksspiel",
+        "gluecksspiel",
+        "wetten",
+        "sportwetten",
+        "wettbüro",
+        "wettbuero",
+        "casino",
+        "spielothek",
+        "spielbank",
+        "lotto",
+        "lotterie",
+        "poker",
+        "automaten",
+        "spielautomat",
+        "online casino",
+        "trading",
+        "daytrading",
+        "krypto trading",
+        "binär",
+        "binäre optionen"
+      ]
+    },
+    {
+      "id": "gaming",
+      "label_de": "Computerspiele / Gaming",
+      "kind": "behavioral_addiction_official",
+      "icd11": ["6C51", "6C51.0", "6C51.1"],
+      "synonyms": [
+        "computerspiel",
+        "computerspiele",
+        "gaming",
+        "videospiel",
+        "videospiele",
+        "konsole",
+        "playstation",
+        "ps5",
+        "ps4",
+        "xbox",
+        "nintendo",
+        "switch",
+        "steam",
+        "fortnite",
+        "minecraft",
+        "roblox",
+        "lol",
+        "league of legends",
+        "world of warcraft",
+        "wow",
+        "dota",
+        "cod",
+        "fifa",
+        "esports",
+        "e-sport",
+        "zocken",
+        "zocke",
+        "spieler"
+      ]
+    },
+    {
+      "id": "social_media",
+      "label_de": "Soziale Medien / Internet-Scrollen",
+      "kind": "behavioral_addiction_related",
+      "icd11": ["6C5Y"],
+      "synonyms": [
+        "social media",
+        "soziale medien",
+        "instagram",
+        "insta",
+        "tiktok",
+        "tik tok",
+        "facebook",
+        "fb",
+        "snapchat",
+        "whatsapp",
+        "twitter",
+        "x.com",
+        "youtube",
+        "yt",
+        "twitch",
+        "reddit",
+        "pinterest",
+        "linkedin",
+        "scrollen",
+        "scrolling",
+        "feed",
+        "reels",
+        "shorts",
+        "internet",
+        "internetkonsum",
+        "online",
+        "surfen",
+        "smartphone",
+        "handy",
+        "handyzeit",
+        "bildschirmzeit",
+        "handy sucht",
+        "handy-sucht"
+      ]
+    },
+    {
+      "id": "shopping",
+      "label_de": "Kaufen / Shopping",
+      "kind": "impulse_control",
+      "icd11": ["6C7Y"],
+      "synonyms": [
+        "shopping",
+        "shoppen",
+        "kaufen",
+        "kauf",
+        "kaufverhalten",
+        "kaufsucht",
+        "online shopping",
+        "amazon",
+        "ebay",
+        "shein",
+        "temu",
+        "kreditkarte",
+        "bestellen",
+        "pakete",
+        "unboxing"
+      ]
+    },
+    {
+      "id": "sexual_behavior",
+      "label_de": "Sexualität / Pornografie (exzessiv)",
+      "kind": "impulse_control",
+      "icd11": ["6C72"],
+      "synonyms": [
+        "sex",
+        "sexualität",
+        "sexsucht",
+        "porno",
+        "pornos",
+        "pornografie",
+        "pornographie",
+        "pornhub",
+        "onlyfans",
+        "dating",
+        "dating apps",
+        "tinder",
+        "bumble",
+        "escort",
+        "masturbation",
+        "selbstbefriedigung",
+        "cybersex",
+        "cam"
+      ],
+      "match_notes": "Nur bei Sucht-/Exzess-Kontext; «Partnerschaft» allein ist kein Treffer."
+    },
+    {
+      "id": "work_excessive",
+      "label_de": "Arbeit (exzessiv / Workaholismus)",
+      "kind": "excessive_behavior",
+      "icd11": [],
+      "synonyms": [
+        "workaholic",
+        "workaholismus",
+        "arbeitssucht",
+        "überstunden",
+        "ueberstunden",
+        "dauernd arbeiten"
+      ],
+      "match_notes": "Normale Arbeit oft harmlos; mit Sucht1/MEDIEN1 kombinieren."
+    },
+    {
+      "id": "sport_excessive",
+      "label_de": "Sport / Training (exzessiv)",
+      "kind": "excessive_behavior",
+      "icd11": [],
+      "synonyms": ["sportsucht", "sport sucht", "übertraining", "uebertraining", "fitnesssucht", "exzessiv trainieren"],
+      "match_notes": "Alltags-Sport (Joggen, Verein) ist kein Treffer — nur klare Sucht-/Exzess-Begriffe."
+    },
+    {
+      "id": "eating_related",
+      "label_de": "Essen / Naschen (suchtähnlich, eigene ICD-Gruppe)",
+      "kind": "excessive_behavior",
+      "icd11": ["6B80", "6B81"],
+      "synonyms": [
+        "essen",
+        "naschen",
+        "snacks",
+        "süssigkeiten",
+        "suessigkeiten",
+        "food",
+        "fast food",
+        "lieferdienst",
+        "lieferando",
+        "überessen",
+        "ueberessen",
+        "binge"
+      ],
+      "match_notes": "Essstörungen ICD-11 Kap. 6B; kein klassisches Sucht-Scoring."
+    },
+    {
+      "id": "alcohol",
+      "label_de": "Alkohol",
+      "kind": "substance",
+      "icd11": ["6C40"],
+      "synonyms": [
+        "alkohol",
+        "bier",
+        "wein",
+        "schnaps",
+        "vodka",
+        "whisky",
+        "trinken",
+        "feiern",
+        "party",
+        "kneipe",
+        "bar",
+        "cocktail"
+      ]
+    },
+    {
+      "id": "cannabis",
+      "label_de": "Cannabis",
+      "kind": "substance",
+      "icd11": ["6C41"],
+      "synonyms": [
+        "cannabis",
+        "gras",
+        "weed",
+        "marihuana",
+        "marijuana",
+        "hasch",
+        "haschisch",
+        "thc",
+        "joint",
+        "kiffen",
+        "kiffe"
+      ]
+    },
+    {
+      "id": "nicotine",
+      "label_de": "Nikotin / Rauchen / Dampfen",
+      "kind": "substance",
+      "icd11": ["6C4A"],
+      "synonyms": [
+        "nikotin",
+        "rauchen",
+        "zigarette",
+        "zigaretten",
+        "tabak",
+        "vape",
+        "vapen",
+        "dampfen",
+        "e-zigarette",
+        "e zigarette",
+        "snus",
+        "shisha",
+        "wasserpfeife"
+      ]
+    },
+    {
+      "id": "opioids",
+      "label_de": "Opioide",
+      "kind": "substance",
+      "icd11": ["6C43"],
+      "synonyms": [
+        "opioid",
+        "opiat",
+        "heroin",
+        "morphin",
+        "fentanyl",
+        "fentanylpflaster",
+        "oxycodon",
+        "tramadol",
+        "tilidin",
+        "codein",
+        "methadon",
+        "substitution"
+      ]
+    },
+    {
+      "id": "sedatives",
+      "label_de": "Beruhigungsmittel / Benzodiazepine",
+      "kind": "substance",
+      "icd11": ["6C44"],
+      "synonyms": [
+        "benzodiazepin",
+        "benzo",
+        "tavor",
+        "diazepam",
+        "lorazepam",
+        "zolpidem",
+        "zopiclon",
+        "schlaftablette",
+        "beruhigungstablette",
+        "sedativum"
+      ]
+    },
+    {
+      "id": "cocaine",
+      "label_de": "Kokain",
+      "kind": "substance",
+      "icd11": ["6C45"],
+      "synonyms": ["kokain", "cocaine", "crack", "freebase", "schnee"]
+    },
+    {
+      "id": "stimulants",
+      "label_de": "Stimulanzien / Amphetamine",
+      "kind": "substance",
+      "icd11": ["6C46"],
+      "synonyms": [
+        "amphetamin",
+        "speed",
+        "methamphetamin",
+        "crystal",
+        "crystal meth",
+        "meth",
+        "ritalin",
+        "methylphenidat",
+        "adhs medikament missbrauch"
+      ]
+    },
+    {
+      "id": "hallucinogens",
+      "label_de": "Halluzinogene",
+      "kind": "substance",
+      "icd11": ["6C49"],
+      "synonyms": ["lsd", "psilocybin", "pilze", "zauberpilze", "meskalin", "dmt", "ayahuasca", "acid"]
+    },
+    {
+      "id": "mdma",
+      "label_de": "MDMA / Ecstasy",
+      "kind": "substance",
+      "icd11": ["6C4C"],
+      "synonyms": ["mdma", "ecstasy", "xtc", "molly", "mda", "mdea"]
+    },
+    {
+      "id": "dissociatives",
+      "label_de": "Dissoziative Substanzen",
+      "kind": "substance",
+      "icd11": ["6C4D"],
+      "synonyms": ["ketamin", "ketamina", "pcp", "dxm", "dextromethorphan"]
+    },
+    {
+      "id": "ghb_gbl",
+      "label_de": "GHB / GBL",
+      "kind": "substance",
+      "icd11": ["6C4E"],
+      "synonyms": ["ghb", "gbl", "liquid ecstasy", "liquid ecstacy"]
+    },
+    {
+      "id": "inhalants",
+      "label_de": "Schnüffelstoffe / Lachgas",
+      "kind": "substance",
+      "icd11": ["6C4B"],
+      "synonyms": [
+        "schnüffeln",
+        "schnueffeln",
+        "lachgas",
+        "distickstoffmonoxid",
+        "n2o",
+        "poppers",
+        "klebstoff",
+        "lösungsmittel",
+        "loesungsmittel"
+      ]
+    },
+    {
+      "id": "caffeine_high",
+      "label_de": "Koffein (hochdosiert)",
+      "kind": "substance",
+      "icd11": ["6C48"],
+      "synonyms": [
+        "koffein",
+        "energy drink",
+        "energydrink",
+        "red bull",
+        "monster",
+        "koffeintabletten"
+      ]
+    },
+    {
+      "id": "synthetic_drugs_other",
+      "label_de": "Sonstige synthetische Drogen",
+      "kind": "substance",
+      "icd11": ["6C42", "6C47", "6C4E"],
+      "synonyms": [
+        "spice",
+        "synthetische cannabinoide",
+        "badesalz",
+        "badesalze",
+        "mephedron",
+        "mdpv",
+        "cathinon",
+        "nps",
+        "designerdrogen"
+      ]
+    },
+    {
+      "id": "television_streaming",
+      "label_de": "Fernsehen / Streaming",
+      "kind": "behavioral_addiction_related",
+      "icd11": ["6C5Y"],
+      "synonyms": [
+        "fernsehen",
+        "tv",
+        "netflix",
+        "disney",
+        "prime video",
+        "streaming",
+        "serie",
+        "serien",
+        "binge watching",
+        "binge-watch"
+      ]
+    },
+    {
+      "id": "everyday_family",
+      "label_de": "Familie / Pflege (Alltag)",
+      "kind": "everyday_low_risk",
+      "icd11": [],
+      "synonyms": [
+        "familie",
+        "kinder",
+        "baby",
+        "pflege",
+        "eltern",
+        "haushalt",
+        "kochen",
+        "putzen",
+        "schlafen",
+        "schlaf",
+        "erholung",
+        "nichts",
+        "pause",
+        "chillen"
+      ],
+      "match_notes": "Negativ-/Niedrigrisiko-Liste für LLM: in der Regel keine matches melden."
+    },
+    {
+      "id": "everyday_work_school",
+      "label_de": "Schule / Ausbildung / normale Arbeit",
+      "kind": "everyday_low_risk",
+      "icd11": [],
+      "synonyms": [
+        "schule",
+        "studium",
+        "uni",
+        "universität",
+        "universitaet",
+        "ausbildung",
+        "lehre",
+        "hausaufgaben",
+        "lernen"
+      ],
+      "match_notes": "Ohne Exzess-Wörter eher kein Suchthinweis."
+    }
+  ]
+}

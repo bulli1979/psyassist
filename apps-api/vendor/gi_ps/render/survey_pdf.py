@@ -16,15 +16,14 @@ from gi_ps.catalog import (
     OPIATE_ITEM,
     OTHER_MED_ITEM,
     OTHER_MED_TEXT,
-    SUICIDE_ITEM,
 )
 from gi_ps.clinical import is_yes
 from gi_ps.icd import diagnosis_line
 from gi_ps.models import Survey
 from gi_ps.norms import promis_t_score
-from gi_ps.render.blocks import SuicideBanner, body_style
+from gi_ps.render.blocks import body_style
 from gi_ps.render.health_charts import ChartLegend, SnapshotTScale
-from gi_ps.render.report_doc import GiPsReportDoc, suicide_alert_for
+from gi_ps.render.report_doc import GiPsReportDoc
 from gi_ps.render.theme import INK, LINE, MUTED, format_score, xml
 from gi_ps.scoring import burden_z, is_norm_ok, score_survey_domains, severity_band, sss8_band
 
@@ -34,7 +33,6 @@ _GENDER = "c0027"
 
 _SCREENING_FLAGS = (
     ("c0118", "Selbstverletzung"),
-    ("c0119", "Suizidgedanken (7 Tage)"),
     ("c0105", "Alkohol"),
     ("c0110", "Rauchen"),
     ("c0120", "Substanzen"),
@@ -46,12 +44,11 @@ _SCREENING_FLAGS = (
 
 def write_survey_pdf(path: Path, survey: Survey, timepoint_label: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    alert = suicide_alert_for(survey)
     document = GiPsReportDoc(
         path,
         survey.patient_number,
         f"Befragung · Messzeitpunkt {timepoint_label}",
-        suicide_alert=alert,
+        suicide_alert=False,
     )
     title = ParagraphStyle(
         "survey-overview-title",
@@ -62,10 +59,6 @@ def write_survey_pdf(path: Path, survey: Survey, timepoint_label: str) -> None:
         spaceAfter=2,
     )
     story: list = []
-    if alert:
-        story.append(SuicideBanner(timepoints=[timepoint_label]))
-        story.append(Spacer(1, 4))
-
     story.append(Paragraph("Befragung · Überblick", title))
     story.append(
         Paragraph(
@@ -284,12 +277,7 @@ def _domain_table(survey: Survey) -> Table:
 
 def _screening_block(survey: Survey) -> list:
     positives: list[str] = []
-    suicide = survey.answers.get(SUICIDE_ITEM)
-    if suicide is not None and is_yes(suicide.value):
-        positives.append("Suizidgedanken (7 Tage)")
     for key, label in _SCREENING_FLAGS:
-        if key == SUICIDE_ITEM:
-            continue
         answer = survey.answers.get(key)
         if answer is not None and is_yes(answer.value):
             positives.append(label)

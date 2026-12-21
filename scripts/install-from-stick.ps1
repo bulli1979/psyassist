@@ -54,14 +54,14 @@ if ($LASTEXITCODE -ge 8) {
     throw "robocopy fehlgeschlagen (ExitCode $LASTEXITCODE)"
 }
 
+& (Join-Path $Target "scripts\ensure-configs.ps1") -Root $Target
+
 $envFile = Join-Path $Target "configs\compose.env"
-$example = Join-Path $Target "configs\compose.example.env"
 if (-not (Test-Path $envFile)) {
-    if (-not (Test-Path $example)) {
-        throw "Weder compose.env noch compose.example.env gefunden."
-    }
-    Copy-Item $example $envFile
-    Write-Host "configs\compose.env aus Example angelegt — bitte ENTRA_TENANT_ID und Client-IDs eintragen."
+    throw "configs\compose.env fehlt nach ensure-configs."
+}
+if (-not $SkipStart -and (Select-String -Path $envFile -Pattern "REPLACE_TENANT_ID" -Quiet)) {
+    Write-Host "configs\compose.env enthält noch Platzhalter — bitte ENTRA_TENANT_ID / Client-IDs eintragen (oder AUTH_MODE=dev)."
     Write-Host "Datei: $envFile"
     notepad $envFile
     Write-Host "Weiter mit Enter, wenn die Env gespeichert ist ..."

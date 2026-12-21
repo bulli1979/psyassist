@@ -77,6 +77,12 @@ class LocalDataStore:
     def upsert_survey(self, session: SurveySession) -> SurveySession:
         assert_safe_segment(session.uuid, field="survey_uuid")
         session.updated_at = utcnow()
+        if session.status == "completed" and (
+            session.respondent_age is None or session.respondent_sex not in ("m", "f")
+        ):
+            from prom_api.clinic.norms_demographics import store_respondent_demographics
+
+            store_respondent_demographics(session, self.get_patient(session.patient_id))
         path = resolve_under(self.root, "surveys", f"{session.uuid}.json")
         _write_json(path, session.model_dump(mode="json"))
         return session

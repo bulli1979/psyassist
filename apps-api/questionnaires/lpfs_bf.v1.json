@@ -1,0 +1,136 @@
+{
+  "id": "lpfs_bf",
+  "version": "2.0.0",
+  "title": "LPFS-BF 2.0 – Level of Personality Functioning Scale (Kurzform)",
+  "short_title": "LPFS-BF",
+  "locale": "de-DE",
+  "status": "active",
+  "description": "12 Items, Skala 1–4. Summe Gesamt 12–48; Subskalen Selbst (Items 1–6) und Interpersonal (Items 7–12) je 6–24. Deutsche Adaptation 2021.",
+  "source_files": [
+    "LPFS-BF-German-adapted-2021.pdf"
+  ],
+  "scoring": {
+    "type": "lpfs_bf_sum",
+    "sum_score": {
+      "min": 12,
+      "max": 48
+    }
+  },
+  "sections": [
+    {
+      "id": "lpfs",
+      "title": "LPFS-BF 2.0",
+      "description": "Bitte geben Sie an, inwieweit die Aussage zurzeit auf Sie zutrifft."
+    }
+  ],
+  "items": [
+    {
+      "id": "LPFS01",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich weiß oft nicht, wer ich wirklich bin.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS02",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich denke oft sehr schlecht über mich selbst.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS03",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Meine Gefühle ändern sich, ohne dass ich sie im Griff habe.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS04",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich habe keine Ahnung, wo ich im Leben hin will.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS05",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich verstehe oft meine eigenen Gedanken und Gefühle nicht.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS06",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich stelle oft unrealistische Anforderungen an mich selbst.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS07",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich habe oft Schwierigkeiten, die Gedanken und Gefühle anderer zu verstehen.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS08",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich kann es oft schwer aushalten, wenn andere eine andere Meinung haben.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS09",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich verstehe oft nicht ganz, warum mein Verhalten einen bestimmten Einfluss auf andere hat.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS10",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Meine Beziehungen und Freundschaften halten nie lange.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS11",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Ich fühle mich oft sehr verletzlich, wenn Beziehungen persönlicher werden.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    },
+    {
+      "id": "LPFS12",
+      "section_id": "lpfs",
+      "domain": "personality_functioning",
+      "label": "Es gelingt mir häufig nicht, mit anderen auf eine Weise zusammenzuarbeiten, die für beide Seiten zufriedenstellend ist.",
+      "type": "choice",
+      "option_set": "lpfs_bf_4",
+      "required": true
+    }
+  ]
+}

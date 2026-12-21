@@ -209,32 +209,14 @@ describe('PatientListPage', () => {
   it('downloads measurements for the current filter', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
-      if (url.includes('/measurements')) {
+      if (url.includes('/measurements.xlsx')) {
         return {
           ok: true,
           status: 200,
-          json: async () => ({
-            rows: [
-              {
-                patient_id: 'p1',
-                patient_number: '1',
-                wave_number: 1,
-                wave_label: 'vor Aufnahme',
-                questionnaire_id: 'jipsi',
-                completed_at: '2026-02-01T00:00:00Z',
-                scores: { funktion_t: 40 },
-              },
-              {
-                patient_id: 'p1',
-                patient_number: '1',
-                wave_number: 2,
-                wave_label: 'Aufnahme',
-                questionnaire_id: 'jipsi',
-                completed_at: '2026-03-01T00:00:00Z',
-                scores: { funktion_t: 42 },
-              },
-            ],
-          }),
+          blob: async () =>
+            new Blob(['xlsx'], {
+              type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            }),
         };
       }
       return {
@@ -276,19 +258,19 @@ describe('PatientListPage', () => {
     await waitFor(() => {
       expect(fetchMock.mock.calls.some((call) => String(call[0]).includes('q=F40'))).toBe(true);
     });
-    await user.click(screen.getByRole('button', { name: 'Messergebnisse herunterladen' }));
+    await user.click(screen.getByRole('button', { name: 'Befragungen herunterladen' }));
     await waitFor(() => {
       expect(
         fetchMock.mock.calls.some(
           (call) =>
-            String(call[0]).includes('/measurements') &&
+            String(call[0]).includes('/measurements.xlsx') &&
             String(call[0]).includes('status=active') &&
             String(call[0]).includes('q=F40'),
         ),
       ).toBe(true);
     });
     expect(captured?.size).toBeGreaterThan(0);
-    expect(captured?.type).toContain('text/csv');
+    expect(captured?.type).toContain('spreadsheetml.sheet');
   });
 
   it('shows error when load fails', async () => {

@@ -10,6 +10,7 @@ from prom_api.auth import Principal, require_roles
 from prom_api.catalog import load_catalog
 from prom_api.clinic.group_suggest import suggest_group_for_patient
 from prom_api.clinic.measurement_export import measurement_rows
+from prom_api.clinic.survey_export import build_survey_workbook
 from prom_api.clinic.patient_record import RecordError, normalize_patient, sync_medications
 from prom_api.clinic.socio_service import omega_counts
 from prom_api.config import Settings, get_settings
@@ -106,6 +107,23 @@ def list_measurements(
     needle = (q or "").strip().casefold()
     return {"rows": measurement_rows(storage, _matching_patients(storage, needle, status))}
 
+
+@router.get("/measurements.xlsx")
+def download_measurements_xlsx(
+    _: Principal = Depends(require_roles("PromChat.User", "PromChat.Admin")),
+    storage: StorageBundle = Depends(get_storage),
+    q: str | None = Query(None, description="Dieselbe Suche wie die Patientenliste"),
+    status: Literal["active", "discharged", "all"] = Query("active"),
+):
+    """Alle Befragungen als Excel: ein Blatt je Messzeitpunkt, Fragen und Auswertung als Spalten."""
+    needle = (q or "").strip().casefold()
+    payload = build_survey_workbook(storage, _matching_patients(storage, needle, status))
+    stamp = datetime.now(UTC).date().isoformat()
+    return Response(
+        content=payload,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="befragungen-{stamp}.xlsx"'},
+    )
 
 def _persist_expired_missed(
     storage: StorageBundle,

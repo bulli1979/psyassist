@@ -287,6 +287,55 @@ def _score_ebi(answers: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+_PDS_ICD11_FIVE_MAP = {0: 2, 1: 1, 2: 0, 3: 1, 4: 2}
+
+
+def pds_icd11_item_score(item_number: int, raw: int) -> int:
+    """Rohantwort → Punkte (Items 1–10: 2-1-0-1-2; 11–14: 0–3)."""
+    if 1 <= item_number <= 10:
+        return _PDS_ICD11_FIVE_MAP.get(raw, 0)
+    return raw
+
+
+def _score_pds_icd11(answers: dict[str, Any]) -> dict[str, Any]:
+    total = 0
+    answered = 0
+    for i in range(1, 15):
+        raw = _as_int(answers.get(f"PDS{i:02d}"))
+        if raw is None:
+            continue
+        answered += 1
+        total += pds_icd11_item_score(i, raw)
+    scores: dict[str, Any] = {}
+    if answered:
+        scores["pds_sum"] = total
+    return {
+        "scores": scores,
+        "answered_count": answered,
+        "scoring": "pds_icd11_sum",
+    }
+
+
+def _score_lpfs_bf(answers: dict[str, Any]) -> dict[str, Any]:
+    self_vals = [_as_int(answers.get(f"LPFS{i:02d}")) for i in range(1, 7)]
+    interp_vals = [_as_int(answers.get(f"LPFS{i:02d}")) for i in range(7, 13)]
+    self_present = [v for v in self_vals if v is not None]
+    interp_present = [v for v in interp_vals if v is not None]
+    values = self_present + interp_present
+    scores: dict[str, Any] = {}
+    if values:
+        scores["lpfs_sum"] = sum(values)
+    if self_present:
+        scores["lpfs_self"] = sum(self_present)
+    if interp_present:
+        scores["lpfs_interpersonal"] = sum(interp_present)
+    return {
+        "scores": scores,
+        "answered_count": len(values),
+        "scoring": "lpfs_bf_sum",
+    }
+
+
 def _score_opd_sf(answers: dict[str, Any]) -> dict[str, Any]:
     values: list[int] = []
     for i in range(1, 13):
@@ -315,7 +364,7 @@ def _score_scl_k9(
     items = [_as_int(answers.get(f"SCL{i}")) for i in range(1, 10)]
     scored = (
         score_scl_k9(items, sex=sex, age=age)
-        if sex and age is not None
+        if sex in ("m", "f") and age is not None
         else score_scl_k9(items)
     )
     scores: dict[str, Any] = {
@@ -351,6 +400,19 @@ def compute_metrics_for_questionnaire(
         return _score_scl_k9(answers, sex=sex, age=age)
     if qid == "opd_sf":
         return _score_opd_sf(answers)
+    if qid == "pds_icd11":
+        return _score_pds_icd11(answers)
+    if qid == "lpfs_bf":
+        return _score_lpfs_bf(answers)
+    if qid == "screening":
+        from prom_api.surveys.addiction_match import enrich_screening_metrics
+
+        base = {
+            "scores": {},
+            "answered_count": len([k for k, v in answers.items() if v is not None and v != ""]),
+            "scoring": "screening",
+        }
+        return enrich_screening_metrics(base, answers)
     return {
         "scores": {},
         "answered_count": len([k for k, v in answers.items() if v is not None and v != ""]),

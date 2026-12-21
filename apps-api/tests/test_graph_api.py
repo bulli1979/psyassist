@@ -312,14 +312,19 @@ def test_ambulant_releases_initial_questionnaires_for_four_days(client, auth_hea
     assert row["survey_count"] == 2
 
 
-def test_stationaer_does_not_release_initial_questionnaires(client, auth_headers):
+def test_stationaer_releases_questionnaires_before_admission(client, auth_headers):
     created = client.post(
         "/graph/patients",
         headers=auth_headers,
         json=patient_payload(patient_number="31", care_setting="stationaer"),
     )
     assert created.status_code == 201
-    assert created.json()["waves"] == []
+    waves = created.json()["waves"]
+    assert len(waves) == 1
+    assert waves[0]["wave_number"] == 1
+    assert waves[0]["code_label"] == "B1-MZ1"
+    assert "vor dem stationären" in waves[0]["description"]
+    assert set(waves[0]["questionnaire_ids"]) == {"jipsi", "screening"}
 
 
 def test_measurement_export_repeats_patient_without_name(client, auth_headers):

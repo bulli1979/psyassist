@@ -369,6 +369,41 @@ a.btn {
   opacity: 0.55;
 }
 
+.addiction-panel {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+}
+
+.addiction-panel-match {
+  border-color: rgba(180, 35, 24, 0.35);
+  background: #fff8f6;
+}
+
+.addiction-panel-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.addiction-panel-line {
+  margin: 0.35rem 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.addiction-panel-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+}
+
+.addiction-panel-ki {
+  color: #b42318;
+  font-weight: 600;
+}
+
 .metrics-list {
   margin: 0;
 }

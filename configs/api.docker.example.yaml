@@ -1,4 +1,5 @@
-# API-Config im Docker-Compose-Profil local-fs (Ordner unter /data)
+# API-Config im Docker-Compose-Profil local-fs (Ordner unter /data).
+# Lokal: nach api.docker.yaml kopieren (gitignored). Startskript legt die Datei bei Bedarf an.
 
 storage:
   root: /data
