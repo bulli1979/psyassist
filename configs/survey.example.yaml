@@ -1,0 +1,16 @@
+# Beispiel-Config Umfrage-App (öffentlicher Deeplink). Keine Secrets.
+
+api:
+  survey_base_url: "http://localhost:8080/survey"
+
+ui:
+  mobile_first: true
+  one_question_per_page: true
+  # Deeplink-Pfad relativ zur App: /s/{uuid}
+  path_template: "/s/{uuid}"
+
+behavior:
+  save_on_every_navigation: true
+  require_explicit_complete: true
+  # nach Abschliessen: invalidate (Klinik-Default); TTL später
+  after_complete: invalidate

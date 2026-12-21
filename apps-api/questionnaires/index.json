@@ -1,0 +1,66 @@
+{
+  "version": 3,
+  "default_questionnaire_id": "jipsi",
+  "questionnaires": [
+    {
+      "id": "jipsi",
+      "file": "jipsi.v1.json",
+      "status": "active",
+      "title": "GIPSY / JIPSI"
+    },
+    {
+      "id": "screening",
+      "file": "screening.v1.json",
+      "status": "active",
+      "title": "Screening"
+    },
+    {
+      "id": "ebi",
+      "file": "ebi.v1.json",
+      "status": "active",
+      "title": "EBI (emotionaler Durchbruch)"
+    },
+    {
+      "id": "opd_kf",
+      "file": "opd_kf.v1.json",
+      "status": "active",
+      "title": "OPD-KF"
+    },
+    {
+      "id": "opd_kf36",
+      "file": "opd_kf36.v1.json",
+      "status": "active",
+      "title": "OPD-KF36 (Kurz)"
+    },
+    {
+      "id": "entlassung",
+      "file": "entlassung.v1.json",
+      "status": "active",
+      "title": "Entlassungsbogen"
+    },
+    {
+      "id": "ace_d",
+      "file": "ace_d.v1.json",
+      "status": "active",
+      "title": "ACE-D"
+    },
+    {
+      "id": "scl_k9",
+      "file": "scl_k9.v1.json",
+      "status": "active",
+      "title": "SCL-K-9"
+    },
+    {
+      "id": "anamnesebogen",
+      "file": "anamnesebogen.v1.json",
+      "status": "active",
+      "title": "Anamnesebogen"
+    },
+    {
+      "id": "opd_sf",
+      "file": "opd_sf.v1.json",
+      "status": "active",
+      "title": "OPD-SF"
+    }
+  ]
+}

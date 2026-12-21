@@ -1,0 +1,8 @@
+.venv
+data
+.git
+*.md
+**/__pycache__
+**/*.pyc
+!vendor/gi_ps/**/__pycache__/
+!vendor/gi_ps/**/*.pyc

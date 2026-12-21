@@ -1,0 +1,581 @@
+{
+  "id": "entlassung",
+  "version": "1.0.0",
+  "title": "Patienteneinschätzung zum Therapieverlauf (Entlassungsbogen)",
+  "short_title": "Entlassung",
+  "locale": "de-DE",
+  "status": "draft",
+  "description": "Patienteneinschätzung zum Therapieverlauf (Entlassungsbogen).",
+  "sections": [
+    {
+      "id": "verlauf",
+      "title": "Therapieverlauf"
+    },
+    {
+      "id": "therapieformen",
+      "title": "Therapieformen"
+    },
+    {
+      "id": "bewertung",
+      "title": "Bewertung"
+    },
+    {
+      "id": "ziele",
+      "title": "Therapieziele"
+    },
+    {
+      "id": "nachsorge",
+      "title": "Nachsorge"
+    }
+  ],
+  "items": [
+    {
+      "id": "ENT_VERLAUF",
+      "section_id": "verlauf",
+      "domain": "discharge",
+      "label": "Schätzen Sie bitte mit einigen Sätzen (oder ggf. Stichpunkten) den Verlauf Ihrer Therapie ein.",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "ENT_TH_VORBEREITENDE_EINZELTHERAPIE",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "vorbereitende Einzeltherapie: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_EINZELTHERAPIE",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Einzeltherapie: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_GRUPPENTHERAPIE",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Gruppentherapie: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_EINZEL_IN_GRUPPE",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Einzelgespräche im Rahmen der Gruppentherapie: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_HAUSGRUPPE",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Hausgruppe: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_GESTALTUNGSTHERAPIE",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Gestaltungstherapie: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_KBT",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Kommunikative Bewegungstherapie (KBT): Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_MUSIKTHERAPIE",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Musiktherapie: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_SOZIALES_KOMPETENZTRAINING",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Soziales Kompetenztraining: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_SKILLTRAINING",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Skilltraining: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_KONFLIKTSPIEL",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Konfliktspiel: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_AUTOGENES_TRAINING",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Autogenes Training: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_STUHL",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Stuhl: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_HOLZBILDHAUER",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Holzbildhauer: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_ESSVISITE",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Essvisite: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_KOERPERWAHRNEHMUNG",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Körperwahrnehmungsgruppe: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_TH_SONSTIGES",
+      "section_id": "therapieformen",
+      "domain": "discharge",
+      "label": "Sonstiges: Teilnahme / Hilfreichkeit",
+      "type": "likert",
+      "options": [
+        {
+          "value": 0,
+          "label": "nicht teilgenommen"
+        },
+        {
+          "value": 1,
+          "label": "teilgenommen, nicht hilfreich"
+        },
+        {
+          "value": 2,
+          "label": "teilgenommen, hilfreich"
+        },
+        {
+          "value": 3,
+          "label": "teilgenommen, sehr hilfreich"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_WICHTIGSTE",
+      "section_id": "bewertung",
+      "domain": "discharge",
+      "label": "Welche Therapieform war für Sie am wichtigsten?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ENT_GEHOLFEN",
+      "section_id": "bewertung",
+      "domain": "discharge",
+      "label": "Welche Therapieform hat Ihnen am meisten geholfen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ENT_WOBEI",
+      "section_id": "bewertung",
+      "domain": "discharge",
+      "label": "Wobei hat sie Ihnen geholfen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ENT_BEZUG",
+      "section_id": "bewertung",
+      "domain": "discharge",
+      "label": "Haben sich die Therapieformen Ihrer Meinung nach inhaltlich aufeinander bezogen?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 2,
+          "label": "Ja"
+        },
+        {
+          "value": 1,
+          "label": "teilweise"
+        },
+        {
+          "value": 0,
+          "label": "Nein"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ENT_BEZUG_TEXT",
+      "section_id": "bewertung",
+      "domain": "discharge",
+      "label": "Falls ja/teilweise: welche Therapieformen bezogen sich aufeinander?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ENT_ZIEL1",
+      "section_id": "ziele",
+      "domain": "discharge",
+      "label": "Therapieziel 1 (aus der Therapievereinbarung)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ENT_ZIEL1_ERREICHT",
+      "section_id": "ziele",
+      "domain": "discharge",
+      "label": "Ziel 1 erreicht? (1 = nicht erreicht … 10 = erreicht)",
+      "type": "scale10",
+      "option_set": "scale_0_10",
+      "required": false,
+      "min": 1,
+      "max": 10
+    },
+    {
+      "id": "ENT_NEUE_ZIELE",
+      "section_id": "ziele",
+      "domain": "discharge",
+      "label": "Sind für Sie im Verlauf der Therapie neue Ziele hinzugekommen? Wenn ja, welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ENT_AMBULANT",
+      "section_id": "nachsorge",
+      "domain": "discharge",
+      "label": "Wollen Sie sich in eine ambulante psychotherapeutische Weiterbehandlung begeben?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ENT_ANREGUNGEN",
+      "section_id": "nachsorge",
+      "domain": "discharge",
+      "label": "Welche Anregungen haben Sie an das Behandlungsteam?",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

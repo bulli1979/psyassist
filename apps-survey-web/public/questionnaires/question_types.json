@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "description": "Kanonische Fragetypen für alle Fragebögen. Neue Typen hier ergänzen; UI und Validierung lesen nur diesen Katalog.",
+  "types": [
+    {
+      "id": "likert",
+      "title": "Likert-Skala",
+      "description": "Geordnete Einzelauswahl mit festen Stufen (z. B. PROMIS, SSS-8).",
+      "requires_options": true,
+      "answer_value": "scalar",
+      "ui_hint": "radio_scale",
+      "aliases": ["scale"]
+    },
+    {
+      "id": "choice",
+      "title": "Einzelauswahl",
+      "description": "Diskrete Einzelauswahl ohne zwingende Ordinalität (Ja/Nein, Kategorien).",
+      "requires_options": true,
+      "answer_value": "scalar",
+      "ui_hint": "radio",
+      "aliases": ["select", "single_choice"]
+    },
+    {
+      "id": "scale10",
+      "title": "Numerische Skala 0–10",
+      "description": "Schmerzstärke o. Ä.; Optionen 0..10 oder min/max.",
+      "requires_options": false,
+      "answer_value": "number",
+      "ui_hint": "numeric_scale",
+      "default_min": 0,
+      "default_max": 10,
+      "aliases": []
+    },
+    {
+      "id": "number",
+      "title": "Zahleneingabe",
+      "description": "Freie Zahl (Alter, Mengen); optional min/max.",
+      "requires_options": false,
+      "answer_value": "number",
+      "ui_hint": "number_input",
+      "aliases": []
+    },
+    {
+      "id": "text",
+      "title": "Freitext",
+      "description": "Kurzer oder langer Text.",
+      "requires_options": false,
+      "answer_value": "string",
+      "ui_hint": "text_input",
+      "aliases": []
+    },
+    {
+      "id": "code",
+      "title": "Code / Importfeld",
+      "description": "Opaker Code aus Import/Legacy; in der Patientenerfassung i. d. R. nicht angezeigt.",
+      "requires_options": false,
+      "answer_value": "string",
+      "ui_hint": "hidden",
+      "aliases": []
+    }
+  ]
+}

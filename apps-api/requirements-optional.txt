@@ -1,0 +1,10 @@
+# Nur nötig bei Remote-Storage-Strategien
+psycopg[binary]==3.2.3
+neo4j==5.26.0
+boto3==1.35.76
+
+# Embedding (Qwen3-Embedding-4B) — GPU empfohlen
+sentence-transformers>=3.0.0
+torch>=2.2.0
+transformers>=4.51.0
+accelerate>=0.33.0

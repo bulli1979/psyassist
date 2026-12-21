@@ -1,0 +1,659 @@
+{
+  "id": "opd_kf",
+  "version": "1.0.0",
+  "title": "OPD-Konfliktfragebogen (OPD-KF)",
+  "short_title": "OPD-KF",
+  "locale": "de-DE",
+  "status": "draft",
+  "description": "Items nach Benecke et al. 2018, Anhang Tabelle A3. Skala 0–4. K6p ggf. gegen Anhang gegenlesen.",
+  "sections": [
+    {
+      "id": "k0",
+      "title": "K0: Abgewehrte Konflikt- und Gefühlswahrnehmung"
+    },
+    {
+      "id": "k1a",
+      "title": "K1a: Individuation vs. Abhängigkeit aktiv"
+    },
+    {
+      "id": "k1p",
+      "title": "K1p: Individuation vs. Abhängigkeit passiv"
+    },
+    {
+      "id": "k2a",
+      "title": "K2a: Unterwerfung vs. Kontrolle aktiv"
+    },
+    {
+      "id": "k2p",
+      "title": "K2p: Unterwerfung vs. Kontrolle passiv"
+    },
+    {
+      "id": "k3a",
+      "title": "K3a: Versorgung vs. Autarkie aktiv"
+    },
+    {
+      "id": "k3p",
+      "title": "K3p: Versorgung vs. Autarkie passiv"
+    },
+    {
+      "id": "k4a",
+      "title": "K4a: Selbstwertkonflikt aktiv"
+    },
+    {
+      "id": "k4p",
+      "title": "K4p: Selbstwertkonflikt passiv"
+    },
+    {
+      "id": "k5a",
+      "title": "K5a: Schuldkonflikt aktiv"
+    },
+    {
+      "id": "k5p",
+      "title": "K5p: Schuldkonflikt passiv"
+    },
+    {
+      "id": "k6a",
+      "title": "K6a: Ödipaler Konflikt aktiv"
+    },
+    {
+      "id": "k6p",
+      "title": "K6p: Ödipaler Konflikt passiv"
+    }
+  ],
+  "items": [
+    {
+      "id": "OPDKF_K0_1",
+      "section_id": "k0",
+      "domain": "k0",
+      "label": "Starke Gefühle sind mir fremd.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K0_2",
+      "section_id": "k0",
+      "domain": "k0",
+      "label": "Ich bleibe im Umgang mit anderen Menschen immer sachlich.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K0_3",
+      "section_id": "k0",
+      "domain": "k0",
+      "label": "Meine Kollegen/Kolleginnen schätzen besonders meine Sachlichkeit.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K0_4",
+      "section_id": "k0",
+      "domain": "k0",
+      "label": "Im Krankheitsfall muss der Körper halt repariert werden.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1a_1",
+      "section_id": "k1a",
+      "domain": "k1a",
+      "label": "Für mich persönlich sind enge Bindungen nicht so wichtig.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1a_2",
+      "section_id": "k1a",
+      "domain": "k1a",
+      "label": "Gruppen und Gemeinschaften sind nichts für mich, weil sie meinem Freiheitsdrang im Weg stehen.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1a_3",
+      "section_id": "k1a",
+      "domain": "k1a",
+      "label": "Ich lasse mich ungern auf engere soziale Kontakte ein, weil das schnell in Verpflichtung ausartet.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1a_4",
+      "section_id": "k1a",
+      "domain": "k1a",
+      "label": "Die viel gelobte Teamarbeit wird heutzutage überschätzt – ich arbeite lieber für mich.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1p_1",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "Schon der Gedanke an mögliche Trennungen löst bei mir starke Angst aus.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1p_2",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "Ich wünsche mir oft, ich könnte mit meinem/r Partner/in für immer verschmelzen.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1p_3",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "Wenn ich alleine bin, fühle ich mich oft schwach oder hilflos.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1p_4",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "Manchmal fühlen sich andere Menschen von meinem Bedürfnis nach Nähe überfordert.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K1p_5",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "Bei Partnerschaftskonflikten gebe ich lieber nach, um eine mögliche Trennung zu vermeiden.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2a_1",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "Ich habe einen starken Willen und gehe körperlich über meine Leistungsgrenzen hinaus.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2a_2",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "„Geld ist Macht“ – ich nutze meine eigenen Finanzmittel gerne auch mal dazu, um die Dinge nach meinen Vorstellungen zu beeinflussen.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2a_3",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "Kontrolle zu haben, ist für mich sehr wichtig.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2a_4",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "Klare Hierarchien sind in Gruppen nun mal notwendig – ich übernehme da gerne Führungsverantwortung.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2a_5",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "Man darf sich auch durch Krankheiten nicht unterkriegen lassen – ich würde auf jeden Fall meinen Willen mit aller Macht dagegen stellen.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2a_6",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "Mein Körper ist im Wesentlichen ein Mittel, um bestimmte Dinge zu erreichen – dazu muss er gut funktionieren.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2a_7",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "Das schlimmste am Kranksein wäre/ist für mich, dadurch die Kontrolle zu verlieren und der Medizin ausgeliefert zu sein.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2p_1",
+      "section_id": "k2p",
+      "domain": "k2p",
+      "label": "Klare Hierarchien sind in Gruppen nun mal notwendig – wenn sich alle dem so einfügen würden wie ich, dann wäre die Welt ruhiger und geordneter.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2p_2",
+      "section_id": "k2p",
+      "domain": "k2p",
+      "label": "Oftmals denke ich, ich müsste mich mehr wehren gegen Menschen die über mich bestimmen wollen – meist gehe ich einer solchen Konfrontation aber aus dem Weg.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2p_3",
+      "section_id": "k2p",
+      "domain": "k2p",
+      "label": "Andere reagieren oftmals ungehalten oder ärgerlich auf mich, obwohl ich mich nur an klare Regeln halte und meine Aufgaben erfülle.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K2p_4",
+      "section_id": "k2p",
+      "domain": "k2p",
+      "label": "Letztlich sind die „Untergebenen“ den „Oberen“ ausgeliefert.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3a_1",
+      "section_id": "k3a",
+      "domain": "k3a",
+      "label": "Für mich selbst brauche ich eigentlich nicht viel.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3a_2",
+      "section_id": "k3a",
+      "domain": "k3a",
+      "label": "Andere benutzen Krankheit auch schon mal, um sich versorgen zu lassen – mir wäre das ein Graus.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3a_3",
+      "section_id": "k3a",
+      "domain": "k3a",
+      "label": "Mir ist sehr wichtig, dass es den anderen gut geht – ich selbst bin eher anspruchslos.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3a_4",
+      "section_id": "k3a",
+      "domain": "k3a",
+      "label": "Im Beruf gebe ich sehr viel (für die Firma, Kollegen) – ich werde wegen meines aufopfernden Einsatzes geschätzt.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3a_5",
+      "section_id": "k3a",
+      "domain": "k3a",
+      "label": "Für mich selbst etwas bei anderen einzufordern, fällt mir sehr schwer.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3a_6",
+      "section_id": "k3a",
+      "domain": "k3a",
+      "label": "Ich achte auf die Bedürfnisse von anderen mehr als auf meine eigenen.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3p_1",
+      "section_id": "k3p",
+      "domain": "k3p",
+      "label": "Wenn ich krank bin, achte ich sehr darauf, dass alle sich darum bemühen, damit es mir besser geht.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3p_2",
+      "section_id": "k3p",
+      "domain": "k3p",
+      "label": "Mir ist es extrem wichtig, dass ich mich jederzeit auf die Hilfe und Unterstützung von anderen Menschen verlassen kann.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3p_3",
+      "section_id": "k3p",
+      "domain": "k3p",
+      "label": "Unterstützung durch andere zu bekommen, ist sehr wichtig für mich.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K3p_4",
+      "section_id": "k3p",
+      "domain": "k3p",
+      "label": "Menschen um mich zu haben, auf deren Unterstützung und Hilfe ich zählen kann, ist das Allerwichtigste für mich.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4a_1",
+      "section_id": "k4a",
+      "domain": "k4a",
+      "label": "Ich glaube, dass ich vieles besser kann als die meisten anderen.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4a_2",
+      "section_id": "k4a",
+      "domain": "k4a",
+      "label": "Andere beneiden mich um meine sexuelle Ausstrahlung/Potenz.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4a_3",
+      "section_id": "k4a",
+      "domain": "k4a",
+      "label": "Mein Körper ist leistungsfähiger als der von anderen.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4a_4",
+      "section_id": "k4a",
+      "domain": "k4a",
+      "label": "Andere schauen zu mir auf.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4a_5",
+      "section_id": "k4a",
+      "domain": "k4a",
+      "label": "Ich bin recht selbstsicher und habe auch allen Grund dazu.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4p_1",
+      "section_id": "k4p",
+      "domain": "k4p",
+      "label": "Oft schäme ich mich, weil ich so bin wie ich bin.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4p_2",
+      "section_id": "k4p",
+      "domain": "k4p",
+      "label": "Krankheit bestätigt eigentlich nur, dass ich zu nichts wirklich tauge.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4p_3",
+      "section_id": "k4p",
+      "domain": "k4p",
+      "label": "Ich denke oft, dass ich irgendwie nicht so viel wert bin wie viele andere.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K4p_4",
+      "section_id": "k4p",
+      "domain": "k4p",
+      "label": "Ich habe das Gefühl, als Mensch nicht viel zu gelten.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5a_1",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "Für Dinge die schief laufen, fühle ich mich selten verantwortlich.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5a_2",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "Gefühle von Reue oder Schuld empfinde ich sehr selten.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5a_3",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "Wenn Fehler passieren, sind meistens andere dafür verantwortlich – ich zieh mir den Schuh nicht an.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5a_4",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "Wenn Probleme auftreten, lasse ich mir keine Schuldgefühle einreden.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5a_5",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "Wenn sich andere ausnutzen oder austricksen lassen, sind sie in der Regel selbst schuld.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5p_1",
+      "section_id": "k5p",
+      "domain": "k5p",
+      "label": "Auch bei offensichtlichen Fehlern von anderen fühle ich mich für die Schwierigkeiten verantwortlich.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5p_2",
+      "section_id": "k5p",
+      "domain": "k5p",
+      "label": "Ich fühle mich häufig für Dinge verantwortlich, bei denen andere sagen, dass ich nichts dafür kann.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5p_3",
+      "section_id": "k5p",
+      "domain": "k5p",
+      "label": "Ich fühle mich fast immer schuldig.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K5p_4",
+      "section_id": "k5p",
+      "domain": "k5p",
+      "label": "Wenn ich was für andere tun kann, fühle ich mich zumindest kurzfristig weniger schuldig.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6a_1",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "Ich glaube, Erotik und Sexualität sind für mich wichtiger als für die meisten anderen.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6a_2",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "Ich gerate häufiger in „Dreiecksbeziehungen“.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6a_3",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "Ich bin irgendwie stark darauf angewiesen, dass sich andere für mich als Frau/Mann interessieren.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6a_4",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "Ich lege großen Wert darauf, dass ich als Mann/Frau begehrt werde.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6a_5",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "Ich genieße es, einen Mann/eine Frau zu „erobern“.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6a_6",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "Ich genieße es, mit anderen zu konkurrieren.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6a_7",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "Mit dem Alter an Attraktivität zu verlieren, ist eine Vorstellung, die ich kaum ertrage.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6p_1",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "Mir ist es sehr recht, dass ich unauffällig bin und keine Aufmerksamkeit auf mich ziehe.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6p_2",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "Ich finde, die Sexualität wird allgemein deutlich überbewertet – für mich spielt das keine große Rolle.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6p_3",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "Wenn mich andere für erotisch halten, ist mir das unangenehm.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6p_4",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "Konkurrenzsituationen um Attraktivität und Erotik gehe ich aus dem Weg.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6p_5",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "Ich gehe jeglicher Form von Rivalität aus dem Weg.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6p_6",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "Den Satz „Stille Wasser sind tief“ habe ich in Bezug auf meine Person schon öfter gehört.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "OPDKF_K6p_7",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "Sexualität ist mir eher peinlich.",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true
+    }
+  ]
+}

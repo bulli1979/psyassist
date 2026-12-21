@@ -1,0 +1,65 @@
+# API-Config für Kubernetes mit Postgres / Qdrant / Neo4j (Overlay full)
+
+storage:
+  root: /data
+  data:
+    strategy: postgres
+    postgres:
+      url_env: DATABASE_URL
+    local:
+      path: /data/db
+  vector:
+    strategy: qdrant
+    qdrant:
+      url_env: QDRANT_URL
+      collection: gi_ps_prom
+    local:
+      path: /data/vectors
+  graph:
+    strategy: neo4j
+    neo4j:
+      bolt_url_env: NEO4J_BOLT_URL
+      user_env: NEO4J_USER
+      password_env: NEO4J_PASSWORD
+    local:
+      path: /data/graph
+  documents:
+    strategy: local
+    local:
+      path: /data/documents
+
+auth:
+  mode: msal
+  audience: "api://prom-api"
+
+survey:
+  public_base_url: "http://localhost:30003"
+  path_template: "/s/{uuid}"
+  after_complete: invalidate
+
+graph:
+  similar:
+    criteria: ["diagnosen", "alter", "geschlecht"]
+    limit: 10
+
+rag:
+  top_k: 6
+  collection: gi_ps_prom
+
+cors:
+  allow_origins:
+    - http://localhost:30000
+    - http://localhost:30001
+    - http://localhost:30002
+    - http://localhost:30003
+    - http://localhost:30808
+    - http://localhost:3000
+    - http://localhost:3001
+    - http://localhost:3002
+    - http://localhost:3003
+    - http://localhost:8080
+    - http://chat.prom.local
+    - http://settings.prom.local
+    - http://patient.prom.local
+    - http://survey.prom.local
+    - http://api.prom.local

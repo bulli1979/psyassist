@@ -1,0 +1,196 @@
+# Alles lokal starten (document-cration ausgeschlossen).
+# Start:
+#   docker compose -f deploy/docker-compose.yml --env-file configs/compose.env up --build
+# Minimal-Profil (nur local storage):
+#   docker compose -f deploy/docker-compose.yml --profile apps up --build
+
+name: prom
+
+services:
+  api:
+    profiles: ["apps", "full"]
+    build:
+      context: ../apps-api
+    ports:
+      - "8080:8080"
+    environment:
+      CONFIG_PATH: /config/api.yaml
+      AUTH_MODE: ${AUTH_MODE:-msal}
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+      AUTH_AUDIENCE: ${AUTH_AUDIENCE:-api://prom-api}
+      DATA_ROOT: /data
+      SURVEY_PUBLIC_BASE_URL: ${SURVEY_PUBLIC_BASE_URL:-http://localhost:3003}
+      INGEST_WATCH_DIR: /ingest-in
+      # Ollama auf dem Host (Docker Desktop: host.docker.internal)
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-qwen3-embedding:4b}
+      EMBEDDING_ALLOW_HASH_FALLBACK: ${EMBEDDING_ALLOW_HASH_FALLBACK:-1}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:latest}
+      GI_PS_ROOT: /gi_ps
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../configs/api.docker.yaml:/config/api.yaml:ro
+      - ../deploy/ingest-in:/ingest-in
+      - ../vendor/gi_ps:/gi_ps:ro
+      - C:/Windows/Fonts/arial.ttf:/fonts/arial.ttf:ro
+      - C:/Windows/Fonts/arialbd.ttf:/fonts/arialbd.ttf:ro
+      - prom_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  chat-web:
+    profiles: ["apps", "full"]
+    build:
+      context: ../apps-chat-web
+    ports:
+      - "3000:80"
+    environment:
+      API_BASE_URL: ${API_PUBLIC_URL:-http://localhost:8080}
+      AUTH_MODE: ${AUTH_MODE:-msal}
+      TENANT_ID: ${ENTRA_TENANT_ID:-}
+      CLIENT_ID: ${CHAT_CLIENT_ID:-}
+      API_SCOPE: ${API_SCOPE:-api://prom-api/.default}
+      REDIRECT_URI: http://localhost:3000
+      CHAT_APP_URL: ${CHAT_APP_URL:-http://localhost:3000}
+      PATIENT_APP_URL: ${PATIENT_APP_URL:-http://localhost:3002}
+      SETTINGS_APP_URL: ${SETTINGS_APP_URL:-http://localhost:3001}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  settings-web:
+    profiles: ["apps", "full"]
+    build:
+      context: ../apps-settings-web
+    ports:
+      - "3001:80"
+    environment:
+      API_BASE_URL: ${API_PUBLIC_URL:-http://localhost:8080}
+      AUTH_MODE: ${AUTH_MODE:-msal}
+      TENANT_ID: ${ENTRA_TENANT_ID:-}
+      CLIENT_ID: ${SETTINGS_CLIENT_ID:-}
+      API_SCOPE: ${API_SCOPE:-api://prom-api/.default}
+      REDIRECT_URI: http://localhost:3001
+      CHAT_APP_URL: ${CHAT_APP_URL:-http://localhost:3000}
+      PATIENT_APP_URL: ${PATIENT_APP_URL:-http://localhost:3002}
+      SETTINGS_APP_URL: ${SETTINGS_APP_URL:-http://localhost:3001}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  patient-web:
+    profiles: ["apps", "full"]
+    build:
+      context: ../apps-patient-web
+    ports:
+      - "3002:80"
+    environment:
+      API_BASE_URL: ${API_PUBLIC_URL:-http://localhost:8080}
+      AUTH_MODE: ${AUTH_MODE:-msal}
+      TENANT_ID: ${ENTRA_TENANT_ID:-}
+      CLIENT_ID: ${PATIENT_CLIENT_ID:-}
+      API_SCOPE: ${API_SCOPE:-api://prom-api/.default}
+      REDIRECT_URI: http://localhost:3002
+      CHAT_APP_URL: ${CHAT_APP_URL:-http://localhost:3000}
+      PATIENT_APP_URL: ${PATIENT_APP_URL:-http://localhost:3002}
+      SETTINGS_APP_URL: ${SETTINGS_APP_URL:-http://localhost:3001}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  survey-web:
+    profiles: ["apps", "full"]
+    build:
+      context: ../apps-survey-web
+    ports:
+      - "3003:80"
+    environment:
+      API_BASE_URL: ${API_PUBLIC_URL:-http://localhost:8080}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  ingest:
+    profiles: ["apps", "full"]
+    build:
+      context: ../apps-ingest
+    environment:
+      INGEST_CONFIG: /config/ingest.yaml
+      VECTOR_OUT: /data/vectors
+      API_BASE_URL: http://api:8080
+      INGEST_POLL_SECONDS: "5"
+      # Gleiche Quelle wie die API: Ollama auf dem Host, ohne Torch im Image
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-qwen3-embedding:4b}
+      EMBEDDING_ALLOW_HASH_FALLBACK: ${EMBEDDING_ALLOW_HASH_FALLBACK:-1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../configs/ingest.docker.yaml:/config/ingest.yaml:ro
+      - ../deploy/ingest-in:/ingest-in
+      - prom_data:/data
+    depends_on:
+      api:
+        condition: service_healthy
+
+  postgres:
+    profiles: ["full"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: prom
+      POSTGRES_PASSWORD: prom
+      POSTGRES_DB: prom
+    volumes:
+      - prom_pg:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  qdrant:
+    profiles: ["full"]
+    image: qdrant/qdrant:v1.12.1
+    ports:
+      - "6333:6333"
+    volumes:
+      - prom_qdrant:/qdrant/storage
+
+  neo4j:
+    profiles: ["full"]
+    image: neo4j:5-community
+    environment:
+      NEO4J_AUTH: neo4j/changeme
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - prom_neo4j:/data
+
+  # Optional: S3-kompatibler Object-Store. Nicht Teil von "full", weil
+  # minio/minio seit 2026 von Docker Hub entfernt wurde (Pull = "access denied").
+  # Andere Rechner starten oft nur noch aus lokalem Image-Cache.
+  # Start: --profile s3   | Image: Community-Fork (Chainguard)
+  minio:
+    profiles: ["s3"]
+    image: cgr.dev/chainguard/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - prom_minio:/data
+
+volumes:
+  prom_data:
+  prom_pg:
+  prom_qdrant:
+  prom_neo4j:
+  prom_minio:

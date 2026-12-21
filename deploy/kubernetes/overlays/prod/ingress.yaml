@@ -1,0 +1,64 @@
+# Host-basiertes Ingress (nginx). Für lokale Hosts z. B. in /etc/hosts eintragen:
+#   127.0.0.1 api.prom.local chat.prom.local settings.prom.local patient.prom.local survey.prom.local
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: prom
+  namespace: prom
+  labels:
+    app.kubernetes.io/part-of: prom
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "32m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: api.prom.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 8080
+    - host: chat.prom.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: chat-web
+                port:
+                  number: 80
+    - host: settings.prom.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: settings-web
+                port:
+                  number: 80
+    - host: patient.prom.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: patient-web
+                port:
+                  number: 80
+    - host: survey.prom.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: survey-web
+                port:
+                  number: 80

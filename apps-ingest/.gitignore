@@ -1,0 +1,58 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+.cache/
+
+# Local data / runtime
+data/
+ingest-in/*
+!ingest-in/.gitkeep
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build / temp
+dist/
+build/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.pid
+*.tar
+
+# Keine Auftraggeber-Namen in oeffentlichen Repos
+*Stadtroda*

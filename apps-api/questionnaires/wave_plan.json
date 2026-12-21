@@ -1,0 +1,152 @@
+{
+  "version": 2,
+  "description": "Wellenpläne je Aufenthaltsform. MZ 1 (Aufnahme/vor Aufnahme) teilt dieselbe Fragebogen-Zuordnung über alle Settings. open_days = Offen-Fenster ab valid_from.",
+  "open_days": 4,
+  "by_care_setting": {
+    "stationaer": {
+      "open_days": 4,
+      "waves": [
+        {
+          "wave_number": 1,
+          "label": "vor Aufnahme",
+          "offset_days_from_admission": null,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Fragebögen vor dem stationären/tagesklinischen Eintritt."
+        },
+        {
+          "wave_number": 2,
+          "label": "bei Aufnahme",
+          "offset_days_from_admission": 0,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Befragung zum Aufnahmezeitpunkt."
+        },
+        {
+          "wave_number": 3,
+          "label": "2 Wochen nach Aufnahme",
+          "offset_days_from_admission": 14,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Verlaufskontrolle zwei Wochen nach Aufnahme."
+        },
+        {
+          "wave_number": 4,
+          "label": "5 Wochen nach Aufnahme",
+          "offset_days_from_admission": 35,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Verlaufskontrolle fünf Wochen nach Aufnahme."
+        },
+        {
+          "wave_number": 5,
+          "label": "8 Wochen nach Aufnahme",
+          "offset_days_from_admission": 56,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Verlaufskontrolle acht Wochen nach Aufnahme."
+        },
+        {
+          "wave_number": 6,
+          "label": "6 Monate nach Befragung 5",
+          "offset_days_from_wave_5": 183,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Nachbefragung sechs Monate nach MZ 5."
+        }
+      ]
+    },
+    "tagesklinik_tk": {
+      "open_days": 4,
+      "waves": [
+        {
+          "wave_number": 1,
+          "label": "vor Aufnahme",
+          "offset_days_from_admission": null,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Fragebögen vor dem stationären/tagesklinischen Eintritt."
+        },
+        {
+          "wave_number": 2,
+          "label": "bei Aufnahme",
+          "offset_days_from_admission": 0,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Befragung zum Aufnahmezeitpunkt."
+        },
+        {
+          "wave_number": 3,
+          "label": "2 Wochen nach Aufnahme",
+          "offset_days_from_admission": 14,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Verlaufskontrolle zwei Wochen nach Aufnahme."
+        },
+        {
+          "wave_number": 4,
+          "label": "5 Wochen nach Aufnahme",
+          "offset_days_from_admission": 35,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Verlaufskontrolle fünf Wochen nach Aufnahme."
+        },
+        {
+          "wave_number": 5,
+          "label": "8 Wochen nach Aufnahme",
+          "offset_days_from_admission": 56,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Verlaufskontrolle acht Wochen nach Aufnahme."
+        },
+        {
+          "wave_number": 6,
+          "label": "6 Monate nach Befragung 5",
+          "offset_days_from_wave_5": 183,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Nachbefragung sechs Monate nach MZ 5."
+        }
+      ]
+    },
+    "ambulant": {
+      "open_days": 4,
+      "waves": [
+        {
+          "wave_number": 1,
+          "label": "Aufnahme",
+          "offset_days_from_admission": null,
+          "questionnaire_ids": [
+            "jipsi",
+            "screening"
+          ],
+          "description": "Ambulante Aufnahmebefragung."
+        }
+      ]
+    }
+  }
+}

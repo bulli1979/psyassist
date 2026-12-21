@@ -1,0 +1,1205 @@
+{
+  "id": "jipsi",
+  "version": "1.3.0",
+  "title": "GIPSY – Gesundheitsinventar Psychosomatik",
+  "short_title": "GIPSY",
+  "locale": "de-DE",
+  "status": "active",
+  "description": "gi-ps nach Wutzler et al. 2023, ohne Screening. Modul 1 nur Soziodemografie, Modul 2 der psychosomatische Gesundheitszustand (PROMIS und SSS-8). Chronische Erkrankungen und die übrigen Screening-Fragen stehen im Screening-Bogen. Kennzahlen entstehen je Schwerpunkt aus den zugeordneten Fragen. Soziodemografie (Q03–Q12) wird nur einmal erhoben und in späteren Messzeitpunkten nicht erneut gefragt.",
+  "sections": [
+    {
+      "id": "soziodemografie",
+      "title": "Soziodemografie"
+    },
+    {
+      "id": "funktion",
+      "title": "Körperliche Funktion"
+    },
+    {
+      "id": "schlaf",
+      "title": "Schlaf"
+    },
+    {
+      "id": "erschoepfung",
+      "title": "Erschöpfung"
+    },
+    {
+      "id": "schmerz",
+      "title": "Schmerz"
+    },
+    {
+      "id": "somatisierung",
+      "title": "Somatisierung"
+    },
+    {
+      "id": "angst",
+      "title": "Angst"
+    },
+    {
+      "id": "depression",
+      "title": "Depressivität"
+    },
+    {
+      "id": "sozial",
+      "title": "Soziale Teilhabe"
+    }
+  ],
+  "items": [
+    {
+      "id": "Q03",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Haushalt:",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "lebe alleine"
+        },
+        {
+          "value": 1,
+          "label": "lebe mit Partner/ Kindern /Freunden"
+        },
+        {
+          "value": 2,
+          "label": "lebe im Pflegeheim, Wohnheim etc."
+        },
+        {
+          "value": 3,
+          "label": "keinen festen Wohnsitz"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q04",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Partner:",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "keine feste Partnerschaft"
+        },
+        {
+          "value": 1,
+          "label": "feste Partnerschaft"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q05",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Kinder:",
+      "type": "choice",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "keine Kinder"
+        },
+        {
+          "value": 1,
+          "label": "Kinder"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q06",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Höchster Schulabschluss:",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "(bisher) kein Schulabschluss"
+        },
+        {
+          "value": 1,
+          "label": "Förder-/Haupt-/ Volksschule (Abschluss nach der 9. Klasse)"
+        },
+        {
+          "value": 2,
+          "label": "Realschule/POS/MSA (Abschluss nach der 10. Klasse)"
+        },
+        {
+          "value": 3,
+          "label": "Abitur/ Fachabitur"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q07",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Höchster Berufsabschluss:",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "(bisher) kein Berufsabschluss"
+        },
+        {
+          "value": 1,
+          "label": "Lehre/ Fachschule"
+        },
+        {
+          "value": 2,
+          "label": "Fachhochschule/ Universität"
+        },
+        {
+          "value": 3,
+          "label": "sonstiges"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q08",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Berufstätigkeit:",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "vollzeitbeschäftigt"
+        },
+        {
+          "value": 1,
+          "label": "teilzeitbeschäftigt"
+        },
+        {
+          "value": 2,
+          "label": "arbeitssuchend/-los"
+        },
+        {
+          "value": 3,
+          "label": "nicht berufstätig (Haushalt, Rente, Krankheit, etc.)"
+        },
+        {
+          "value": 4,
+          "label": "sonstiges"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q09",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Arbeitsunfähigkeit:",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "keine Arbeitsunfähigkeit"
+        },
+        {
+          "value": 1,
+          "label": "bis zu 6 Wochen"
+        },
+        {
+          "value": 2,
+          "label": "7 Wochen bis 6 Monate"
+        },
+        {
+          "value": 3,
+          "label": "7 bis 18 Monate"
+        },
+        {
+          "value": 4,
+          "label": "länger als 18 Monate"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q10",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Rente:",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "keine Rente"
+        },
+        {
+          "value": 1,
+          "label": "laufendes Rentenverfahren"
+        },
+        {
+          "value": 2,
+          "label": "Rente auf Zeit"
+        },
+        {
+          "value": 3,
+          "label": "Rente auf Dauer"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q11",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Nationalität:",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Deutsch"
+        },
+        {
+          "value": 1,
+          "label": "übriges Europa"
+        },
+        {
+          "value": 2,
+          "label": "außerhalb Europas"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "Q12",
+      "section_id": "soziodemografie",
+      "domain": "soziodemografie",
+      "label": "Religion:",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "keine Glaubensgemeinschaft"
+        },
+        {
+          "value": 1,
+          "label": "christlich"
+        },
+        {
+          "value": 2,
+          "label": "muslimisch"
+        },
+        {
+          "value": 3,
+          "label": "jüdisch"
+        },
+        {
+          "value": 4,
+          "label": "andere Glaubensgemeinschaft"
+        }
+      ],
+      "ask_once": true
+    },
+    {
+      "id": "PAF11",
+      "section_id": "funktion",
+      "domain": "funktion",
+      "label": "Können Sie Hausarbeiten erledigen, z.B. staubsaugen oder Gartenarbeit?",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Ohne jede Schwierigkeiten"
+        },
+        {
+          "value": 4,
+          "label": "Mit geringen Schwierigkeiten"
+        },
+        {
+          "value": 3,
+          "label": "Mit einigen Schwierigkeiten"
+        },
+        {
+          "value": 2,
+          "label": "Mit großen Schwierigkeiten"
+        },
+        {
+          "value": 1,
+          "label": "Kann ich gar nicht"
+        }
+      ]
+    },
+    {
+      "id": "PAF21",
+      "section_id": "funktion",
+      "domain": "funktion",
+      "label": "Können Sie mit normaler Geschwindigkeit Treppen hoch- und runtergehen?",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Ohne jede Schwierigkeiten"
+        },
+        {
+          "value": 4,
+          "label": "Mit geringen Schwierigkeiten"
+        },
+        {
+          "value": 3,
+          "label": "Mit einigen Schwierigkeiten"
+        },
+        {
+          "value": 2,
+          "label": "Mit großen Schwierigkeiten"
+        },
+        {
+          "value": 1,
+          "label": "Kann ich gar nicht"
+        }
+      ]
+    },
+    {
+      "id": "PAF23",
+      "section_id": "funktion",
+      "domain": "funktion",
+      "label": "Können Sie 15 Minuten lang spazierengehen?",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Ohne jede Schwierigkeiten"
+        },
+        {
+          "value": 4,
+          "label": "Mit geringen Schwierigkeiten"
+        },
+        {
+          "value": 3,
+          "label": "Mit einigen Schwierigkeiten"
+        },
+        {
+          "value": 2,
+          "label": "Mit großen Schwierigkeiten"
+        },
+        {
+          "value": 1,
+          "label": "Kann ich gar nicht"
+        }
+      ]
+    },
+    {
+      "id": "PAF53",
+      "section_id": "funktion",
+      "domain": "funktion",
+      "label": "Können Sie Besorgungen machen und einkaufen gehen?",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Ohne jede Schwierigkeiten"
+        },
+        {
+          "value": 4,
+          "label": "Mit geringen Schwierigkeiten"
+        },
+        {
+          "value": 3,
+          "label": "Mit einigen Schwierigkeiten"
+        },
+        {
+          "value": 2,
+          "label": "Mit großen Schwierigkeiten"
+        },
+        {
+          "value": 1,
+          "label": "Kann ich gar nicht"
+        }
+      ]
+    },
+    {
+      "id": "Sleep109",
+      "section_id": "schlaf",
+      "domain": "schlaf",
+      "label": "Meine Schlafqualität war....",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Sehr schlecht"
+        },
+        {
+          "value": 4,
+          "label": "Schlecht"
+        },
+        {
+          "value": 3,
+          "label": "Mäßig"
+        },
+        {
+          "value": 2,
+          "label": "Gut"
+        },
+        {
+          "value": 1,
+          "label": "Sehr gut"
+        }
+      ]
+    },
+    {
+      "id": "Sleep116",
+      "section_id": "schlaf",
+      "domain": "schlaf",
+      "label": "Mein Schlaf war erfrischend.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 4,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Mäßig"
+        },
+        {
+          "value": 2,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 1,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "Sleep20",
+      "section_id": "schlaf",
+      "domain": "schlaf",
+      "label": "Ich hatte Schlafprobleme.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Mäßig"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "Sleep44",
+      "section_id": "schlaf",
+      "domain": "schlaf",
+      "label": "Ich hatte Schwierigkeiten einzuschlafen.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Mäßig"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "HI07",
+      "section_id": "erschoepfung",
+      "domain": "erschoepfung",
+      "label": "Ich bin erschöpft.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Etwas"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "AN3",
+      "section_id": "erschoepfung",
+      "domain": "erschoepfung",
+      "label": "Es fiel mir schwer, etwas anzufangen, weil ich müde war.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Etwas"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "FATEXP41",
+      "section_id": "erschoepfung",
+      "domain": "erschoepfung",
+      "label": "Ich fühlte mich im Allgemeinen schlapp.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Etwas"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "FATEXP40",
+      "section_id": "erschoepfung",
+      "domain": "erschoepfung",
+      "label": "Ich war im Allgemeinen erschöpft.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Etwas"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "PAININ9",
+      "section_id": "schmerz",
+      "domain": "schmerz",
+      "label": "Wie sehr beeinträchtigen Schmerzen Ihre Alltagsaktivitäten?",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Etwas"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "PAININ22",
+      "section_id": "schmerz",
+      "domain": "schmerz",
+      "label": "Wie sehr beeintächtigen Schmerzen Ihre häuslichen Tätigkeiten?",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Etwas"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "PAININ31",
+      "section_id": "schmerz",
+      "domain": "schmerz",
+      "label": "Wie sehr beeinträchtigen Schmerzen Ihre Fähigkeiten, an sozialen Aktivitäten?",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 3,
+          "label": "Etwas"
+        },
+        {
+          "value": 4,
+          "label": "Ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "Sehr"
+        }
+      ]
+    },
+    {
+      "id": "GLOBAL07",
+      "section_id": "schmerz",
+      "domain": "schmerz",
+      "label": "Wie würden Sie Ihre Schmerzen im Allgemeinen einschätzen?",
+      "type": "scale10",
+      "required": true,
+      "note": "0 = keine Schmerzen. 10 = schlimmster vorstellbarer Schmerz.",
+      "min": 0,
+      "max": 10,
+      "option_set": "scale_0_10"
+    },
+    {
+      "id": "SSS1",
+      "section_id": "somatisierung",
+      "domain": "somatisierung",
+      "label": "Bauchschmerzen oder Verdauungsprobleme",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittel"
+        },
+        {
+          "value": 3,
+          "label": "Stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "SSS2",
+      "section_id": "somatisierung",
+      "domain": "somatisierung",
+      "label": "Rückenschmerzen",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittel"
+        },
+        {
+          "value": 3,
+          "label": "Stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "SSS3",
+      "section_id": "somatisierung",
+      "domain": "somatisierung",
+      "label": "Schmerzen in Armen, Beinen oder Gelenken",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittel"
+        },
+        {
+          "value": 3,
+          "label": "Stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "SSS4",
+      "section_id": "somatisierung",
+      "domain": "somatisierung",
+      "label": "Kopfschmerzen",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittel"
+        },
+        {
+          "value": 3,
+          "label": "Stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "SSS5",
+      "section_id": "somatisierung",
+      "domain": "somatisierung",
+      "label": "Schmerzen im Brustbereich oder Kurzatmigkeit",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittel"
+        },
+        {
+          "value": 3,
+          "label": "Stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "SSS6",
+      "section_id": "somatisierung",
+      "domain": "somatisierung",
+      "label": "Schwindel",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittel"
+        },
+        {
+          "value": 3,
+          "label": "Stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "SSS7",
+      "section_id": "somatisierung",
+      "domain": "somatisierung",
+      "label": "Müdigkeit oder das Gefühl, keine Energie zu haben",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittel"
+        },
+        {
+          "value": 3,
+          "label": "Stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "SSS8",
+      "section_id": "somatisierung",
+      "domain": "somatisierung",
+      "label": "Schlafstörungen",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig"
+        },
+        {
+          "value": 2,
+          "label": "Mittel"
+        },
+        {
+          "value": 3,
+          "label": "Stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr Stark"
+        }
+      ]
+    },
+    {
+      "id": "EDANX01",
+      "section_id": "angst",
+      "domain": "angst",
+      "label": "Ich fürchte mich.",
+      "type": "likert",
+      "required": true,
+      "option_set": "promis_frequency"
+    },
+    {
+      "id": "EDANX40",
+      "section_id": "angst",
+      "domain": "angst",
+      "label": "Ich fand es schwer, auf etwas anderes zu achten als auf meine Angst.",
+      "type": "likert",
+      "required": true,
+      "option_set": "promis_frequency"
+    },
+    {
+      "id": "EDANX41",
+      "section_id": "angst",
+      "domain": "angst",
+      "label": "Mich haben meine Sorgen überwältigt.",
+      "type": "likert",
+      "required": true,
+      "option_set": "promis_frequency"
+    },
+    {
+      "id": "EDANX53",
+      "section_id": "angst",
+      "domain": "angst",
+      "label": "Ich fühlte mich unruhig.",
+      "type": "likert",
+      "required": true,
+      "option_set": "promis_frequency"
+    },
+    {
+      "id": "EDDEP04",
+      "section_id": "depression",
+      "domain": "depression",
+      "label": "Ich fühlte mich wertlos.",
+      "type": "likert",
+      "required": true,
+      "option_set": "promis_frequency"
+    },
+    {
+      "id": "EDDEP06",
+      "section_id": "depression",
+      "domain": "depression",
+      "label": "Ich fühlte mich hilflos.",
+      "type": "likert",
+      "required": true,
+      "option_set": "promis_frequency"
+    },
+    {
+      "id": "EDDEP29",
+      "section_id": "depression",
+      "domain": "depression",
+      "label": "Ich fühlte mich niedergeschlagen.",
+      "type": "likert",
+      "required": true,
+      "option_set": "promis_frequency"
+    },
+    {
+      "id": "EDDEP41",
+      "section_id": "depression",
+      "domain": "depression",
+      "label": "Ich fühlte mich hoffnungslos.",
+      "type": "likert",
+      "required": true,
+      "option_set": "promis_frequency"
+    },
+    {
+      "id": "SRPPER11",
+      "section_id": "sozial",
+      "domain": "sozial",
+      "label": "Es fällt mir schwer, allen meinen regelmässigen Freizeitaktivitäten mit anderen nachzugehen.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Nie"
+        },
+        {
+          "value": 4,
+          "label": "Selten"
+        },
+        {
+          "value": 3,
+          "label": "Manchmal"
+        },
+        {
+          "value": 2,
+          "label": "Oft"
+        },
+        {
+          "value": 1,
+          "label": "Immer"
+        }
+      ]
+    },
+    {
+      "id": "SRPPER18",
+      "section_id": "sozial",
+      "domain": "sozial",
+      "label": "Es fällt mir schwer, allen Aktivitäten nachzugehen, die ich mit meiner Familie machen möchte.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Nie"
+        },
+        {
+          "value": 4,
+          "label": "Selten"
+        },
+        {
+          "value": 3,
+          "label": "Manchmal"
+        },
+        {
+          "value": 2,
+          "label": "Oft"
+        },
+        {
+          "value": 1,
+          "label": "Immer"
+        }
+      ]
+    },
+    {
+      "id": "SRPPER23",
+      "section_id": "sozial",
+      "domain": "sozial",
+      "label": "Es fällt mir schwer, meine gewohnte Arbeit zu erledigen (einschlißlich der Arbeit zu Hause).",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Nie"
+        },
+        {
+          "value": 4,
+          "label": "Selten"
+        },
+        {
+          "value": 3,
+          "label": "Manchmal"
+        },
+        {
+          "value": 2,
+          "label": "Oft"
+        },
+        {
+          "value": 1,
+          "label": "Immer"
+        }
+      ]
+    },
+    {
+      "id": "SRPPER46",
+      "section_id": "sozial",
+      "domain": "sozial",
+      "label": "Es fällt mir schwer, allen Aktivitäten nachzugehen, die ich mit Freunden mache.",
+      "type": "likert",
+      "required": true,
+      "options": [
+        {
+          "value": 5,
+          "label": "Nie"
+        },
+        {
+          "value": 4,
+          "label": "Selten"
+        },
+        {
+          "value": 3,
+          "label": "Manchmal"
+        },
+        {
+          "value": 2,
+          "label": "Oft"
+        },
+        {
+          "value": 1,
+          "label": "Immer"
+        }
+      ]
+    }
+  ]
+}

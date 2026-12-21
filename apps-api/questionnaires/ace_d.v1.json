@@ -1,0 +1,140 @@
+{
+  "id": "ace_d",
+  "version": "1.1.0",
+  "title": "ACE-D – Belastende Kindheitserfahrungen",
+  "short_title": "ACE-D",
+  "locale": "de-DE",
+  "status": "draft",
+  "description": "10 Items, Ja/Nein. Summenscore 0–10 (Anzahl Ja-Kategorien). Anzeige: Summe + ausgeschriebene Ja-Kategorien. Keine Individualnormen. Bezug: vor dem 18. Geburtstag.",
+  "citation": "schaefer_ace_d",
+  "source_files": [
+    "Infos_ACE_Bogen.pdf"
+  ],
+  "scoring": {
+    "type": "sum",
+    "coding": {
+      "nein": 0,
+      "ja": 1
+    },
+    "sum_score": {
+      "min": 0,
+      "max": 10,
+      "formula": "sum(items)"
+    },
+    "display": [
+      "sum_score",
+      "yes_categories"
+    ],
+    "norms": null,
+    "category_labels": {
+      "ACE1": "emotionaler Missbrauch",
+      "ACE2": "körperliche Misshandlung",
+      "ACE3": "sexueller Missbrauch",
+      "ACE4": "emotionale Vernachlässigung",
+      "ACE5": "körperliche Vernachlässigung",
+      "ACE6": "Trennung von einem Elternteil",
+      "ACE7": "Gewalt gegen die Mutter",
+      "ACE8": "Substanzprobleme eines Haushaltsmitglieds",
+      "ACE9": "psychische Erkrankung eines Haushaltsmitglieds",
+      "ACE10": "Gefängnisaufenthalt eines Haushaltsmitglieds"
+    }
+  },
+  "sections": [
+    {
+      "id": "ace",
+      "title": "Vor Ihrem 18. Geburtstag"
+    }
+  ],
+  "items": [
+    {
+      "id": "ACE1",
+      "section_id": "ace",
+      "domain": "emotional_abuse",
+      "label": "Hat ein Elternteil oder ein anderer Erwachsener in Ihrem Haushalt Sie oft oder sehr oft… beschimpft, beleidigt, erniedrigt oder gedemütigt? oder …so gehandelt, dass Sie Angst hatten, Sie könnten körperlich verletzt werden?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE2",
+      "section_id": "ace",
+      "domain": "physical_abuse",
+      "label": "Hat ein Elternteil oder ein anderer Erwachsener in Ihrem Haushalt Sie oft oder sehr oft… gestoßen, gepackt, geschlagen oder etwas nach Ihnen geworfen? oder …Sie jemals so stark geschlagen, dass Sie Spuren davon aufwiesen oder verletzt wurden?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE3",
+      "section_id": "ace",
+      "domain": "sexual_abuse",
+      "label": "Hat ein Erwachsener oder eine Person, die mindestens 5 Jahre älter war Sie jemals… auf sexuelle Art und Weise angefasst oder gestreichelt oder Sie veranlasst deren Körper in sexueller Art und Weise zu berühren? oder …oralen, analen oder vaginalen Geschlechtsverkehr versucht mit Ihnen zu haben oder tatsächlich gehabt?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE4",
+      "section_id": "ace",
+      "domain": "emotional_neglect",
+      "label": "Haben Sie oft oder sehr oft empfunden, dass … niemand in Ihrer Familie Sie liebte oder dachte, Sie seien wichtig oder etwas Besonderes? oder …Ihre Familienangehörigen nicht aufeinander aufpassten, sich einander nicht nahe fühlten oder sich gegenseitig nicht unterstützten?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE5",
+      "section_id": "ace",
+      "domain": "physical_neglect",
+      "label": "Haben Sie oft oder sehr oft empfunden, dass … Sie nicht genug zu essen hatten, Sie schmutzige Kleidung tragen mussten und niemanden hatten, der Sie beschützte? oder …Ihre Eltern zu betrunken oder „high“ waren, um sich um Sie zu kümmern oder Sie zum Arzt zu bringen, wenn Sie es benötigten?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE6",
+      "section_id": "ace",
+      "domain": "parental_separation",
+      "label": "Verloren Sie jemals ein biologisches Elternteil durch Scheidung, dadurch, dass es Sie verlassen hat, oder aus anderen Gründen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE7",
+      "section_id": "ace",
+      "domain": "mother_treated_violently",
+      "label": "Wurde Ihre Mutter oder Stiefmutter… oft oder sehr oft gestoßen, gepackt, geschlagen oder wurde etwas nach ihr geworfen? oder …manchmal, oft oder sehr oft getreten, gebissen, mit der Faust oder mit einem harten Gegenstand geschlagen? oder …jemals über mindestens einige Minuten wiederholt geschlagen oder mit einer Pistole oder einem Messer bedroht?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE8",
+      "section_id": "ace",
+      "domain": "household_substance",
+      "label": "Haben Sie mit jemandem zusammengelebt, der Alkoholprobleme hatte, alkoholabhängig war oder Drogen konsumierte?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE9",
+      "section_id": "ace",
+      "domain": "household_mental_illness",
+      "label": "War ein Mitglied Ihres Haushalts depressiv oder psychisch krank oder hat ein Mitglied Ihres Haushalts einen Selbstmordversuch unternommen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ACE10",
+      "section_id": "ace",
+      "domain": "household_incarceration",
+      "label": "War ein Mitglied Ihres Haushalts im Gefängnis?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,5132 @@
+{
+  "id": "anamnesebogen",
+  "version": "1.0.0",
+  "title": "Anamnesebogen",
+  "short_title": "Anamnese",
+  "locale": "de-DE",
+  "status": "draft",
+  "description": "Anamnesebogen. Leer gebliebene Stellen gelten als vergessen, mit ?! gekennzeichnete Stellen als bewusst ausgelassen. Weitere Behandlungen und weitere Geschwister stehen als Einlegeblatt-Freitext. Abschnitt Sexualität nur soweit angeben, wie gewollt. Tabellen sind als feste Zeilen abgebildet. Die im Word-Bogen doppelt stehende Zeile «Tod des Ehepartners» ist einmal enthalten.",
+  "sections": [
+    {
+      "id": "beschwerden",
+      "title": "1. Angaben zu den Beschwerden"
+    },
+    {
+      "id": "familie",
+      "title": "2. Ursprungsfamilie"
+    },
+    {
+      "id": "kindheit",
+      "title": "3. Kindheit und Entwicklung"
+    },
+    {
+      "id": "sexualitaet",
+      "title": "4. Sexualität"
+    },
+    {
+      "id": "beruf",
+      "title": "5. Schule und Beruf"
+    },
+    {
+      "id": "erleben",
+      "title": "6. Belastende Erlebnisse im Erwachsenenalter"
+    },
+    {
+      "id": "aktuell",
+      "title": "7. Aktuelle Situation"
+    },
+    {
+      "id": "partnerschaft",
+      "title": "8. Familie und Partnerschaft"
+    },
+    {
+      "id": "veraenderungen",
+      "title": "9. Allgemeine Veränderungen"
+    },
+    {
+      "id": "positiv",
+      "title": "10. Positives im Leben / Unterstützung"
+    },
+    {
+      "id": "abschluss",
+      "title": "11. Abschluss"
+    }
+  ],
+  "items": [
+    {
+      "id": "ANA_1_1",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Welche Beschwerden führten Sie zu uns? (Nennen Sie alles, worunter Sie leiden, so wie es Ihnen jetzt gerade einfällt, so vollständig wie möglich.)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_1_HAUPT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Die 3 Hauptbeschwerden",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_2_1",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Wann begann Hauptbeschwerde 1 (Monat und Jahr)?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_2_2",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Wann begann Hauptbeschwerde 2 (Monat und Jahr)?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_2_3",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Wann begann Hauptbeschwerde 3 (Monat und Jahr)?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_3",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Hatte sich vor dem Beginn dieser Beschwerden in Ihrem Leben etwas Bemerkenswertes geändert (im guten wie im schlechten Sinne)?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_4",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Oder gab es vor Beginn der Hauptbeschwerden eine anhaltende Belastung in Ihrem Leben?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_5",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Was war ausschlaggebend, dass Sie gerade jetzt den Entschluss zu einer Psychotherapie gefasst haben?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_6",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Sind Sie aktuell in sonstiger Behandlung (ärztlich, psychotherapeutisch, physiotherapeutisch, homöopathisch, …)? Wenn ja, bei wem? Bitte geben Sie Name und Adresse an.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R1_ZEIT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Zeitraum (Monat/Jahr–Monat/Jahr) (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R1_NAME",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Name, Ort (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R1_SYMPT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Symptome (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R2_ZEIT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Zeitraum (Monat/Jahr–Monat/Jahr) (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R2_NAME",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Name, Ort (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R2_SYMPT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Symptome (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R3_ZEIT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Zeitraum (Monat/Jahr–Monat/Jahr) (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R3_NAME",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Name, Ort (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R3_SYMPT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Symptome (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R4_ZEIT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Zeitraum (Monat/Jahr–Monat/Jahr) (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R4_NAME",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Name, Ort (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R4_SYMPT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Symptome (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R5_ZEIT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Zeitraum (Monat/Jahr–Monat/Jahr) (5)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R5_NAME",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Name, Ort (5)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_7_R5_SYMPT",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Frühere ambulante Behandlung: Symptome (5)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_8",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Weitere frühere Behandlungen (Einlegeblatt): Zeitraum, Name und Ort, Symptome",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_9",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "Trugen diese Erkrankungen zur Entstehung Ihrer jetzigen Krankheit bei? Wenn ja: welche und wie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_1_10",
+      "section_id": "beschwerden",
+      "domain": "anamnese",
+      "label": "War eine dieser Erkrankungen zufälligerweise kurz vor oder während des Beginns Ihrer jetzigen Erkrankung? Wenn ja: welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_1",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Ich war als Kind",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "erwünscht"
+        },
+        {
+          "value": 2,
+          "label": "unerwünscht"
+        },
+        {
+          "value": 3,
+          "label": "als andersgeschlechtliches Kind erwünscht"
+        },
+        {
+          "value": 0,
+          "label": "weiß nicht"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_2_VERLAUF",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Schwangerschaft und Entbindung (als Sie geboren wurden) verliefen",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "leicht"
+        },
+        {
+          "value": 2,
+          "label": "schwer"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_2_KOMPL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Schwangerschaft und Entbindung verliefen",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "ohne Komplikationen"
+        },
+        {
+          "value": 2,
+          "label": "mit Komplikationen"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_ALTER_GEBURT",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Sein Alter bei Ihrer Geburt",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_ALTER_JETZT",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Sein aktuelles Alter",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_BERUF_ERL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Sein erlernter Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_BERUF_AUS",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Sein hauptsächlich ausgeübter Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_BILDUNG",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Seine Schul- und Hochschulbildung",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_ABSCHLUSS",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Welchen Abschluss hat er?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_RENTE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Ist er berentet? Wenn ja, seit wann?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_RENTE_GRUND",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Grund der Berentung",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_TOD",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Evtl. verstorben? Wenn ja, wann?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_EIG1",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Was für ein Mensch war Ihr Vater, als Sie Kind waren? Eigenschaft 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_EIG2",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Was für ein Mensch war Ihr Vater, als Sie Kind waren? Eigenschaft 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_EIG3",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Was für ein Mensch war Ihr Vater, als Sie Kind waren? Eigenschaft 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_EIG4",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Was für ein Mensch war Ihr Vater, als Sie Kind waren? Eigenschaft 4",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_EIG5",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Was für ein Mensch war Ihr Vater, als Sie Kind waren? Eigenschaft 5",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_GELIEBT",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Fühlten Sie sich von Ihrem Vater geliebt und akzeptiert?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_ABGEHALTEN",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Was hielt Ihren Vater davon ab, sich Ihnen als Kind mehr zu widmen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_KRANK",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Welche Krankheiten, psychische oder soziale Probleme hatte er?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_GEFUEHL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Wie drückte Ihr Vater Ihnen gegenüber Gefühle aus?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_V_BEISPIEL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Vater: Nennen Sie eine Beispielsituation.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_ALTER_GEBURT",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Ihr Alter bei Ihrer Geburt",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_ALTER_JETZT",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Ihr aktuelles Alter",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_BERUF_ERL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Ihr erlernter Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_BERUF_AUS",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Ihr hauptsächlich ausgeübter Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_BILDUNG",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Ihre Schul- und Hochschulbildung",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_ABSCHLUSS",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Welchen Abschluss hat sie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_RENTE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Ist sie berentet? Wenn ja, seit wann?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_RENTE_GRUND",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Grund der Berentung",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_TOD",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Evtl. verstorben? Wenn ja, wann?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_EIG1",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Was für ein Mensch war Ihre Mutter, als Sie Kind waren? Eigenschaft 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_EIG2",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Was für ein Mensch war Ihre Mutter, als Sie Kind waren? Eigenschaft 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_EIG3",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Was für ein Mensch war Ihre Mutter, als Sie Kind waren? Eigenschaft 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_EIG4",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Was für ein Mensch war Ihre Mutter, als Sie Kind waren? Eigenschaft 4",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_EIG5",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Was für ein Mensch war Ihre Mutter, als Sie Kind waren? Eigenschaft 5",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_GELIEBT",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Fühlten Sie sich von Ihrer Mutter geliebt und akzeptiert?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_ABGEHALTEN",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Was hielt Ihre Mutter davon ab, sich Ihnen als Kind mehr zu widmen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_KRANK",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Welche Krankheiten, psychische oder soziale Probleme hatte sie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_GEFUEHL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Wie drückte Ihre Mutter Ihnen gegenüber Gefühle aus?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_M_BEISPIEL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Mutter: Nennen Sie eine Beispielsituation.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R1_KIND",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Welche Gefühle hatten Sie als Kind am häufigsten? (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R1_VATER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wie reagierte Ihr Vater darauf? (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R1_MUTTER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wie reagierte Ihre Mutter darauf? (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R2_KIND",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Welche Gefühle hatten Sie als Kind am häufigsten? (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R2_VATER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wie reagierte Ihr Vater darauf? (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R2_MUTTER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wie reagierte Ihre Mutter darauf? (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R3_KIND",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Welche Gefühle hatten Sie als Kind am häufigsten? (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R3_VATER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wie reagierte Ihr Vater darauf? (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_GEF_R3_MUTTER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wie reagierte Ihre Mutter darauf? (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_ELTERN",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wie war die Beziehung Ihrer Eltern zueinander? Erinnern Sie sich z. B., dass sie sich oft stritten oder dass sie liebevoll miteinander umgingen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_BESTIMMTE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wer von beiden bestimmte eher, was getan wurde?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Vater"
+        },
+        {
+          "value": 2,
+          "label": "Mutter"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_INNIGER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Zu wem von beiden hatten Sie als Kind das innigere Verhältnis?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Vater"
+        },
+        {
+          "value": 2,
+          "label": "Mutter"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_MILIEU",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Von welchem Milieu war Ihre Kindheit geprägt?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Arbeiterschaft"
+        },
+        {
+          "value": 2,
+          "label": "Angestellte / Beamtentum"
+        },
+        {
+          "value": 3,
+          "label": "Gehobene Gesellschaft"
+        },
+        {
+          "value": 4,
+          "label": "sonstiges"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_MILIEU_SONST",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Sonstiges Milieu",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_AUSZUG",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Wann sind Sie von zu Hause ausgezogen? (Ihr Lebensalter)",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_4_ANLASS",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Was war der Anlass für den Auszug?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_GESCHL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Bruder"
+        },
+        {
+          "value": 2,
+          "label": "Schwester"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_ALTER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: aktuelles Alter",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_ABSTAND",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: Altersabstand zu Ihnen (+/−)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_BILDUNG",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: Bildungsstand, Abschluss",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_BERUF",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_FAM",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: Familienstand",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "ledig"
+        },
+        {
+          "value": 2,
+          "label": "verheiratet"
+        },
+        {
+          "value": 3,
+          "label": "geschieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_KINDER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: eigene Kinder",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_KRANK",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: Krankheiten",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_EIG1",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: Eigenschaft in der Kindheit 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_EIG2",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: Eigenschaft in der Kindheit 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_EIG3",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: Eigenschaft in der Kindheit 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_FRUEHER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: frühere Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R1_HEUTE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 1: heutige Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_GESCHL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Bruder"
+        },
+        {
+          "value": 2,
+          "label": "Schwester"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_ALTER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: aktuelles Alter",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_ABSTAND",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: Altersabstand zu Ihnen (+/−)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_BILDUNG",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: Bildungsstand, Abschluss",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_BERUF",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_FAM",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: Familienstand",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "ledig"
+        },
+        {
+          "value": 2,
+          "label": "verheiratet"
+        },
+        {
+          "value": 3,
+          "label": "geschieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_KINDER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: eigene Kinder",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_KRANK",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: Krankheiten",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_EIG1",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: Eigenschaft in der Kindheit 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_EIG2",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: Eigenschaft in der Kindheit 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_EIG3",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: Eigenschaft in der Kindheit 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_FRUEHER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: frühere Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R2_HEUTE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 2: heutige Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_GESCHL",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Bruder"
+        },
+        {
+          "value": 2,
+          "label": "Schwester"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_ALTER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: aktuelles Alter",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_ABSTAND",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: Altersabstand zu Ihnen (+/−)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_BILDUNG",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: Bildungsstand, Abschluss",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_BERUF",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_FAM",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: Familienstand",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "ledig"
+        },
+        {
+          "value": 2,
+          "label": "verheiratet"
+        },
+        {
+          "value": 3,
+          "label": "geschieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_KINDER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: eigene Kinder",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_KRANK",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: Krankheiten",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_EIG1",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: Eigenschaft in der Kindheit 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_EIG2",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: Eigenschaft in der Kindheit 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_EIG3",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: Eigenschaft in der Kindheit 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_FRUEHER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: frühere Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_R3_HEUTE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Geschwister 3: heutige Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_5_WEITER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Weitere Geschwister (Einlegeblatt): Geschlecht, Alter, Abstand, Bildung, Beruf, Familienstand, Kinder, Krankheiten, Eigenschaften, Beziehung",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_WER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: Wer war das?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_ALTER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: heutiges Alter",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_VERW",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: Verwandtschaftsgrad",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_BERUF",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_AUFGABE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: Welche erzieherische Aufgabe hatte sie/er?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_EIG1",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: Eigenschaft 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_EIG2",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: Eigenschaft 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_EIG3",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: Eigenschaft 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_FRUEHER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: frühere Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R1_HEUTE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 1: heutige Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_WER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: Wer war das?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_ALTER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: heutiges Alter",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_VERW",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: Verwandtschaftsgrad",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_BERUF",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_AUFGABE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: Welche erzieherische Aufgabe hatte sie/er?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_EIG1",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: Eigenschaft 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_EIG2",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: Eigenschaft 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_EIG3",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: Eigenschaft 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_FRUEHER",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: frühere Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_2_6_R2_HEUTE",
+      "section_id": "familie",
+      "domain": "anamnese",
+      "label": "Bezugsperson 2: heutige Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_1_KIGA_KINDER",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Im Kindergarten: Rolle zu anderen Kindern",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_1_KIGA_ERW",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Im Kindergarten: Rolle zur Kindergärtnerin",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_1_SCHULE_KINDER",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Schulklasse: Rolle zu den Schulkameraden",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_1_SCHULE_LEHRER",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Schulklasse: Rolle zum Lehrer",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_1_SPIEL",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Spielkameraden",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_1_FREUNDE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Wie viele Freunde hatten Sie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_1_HEUTE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Welche Rolle nehmen Sie heute in Gruppen ein?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_2_WOHNUNG",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Hatten die Eltern zum Zeitpunkt Ihrer Geburt eine eigene Wohnung?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_2_ZUSAMMEN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Lebten die Eltern zum Zeitpunkt Ihrer Geburt zusammen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_2_HAUSHALT",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Wer lebte noch im Haushalt der Eltern?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_3_SITZEN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Entwicklung von Sitzen/Laufen",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "normal"
+        },
+        {
+          "value": 2,
+          "label": "verzögert"
+        },
+        {
+          "value": 0,
+          "label": "weiß nicht"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_3_3_SPRACHE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Sprachentwicklung",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "normal"
+        },
+        {
+          "value": 2,
+          "label": "verzögert"
+        },
+        {
+          "value": 0,
+          "label": "weiß nicht"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_3_3_SAUBER",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Sauberkeitsentwicklung",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "normal"
+        },
+        {
+          "value": 2,
+          "label": "verzögert"
+        },
+        {
+          "value": 0,
+          "label": "weiß nicht"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_3_4_DAUMEN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Traf in der Kindheit zu: Daumenlutschen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_4_NAEGEL",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Traf in der Kindheit zu: Nägelkauen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_4_SCHLAF",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Traf in der Kindheit zu: Schlafstörungen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_4_ANGST",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Traf in der Kindheit zu: ausgeprägte Ängste",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_4_EINNAESSEN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Traf in der Kindheit zu: erneutes Einnässen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_5_TRENNUNG",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Einschneidendes Erlebnis: Trennung der Eltern",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_5_TOD",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Einschneidendes Erlebnis: schwere Erkrankung bzw. Tod eines Familienangehörigen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_5_KLINIK",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Einschneidendes Erlebnis: eigene Klinikaufenthalte",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_5_UNFALL",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Einschneidendes Erlebnis: Unfälle",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_5_ANDERE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Andere einschneidende Erlebnisse in der Kindheit",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_GROESSE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Wie groß waren Sie im Vergleich zu Gleichaltrigen?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "normal"
+        },
+        {
+          "value": 2,
+          "label": "kleiner"
+        },
+        {
+          "value": 3,
+          "label": "größer"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_KIND_DUENN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Waren Sie als Kind sehr dünn?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_KIND_DICK",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Waren Sie als Kind sehr dick?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_KIND_KRAFT",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Waren Sie als Kind kraftvoll?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_KIND_SCHWACH",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Waren Sie als Kind schwächlich?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_HEUTE_DUENN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Sind Sie heute sehr dünn?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_HEUTE_DICK",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Sind Sie heute sehr dick?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_HEUTE_KRAFT",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Sind Sie heute kraftvoll?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_HEUTE_SCHWACH",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Sind Sie heute schwächlich?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_6_BESONDERHEIT",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Gab es eine körperliche Besonderheit, derentwegen Sie gehänselt wurden? Wenn ja, welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_7_KIGA",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Wie ging es Ihnen am ersten Tag im Kindergarten?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_7_SCHULE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Wie ging es Ihnen am ersten Tag in der Schule?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_DAUMEN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: langes Daumenlutschen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_NACHT",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: Nachtangst",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_BETT",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: Bettnässen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_NAEGEL",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: Nägelkauen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_TIERE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: Angst vor bestimmten Tieren",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_TIERE_WELCHE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Angst vor bestimmten Tieren: welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_PHANTASIE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: Angst vor Phantasiegestalten",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_PHANTASIE_WELCHE",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Angst vor Phantasiegestalten: welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_STEHLEN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: Stehlen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_STOTTERN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: Stottern",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_ALP",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: häufige Alpträume",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_WANDERN",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Kinderangst oder Kinderproblem: Schlafwandeln",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_3_8_SONST",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Sonstige Kinderängste oder Kinderprobleme",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R1_EREIGNIS",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Belastendes Ereignis in Kindheit oder Jugend (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R1_ALTER",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Ihr damaliges Alter (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R1_AUSWIRKUNG",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Konkrete Auswirkung (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R1_GEFUEHL",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Ihr Gefühl (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R2_EREIGNIS",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Belastendes Ereignis in Kindheit oder Jugend (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R2_ALTER",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Ihr damaliges Alter (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R2_AUSWIRKUNG",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Konkrete Auswirkung (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R2_GEFUEHL",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Ihr Gefühl (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R3_EREIGNIS",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Belastendes Ereignis in Kindheit oder Jugend (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R3_ALTER",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Ihr damaliges Alter (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R3_AUSWIRKUNG",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Konkrete Auswirkung (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R3_GEFUEHL",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Ihr Gefühl (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R4_EREIGNIS",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Belastendes Ereignis in Kindheit oder Jugend (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R4_ALTER",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Ihr damaliges Alter (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R4_AUSWIRKUNG",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Konkrete Auswirkung (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_3_9_R4_GEFUEHL",
+      "section_id": "kindheit",
+      "domain": "anamnese",
+      "label": "Ihr Gefühl (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_4_1",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Wie wurde in Ihrer Familie mit dem Nacktsein umgegangen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_4_2_PUBERTAET",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "In welchem Alter kam es bei Ihnen zu ersten Anzeichen der Pubertät (Stimmbruch, Schambehaarung, Brustwarzenveränderung, Brustveränderung)?",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_4_2_REGEL",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Zum Zeitpunkt der ersten Regelblutung bzw. des ersten Samenergusses waren Sie wie viele Jahre alt?",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_4_2_REAKTION",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Wie reagierten Sie gefühlsmäßig auf diese Ereignisse?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_4_3_ELTERN",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Die sexuelle Aufklärung erfolgte im Elternhaus",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_3_FREUNDE",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Die sexuelle Aufklärung erfolgte durch Freunde",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_3_SCHULE",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Die sexuelle Aufklärung erfolgte durch die Schule",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_3_BUECHER",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Die sexuelle Aufklärung erfolgte durch Bücher",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_3_ZEITSCHRIFT",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Die sexuelle Aufklärung erfolgte durch Zeitschriften",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_3_FILME",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Die sexuelle Aufklärung erfolgte durch Spielfilme",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_3_PORNO",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Die sexuelle Aufklärung erfolgte durch pornographische Filme",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_3_GAR_NICHT",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Die sexuelle Aufklärung erfolgte gar nicht",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_4",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Wie war Ihre Erfahrung mit Selbstbefriedigung?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "gut"
+        },
+        {
+          "value": 2,
+          "label": "unangenehm"
+        },
+        {
+          "value": 3,
+          "label": "gar nicht"
+        },
+        {
+          "value": 4,
+          "label": "sonstiges"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_4_4_SONST",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Erfahrung mit Selbstbefriedigung: sonstiges",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_4_5",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Gab es irgendwann traumatische, beängstigende Erlebnisse, die für Ihr weiteres Sexualleben bestimmend wurden?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_6",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Wie würden Sie Ihre ersten sexuellen Erfahrungen beschreiben?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_4_7",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Wie empfinden Sie Ihre aktuelle Sexualität?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_4_8_SCHULD",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "War Ihr Sexualleben selbst zu den besten Zeiten beeinträchtigt: durch Schuldgefühle?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_8_ANGST",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "War Ihr Sexualleben selbst zu den besten Zeiten beeinträchtigt: durch Angst?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_8_FUNKTION",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "War Ihr Sexualleben selbst zu den besten Zeiten beeinträchtigt: durch eine Störung der sexuellen Funktion?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_8_FUNKTION_ART",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Störung der sexuellen Funktion: welche Art?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_4_8_GENUSS",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "War Ihr Sexualleben selbst zu den besten Zeiten beeinträchtigt: durch verminderte Genussfähigkeit?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_4_8_SONST",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Sonstige Beeinträchtigung des Sexuallebens",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_4_9_GEBURTEN",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Für Frauen: Zahl der Geburten",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_4_9_FEHL",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Für Frauen: Zahl der Fehl- und Todgeburten",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_4_9_ABBRUCH",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Für Frauen: Zahl der Schwangerschaftsabbrüche",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_4_10",
+      "section_id": "sexualitaet",
+      "domain": "anamnese",
+      "label": "Trugen sexuelle Probleme zur Entstehung Ihrer jetzigen Erkrankung eventuell bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_JAHR",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Einschulung im Jahr",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_ALTER",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Einschulung im Alter von (Jahren)",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_GERN",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie gern gingen Sie zur Schule?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_GERN_FACH",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Was lernten Sie gern?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_SCHWER",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Was fiel Ihnen besonders schwer?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_NOTEN_ANFANG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie waren Ihre Schulnoten anfangs?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_NOTEN_SPAETER",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie waren Ihre Schulnoten später?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_WUNSCH_KIND",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Berufswunsch als Kind",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_WUNSCH_ABSCHLUSS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Berufswunsch bei Schulabschluss",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_ABSCHLUSS_JAHR",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Schulabschluss im Jahr",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_ABSCHLUSS_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art des Schulabschlusses",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_ABSCHLUSS_NOTE",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Note des Abschlusses",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_1_HALTUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Was trifft auf Sie am ehesten zu?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "lernunwillig"
+        },
+        {
+          "value": 2,
+          "label": "uninteressiert"
+        },
+        {
+          "value": 3,
+          "label": "lernfreudig"
+        },
+        {
+          "value": 4,
+          "label": "lernbegierig"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_5_2_VATER_ERWARTUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Welche Leistungen erwartete Ihr Vater von Ihnen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_2_VATER_ERFOLG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Auf meine Erfolge reagierte er",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_2_VATER_MISSERFOLG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Auf meine Misserfolge reagierte er",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_2_MUTTER_ERWARTUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Welche Leistungen erwartete Ihre Mutter von Ihnen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_2_MUTTER_ERFOLG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Auf meine Erfolge reagierte sie",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_2_MUTTER_MISSERFOLG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Auf meine Misserfolge reagierte sie",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_2_WICHTIGER",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wem von beiden waren Ihre Leistungen wichtiger?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Mutter"
+        },
+        {
+          "value": 2,
+          "label": "Vater"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_5_2_AEHNLICH",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wem von beiden sind Sie in dieser Hinsicht heute ähnlicher?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Mutter"
+        },
+        {
+          "value": 2,
+          "label": "Vater"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_SITUATION",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Beschreiben Sie kurz Ihre aktuelle berufliche Situation.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_WECHSEL",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie oft haben Sie in den letzten fünf Jahren die Arbeitsstelle gewechselt?",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_WECHSEL_WEIL",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Arbeitsstellenwechsel, weil",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_BERUFSTAETIG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Waren Sie im letzten Jahr vor Ihrer Erkrankung berufstätig?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_BERUF",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Welchen Beruf üben Sie aus?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_BRANCHE",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Welcher Branche gehört Ihr Betrieb an?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_POSITION",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Welche Position haben Sie in diesem Betrieb?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_VORGESETZTER",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Beschreiben Sie Ihren zuständigen Vorgesetzten.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_BEZIEHUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Welche Beziehung haben Sie zueinander?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_BEISPIEL",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Nennen Sie eine typische Beispielsituation.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_KONFLIKT",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Gibt es Probleme oder Konflikte mit Ihrem Vorgesetzten? Wenn ja, welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_BELASTUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie belastend sind diese Probleme für Sie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_BEITRAG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Trugen diese Probleme zur Entstehung Ihrer jetzigen Krankheit eventuell bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_SKALA",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Die Beziehung zum Vorgesetzten ist im Moment überwiegend",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "sehr stützend"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich stützend"
+        },
+        {
+          "value": 3,
+          "label": "ziemlich belastend"
+        },
+        {
+          "value": 4,
+          "label": "sehr belastend"
+        },
+        {
+          "value": 0,
+          "label": "weder noch"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_5_3_STATTDESSEN",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wenn weder noch: stattdessen ist die Beziehung zum Vorgesetzten",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_4_KOLLEGEN",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Beschreiben Sie kurz Ihre wichtigsten gleichrangigen Arbeitskollegen.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_4_BEZIEHUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie ist Ihre Beziehung zu den gleichrangigen Kollegen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_4_PROBLEM",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Haben Sie ein Problem mit gleichrangigen Kollegen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_5_4_WELCHES",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wenn ja, welches Problem?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_4_BELASTUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie belastend sind diese Probleme für Sie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_4_BEITRAG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Trugen diese Probleme zur Entstehung Ihrer jetzigen Krankheit eventuell bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_5_4_SKALA",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Die Beziehung zu gleichgestellten Kollegen ist zurzeit überwiegend",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "sehr stützend"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich stützend"
+        },
+        {
+          "value": 3,
+          "label": "ziemlich belastend"
+        },
+        {
+          "value": 4,
+          "label": "sehr belastend"
+        },
+        {
+          "value": 0,
+          "label": "weder noch"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_5_4_STATTDESSEN",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wenn weder noch: stattdessen ist die Beziehung zu den Kollegen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_UNTER",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Haben Sie untergeordnete Kollegen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_BESCHREIBUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wenn ja, beschreiben Sie diese.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_BEZIEHUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie ist Ihre Beziehung zueinander?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_BEISPIEL",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Nennen Sie eine typische Beispielsituation.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_KONFLIKT",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Gibt es Probleme oder Konflikte mit untergeordneten Kollegen? Wenn ja, welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_BELASTUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie belastend sind diese Probleme für Sie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_BEITRAG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Trugen diese Probleme zur Entstehung Ihrer jetzigen Krankheit eventuell bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_SKALA",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Die Beziehung zu den untergeordneten Kollegen ist im Moment überwiegend",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "sehr stützend"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich stützend"
+        },
+        {
+          "value": 3,
+          "label": "ziemlich belastend"
+        },
+        {
+          "value": 4,
+          "label": "sehr belastend"
+        },
+        {
+          "value": 0,
+          "label": "weder noch"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_5_5_STATTDESSEN",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wenn weder noch: stattdessen ist die Beziehung zu den untergeordneten Kollegen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_6_PROBLEM",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Gibt es ein großes berufliches Problem, das bisher noch nicht angesprochen wurde? Wenn ja, welches?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_6_BELASTUNG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Wie belastend ist dieses Problem für Sie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_6_BEITRAG",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Trug dieses Problem zur Entstehung Ihrer jetzigen Krankheit eventuell bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_5_7",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Empfinden Sie Ihre berufliche Tätigkeit nach all dem Besprochenen insgesamt eher",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "stützend"
+        },
+        {
+          "value": 2,
+          "label": "belastend"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R1_VONBIS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Ausbildung: von–bis (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R1_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art der Ausbildung (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R1_ABSCHLUSS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Abschluss als (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R1_NOTE",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Note (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R2_VONBIS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Ausbildung: von–bis (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R2_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art der Ausbildung (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R2_ABSCHLUSS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Abschluss als (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R2_NOTE",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Note (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R3_VONBIS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Ausbildung: von–bis (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R3_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art der Ausbildung (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R3_ABSCHLUSS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Abschluss als (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R3_NOTE",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Note (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R4_VONBIS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Ausbildung: von–bis (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R4_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art der Ausbildung (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R4_ABSCHLUSS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Abschluss als (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_8_R4_NOTE",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Note (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_9_R1_VONBIS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Bisherige Tätigkeit: von–bis (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_9_R1_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art der Tätigkeit (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_9_R2_VONBIS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Bisherige Tätigkeit: von–bis (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_9_R2_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art der Tätigkeit (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_9_R3_VONBIS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Bisherige Tätigkeit: von–bis (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_9_R3_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art der Tätigkeit (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_9_R4_VONBIS",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Bisherige Tätigkeit: von–bis (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_5_9_R4_ART",
+      "section_id": "beruf",
+      "domain": "anamnese",
+      "label": "Art der Tätigkeit (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R1_EREIGNIS",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Belastendes Ereignis im Erwachsenenalter (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R1_ALTER",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihr damaliges Alter (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R1_AUSWIRKUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Konkrete Auswirkung (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R1_GEFUEHL",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihr Gefühl (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R2_EREIGNIS",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Belastendes Ereignis im Erwachsenenalter (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R2_ALTER",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihr damaliges Alter (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R2_AUSWIRKUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Konkrete Auswirkung (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R2_GEFUEHL",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihr Gefühl (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R3_EREIGNIS",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Belastendes Ereignis im Erwachsenenalter (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R3_ALTER",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihr damaliges Alter (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R3_AUSWIRKUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Konkrete Auswirkung (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R3_GEFUEHL",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihr Gefühl (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R4_EREIGNIS",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Belastendes Ereignis im Erwachsenenalter (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R4_ALTER",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihr damaliges Alter (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R4_AUSWIRKUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Konkrete Auswirkung (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_R4_GEFUEHL",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihr Gefühl (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_BEITRAG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Trug dieses Problem zur Entstehung Ihrer jetzigen Krankheit eventuell bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_1_WELCHES",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Wenn ja, welches?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_TOD_PARTNER",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Tod des Ehepartners",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_TOD_PARTNER_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Tod des Ehepartners: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_SCHEIDUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Scheidung",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_SCHEIDUNG_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Scheidung: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_TRENNUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Trennung vom Partner",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_TRENNUNG_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Trennung vom Partner: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_TOD_FAMILIE",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Tod eines Familienangehörigen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_TOD_FAMILIE_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Tod eines Familienangehörigen: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_KRANKHEIT",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Erhebliche eigene Krankheit",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_KRANKHEIT_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Erhebliche eigene Krankheit: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ARBEIT_VERLUST",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Verlust des Arbeitsplatzes",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ARBEIT_VERLUST_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Verlust des Arbeitsplatzes: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_VERSOEHNUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Versöhnung mit dem Partner nach erheblicher Krise",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_VERSOEHNUNG_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Versöhnung mit dem Partner nach erheblicher Krise: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_BERENTUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Berentung",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_BERENTUNG_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Berentung: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_KRANK_FAMILIE",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Erhebliche Erkrankung eines Familienangehörigen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_KRANK_FAMILIE_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Erhebliche Erkrankung eines Familienangehörigen: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_SCHWANGERSCHAFT",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Schwangerschaft",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_SCHWANGERSCHAFT_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Schwangerschaft: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_SEXUELL",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Sexuelle Schwierigkeiten",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_SEXUELL_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Sexuelle Schwierigkeiten: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ZUWACHS",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Familienzuwachs",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ZUWACHS_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Familienzuwachs: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_BERUFSWECHSEL",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Berufswechsel",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_BERUFSWECHSEL_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Berufswechsel: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_EINKOMMEN",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Erhebliche Einkommensänderung",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_EINKOMMEN_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Erhebliche Einkommensänderung: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_KREDIT",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Große Kreditaufnahme",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_KREDIT_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Große Kreditaufnahme: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_TOD_FREUND",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Tod eines guten Freundes",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_TOD_FREUND_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Tod eines guten Freundes: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_GESCHAEFT",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Geschäftliche Veränderung",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_GESCHAEFT_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Geschäftliche Veränderung: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_KINDER_AUSZUG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Ihre Kinder ziehen aus",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_KINDER_AUSZUG_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ihre Kinder ziehen aus: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_AERGER_PARTNERFAM",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Ärger mit der Familie Ihres Partners",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_AERGER_PARTNERFAM_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Ärger mit der Familie Ihres Partners: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ERFOLG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Großer persönlicher Erfolg",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ERFOLG_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Großer persönlicher Erfolg: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_PARTNER_BERUF",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Anfang oder Ende der Berufstätigkeit des Partners",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_PARTNER_BERUF_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Anfang oder Ende der Berufstätigkeit des Partners: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_WOHNUNG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Wohnungswechsel",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_WOHNUNG_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Wohnungswechsel: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ARBEITSSTELLE",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Arbeitsstellenwechsel",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ARBEITSSTELLE_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Arbeitsstellenwechsel: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_AUSBILDUNG_BEGINN",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Beginn einer Schul- oder Berufsausbildung oder Umschulung",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_AUSBILDUNG_BEGINN_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Beginn einer Schul- oder Berufsausbildung oder Umschulung: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_AUSBILDUNG_ENDE",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Abschluss einer dieser Ausbildungen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_AUSBILDUNG_ENDE_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Abschluss einer dieser Ausbildungen: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_AUSBILDUNG_ABBRUCH",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Fand dieses Lebensereignis statt: Abbruch oder Scheitern einer Ausbildung",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_AUSBILDUNG_ABBRUCH_JAHR",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Abbruch oder Scheitern einer Ausbildung: Jahreszahl oder Jahreszahlen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_BEITRAG",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Trug dieses Problem zur Entstehung Ihrer jetzigen Krankheit eventuell bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_WELCHES",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Wenn ja, welches?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ZUFALL",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "War eines dieser Ereignisse, obwohl Sie keinen Zusammenhang sehen, zufällig kurz vor oder während des Beginns Ihrer jetzigen Erkrankung?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_ZUFALL_WELCHES",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Wenn ja, welches?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_SUIZID",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Hatten Sie während obiger Erkrankung Selbstmordgedanken oder -versuche?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_6_2_SUIZID_WANN",
+      "section_id": "erleben",
+      "domain": "anamnese",
+      "label": "Wenn ja, wann?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_P1",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich lebe mit folgender Person zusammen (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_P2",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich lebe mit folgender Person zusammen (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_P3",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich lebe mit folgender Person zusammen (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_P4",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich lebe mit folgender Person zusammen (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_P5",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich lebe mit folgender Person zusammen (5)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_P6",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich lebe mit folgender Person zusammen (6)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_H1",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Außerdem gehören zum Haushalt noch (1)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_H2",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Außerdem gehören zum Haushalt noch (2)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_H3",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Außerdem gehören zum Haushalt noch (3)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_1_H4",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Außerdem gehören zum Haushalt noch (4)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_2_GEHALT",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich beziehe zur Zeit: Gehalt",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_2_LOHN",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich beziehe zur Zeit: Lohn",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_2_ALG",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich beziehe zur Zeit: Arbeitslosengeld",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_2_ALHI",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich beziehe zur Zeit: Arbeitslosenhilfe",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_2_EU_RENTE",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich beziehe zur Zeit: Erwerbsunfähigkeitsrente",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_2_SOZIAL",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich beziehe zur Zeit: Sozialhilfe",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_2_KEIN",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich beziehe zur Zeit: kein eigenes Einkommen",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_2_SONST",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Ich lebe von",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_3",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Haben Sie derzeit Probleme mit Schulden?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_4",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Wie wohnen Sie?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "zur Miete"
+        },
+        {
+          "value": 2,
+          "label": "in einer Eigentumswohnung oder einem eigenen Haus"
+        },
+        {
+          "value": 3,
+          "label": "nur in einem Zimmer zur Untermiete oder in einer WG"
+        },
+        {
+          "value": 4,
+          "label": "noch oder wieder bei meinen Eltern"
+        },
+        {
+          "value": 5,
+          "label": "sonstiges"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_7_4_SONST",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Wohnsituation: sonstiges",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_5",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Seit wann sind Sie krankgeschrieben?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_6",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Sind Sie arbeitsunfähig?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_6_SEIT",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Arbeitsunfähig seit",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_7_7",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Haben Sie einen Rentenantrag gestellt?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_7_8",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Wie kommen Sie mit Ihrem Geld aus?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "sehr gut"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich gut"
+        },
+        {
+          "value": 3,
+          "label": "ziemlich schlecht"
+        },
+        {
+          "value": 4,
+          "label": "sehr schlecht"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_7_9",
+      "section_id": "aktuell",
+      "domain": "anamnese",
+      "label": "Wie zufrieden sind Sie mit Ihrer Wohnsituation?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "sehr zufrieden"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich zufrieden"
+        },
+        {
+          "value": 3,
+          "label": "ziemlich unzufrieden"
+        },
+        {
+          "value": 4,
+          "label": "sehr unzufrieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_1",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Ihr derzeitiger Familienstand",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "ledig"
+        },
+        {
+          "value": 2,
+          "label": "verheiratet"
+        },
+        {
+          "value": 3,
+          "label": "geschieden"
+        },
+        {
+          "value": 4,
+          "label": "verwitwet"
+        },
+        {
+          "value": 5,
+          "label": "mit Partner oder Partnerin zusammen lebend"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_1_SEIT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Familienstand seit",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R1_ART",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Feste Partnerschaft oder Ehe 1",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Partnerschaft"
+        },
+        {
+          "value": 2,
+          "label": "Ehe"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R1_VONBIS",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Partnerschaft oder Ehe 1: von–bis",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R1_GRUND",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Partnerschaft oder Ehe 1: Trennungsgrund",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R2_ART",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Feste Partnerschaft oder Ehe 2",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Partnerschaft"
+        },
+        {
+          "value": 2,
+          "label": "Ehe"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R2_VONBIS",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Partnerschaft oder Ehe 2: von–bis",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R2_GRUND",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Partnerschaft oder Ehe 2: Trennungsgrund",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R3_ART",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Feste Partnerschaft oder Ehe 3",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Partnerschaft"
+        },
+        {
+          "value": 2,
+          "label": "Ehe"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R3_VONBIS",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Partnerschaft oder Ehe 3: von–bis",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R3_GRUND",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Partnerschaft oder Ehe 3: Trennungsgrund",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R4_ART",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Feste Partnerschaft oder Ehe 4",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Partnerschaft"
+        },
+        {
+          "value": 2,
+          "label": "Ehe"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R4_VONBIS",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Partnerschaft oder Ehe 4: von–bis",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_R4_GRUND",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Partnerschaft oder Ehe 4: Trennungsgrund",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_WEITERE",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Gab es darüber hinaus weitere feste Partnerschaften?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_KURZ",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Gab es darüber hinaus weitere kurze partnerschaftliche Kontakte?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_2_KURZ_N",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wenn ja, wie viele kurze partnerschaftliche Kontakte?",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_BESCHREIBUNG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Beschreiben Sie Ihren jetzigen Lebenspartner oder Ihre Lebenspartnerin.",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_ALTER",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Alter des Partners oder der Partnerin",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_ABSTAND",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Altersunterschied zu Ihnen",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_BERUF_ERL",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Erlernter Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_BERUF_AUS",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Zuletzt ausgeübter Beruf",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_BILDUNG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Schul- und Hochschulbildung",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_VERGLEICH",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wie ist sein oder ihr Bildungsstand bzw. die berufliche Qualifikation im Vergleich zu der Ihren?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "niedriger"
+        },
+        {
+          "value": 2,
+          "label": "gleich"
+        },
+        {
+          "value": 3,
+          "label": "höher"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_BERUFSTAETIG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Ist er oder sie zurzeit berufstätig?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_WARUM_NICHT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wenn nein, warum nicht?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_LIEBER",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wäre er oder sie lieber berufstätig?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_PSYCH",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Hat Ihr Partner oder Ihre Partnerin soziale oder psychische Probleme? Welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_GESUND",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Hat er oder sie gesundheitliche Probleme? Wenn ja, welche?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_BEITRAG_GESUND",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Trugen diese Probleme eventuell zur Entstehung Ihrer jetzigen Krankheit bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_ZUFRIEDEN",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wie zufrieden sind Sie mit Ihrer Partnerschaft?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "sehr zufrieden"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich zufrieden"
+        },
+        {
+          "value": 3,
+          "label": "ziemlich unzufrieden"
+        },
+        {
+          "value": 4,
+          "label": "sehr unzufrieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_STUETZEND",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wie unterstützend empfinden Sie Ihre Beziehung?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "sehr stützend"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich stützend"
+        },
+        {
+          "value": 3,
+          "label": "ziemlich belastend"
+        },
+        {
+          "value": 4,
+          "label": "sehr belastend"
+        },
+        {
+          "value": 0,
+          "label": "weder noch"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_PROBLEM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Gibt es in Ihrer Partnerschaft ein großes Problem? Wenn ja, welches?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_BEITRAG_PROBLEM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Trug dieses Problem eventuell zur Entstehung Ihrer jetzigen Krankheit bei?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_3_AENDERUNG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wollen Sie, dass sich etwas ändert? Wenn ja, was?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P1",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P2",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P3",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P4",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 4",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P5",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 5",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P6",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 6",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P7",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 7",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P8",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 8",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P9",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 9",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_P10",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wen zählen Sie zu Ihrer Familie (einschließlich Herkunftsfamilie)? Person 10",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_ZENTRUM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Welche dieser Personen ist am ehesten das Zentrum der Familie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_WARUM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Was macht sie oder ihn dazu?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_KONFLIKT_NR",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Mit welchen dieser Personen haben Sie Probleme oder Konflikte? Nummer",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_KONFLIKT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Was für Konflikte sind das?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_4_BEITRAG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Haben diese Schwierigkeiten eventuell zu Ihrer jetzigen Erkrankung beigetragen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Haben Sie eigene Kinder?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_WARUM_NICHT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Wenn nein, warum nicht?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_GESCHL",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Junge"
+        },
+        {
+          "value": 2,
+          "label": "Mädchen"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_NAME",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Name",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_GEBURT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Geburtsdatum",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_ALTER",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Ihr Alter damals",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_TAETIGKEIT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Tätigkeit",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_WOHN",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Wohnsituation",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "zu Hause"
+        },
+        {
+          "value": 2,
+          "label": "ausgezogen"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_FAM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Familienstand",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "ledig"
+        },
+        {
+          "value": 2,
+          "label": "verheiratet"
+        },
+        {
+          "value": 3,
+          "label": "geschieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_ENKEL",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: eigene Kinder (Enkel)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_KRANK",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Krankheiten (evtl. Todesursache)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_EIG1",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Eigenschaft 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_EIG2",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Eigenschaft 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_EIG3",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Eigenschaft 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_BEZIEHUNG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_PROBLEM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Wenn Sie ein Problem miteinander haben, welches ist das?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R1_BEITRAG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 1: Hat dieses Problem zu Ihrer Erkrankung eventuell beigetragen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_GESCHL",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Junge"
+        },
+        {
+          "value": 2,
+          "label": "Mädchen"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_NAME",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Name",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_GEBURT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Geburtsdatum",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_ALTER",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Ihr Alter damals",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_TAETIGKEIT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Tätigkeit",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_WOHN",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Wohnsituation",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "zu Hause"
+        },
+        {
+          "value": 2,
+          "label": "ausgezogen"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_FAM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Familienstand",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "ledig"
+        },
+        {
+          "value": 2,
+          "label": "verheiratet"
+        },
+        {
+          "value": 3,
+          "label": "geschieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_ENKEL",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: eigene Kinder (Enkel)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_KRANK",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Krankheiten (evtl. Todesursache)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_EIG1",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Eigenschaft 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_EIG2",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Eigenschaft 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_EIG3",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Eigenschaft 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_BEZIEHUNG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_PROBLEM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Wenn Sie ein Problem miteinander haben, welches ist das?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R2_BEITRAG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 2: Hat dieses Problem zu Ihrer Erkrankung eventuell beigetragen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_GESCHL",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "Junge"
+        },
+        {
+          "value": 2,
+          "label": "Mädchen"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_NAME",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Name",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_GEBURT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Geburtsdatum",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_ALTER",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Ihr Alter damals",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_TAETIGKEIT",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Tätigkeit",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_WOHN",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Wohnsituation",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "zu Hause"
+        },
+        {
+          "value": 2,
+          "label": "ausgezogen"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_FAM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Familienstand",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "ledig"
+        },
+        {
+          "value": 2,
+          "label": "verheiratet"
+        },
+        {
+          "value": 3,
+          "label": "geschieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_ENKEL",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: eigene Kinder (Enkel)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_KRANK",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Krankheiten (evtl. Todesursache)",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_EIG1",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Eigenschaft 1",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_EIG2",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Eigenschaft 2",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_EIG3",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Eigenschaft 3",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_BEZIEHUNG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Beziehung zueinander",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_PROBLEM",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Wenn Sie ein Problem miteinander haben, welches ist das?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_8_5_R3_BEITRAG",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Eigenes Kind 3: Hat dieses Problem zu Ihrer Erkrankung eventuell beigetragen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_8_6",
+      "section_id": "partnerschaft",
+      "domain": "anamnese",
+      "label": "Gibt es ein großes Problem in Ihrer Familie, das bisher noch nicht angesprochen wurde? Wenn ja, welches?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_9_1",
+      "section_id": "veraenderungen",
+      "domain": "anamnese",
+      "label": "Welche größeren Veränderungen (im guten wie im schlechten Sinne) traten in den letzten zwei Jahren vor Beginn Ihrer jetzigen Erkrankung auf?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_9_2",
+      "section_id": "veraenderungen",
+      "domain": "anamnese",
+      "label": "Wie reagierten Sie gefühlsmäßig auf diese Veränderungen?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_9_3",
+      "section_id": "veraenderungen",
+      "domain": "anamnese",
+      "label": "Welche konkreten Auswirkungen hatten diese Veränderungen auf Ihr Leben?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_1",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Was gibt Ihnen in der jetzigen Situation Halt, Freude und Sicherheit?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_2",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Welche Bereiche in Ihrem Leben werden von der Krankheit, dem Krankheitsauslöser oder den Problemen nicht berührt?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_3",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Welche Fähigkeiten stehen Ihnen trotz der Erkrankung weiterhin zur Verfügung?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_4_SPORT",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Welche Sportarten trieben Sie vor Ihrer Erkrankung?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_4_WOCHE",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Wie oft pro Woche?",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_10_4_STUNDEN",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Wie viele Stunden pro Tag?",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "ANA_10_5",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Welche Hobbys, Liebhabereien und Freizeitbeschäftigungen hatten oder haben Sie?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_6",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Sind Sie darüber hinaus einem Ihnen sehr wichtigen Engagement aktiv nachgegangen? Wenn ja, welchem?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_7",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Welche Rolle spielt Religion oder Spiritualität in Ihrem Leben?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "absolut zentral"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich wichtig"
+        },
+        {
+          "value": 3,
+          "label": "hintergründig"
+        },
+        {
+          "value": 4,
+          "label": "gar keine Rolle"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_10_7_GEMEINDE",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Gehören Sie einer Religionsgemeinschaft an?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_10_7_WELCHE",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Wenn ja, welcher?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_8",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Helfen Ihnen die hier angesprochenen Unterstützungsmöglichkeiten?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_10_9",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Am meisten hilft mir, gibt mir Kraft oder lenkt mich von meinen Problemen ab",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_10",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Haben Sie enge Freunde?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_10_11",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Können Sie mit Ihren Freunden über Ihre Probleme reden?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ANA_10_12_HAEUFIG",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Wie häufig ist der Kontakt zu Ihren Freunden?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_10_12",
+      "section_id": "positiv",
+      "domain": "anamnese",
+      "label": "Wie zufrieden sind Sie mit der Unterstützung Ihrer Bekannten und Freunde?",
+      "type": "choice",
+      "options": [
+        {
+          "value": 1,
+          "label": "sehr zufrieden"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich zufrieden"
+        },
+        {
+          "value": 3,
+          "label": "ziemlich unzufrieden"
+        },
+        {
+          "value": 4,
+          "label": "sehr unzufrieden"
+        }
+      ],
+      "required": false
+    },
+    {
+      "id": "ANA_11_1",
+      "section_id": "abschluss",
+      "domain": "anamnese",
+      "label": "Mein Hauptproblem",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_11_2",
+      "section_id": "abschluss",
+      "domain": "anamnese",
+      "label": "Mein 2. Problem",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "ANA_11_3",
+      "section_id": "abschluss",
+      "domain": "anamnese",
+      "label": "Mein 3. Problem",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+/* PsyAssist Markenfarben – dezent, getrennt von UI-Primary */
+.brand-wordmark-icon .sprout-stem,
+.brand-header-icon .sprout-stem {
+  fill: #3f7a52;
+}
+
+.brand-wordmark-icon .sprout-top,
+.brand-header-icon .sprout-top {
+  fill: #5b8a72;
+}
+
+.brand-wordmark-icon .sprout-left,
+.brand-header-icon .sprout-left {
+  fill: #2f5d4a;
+}
+
+.brand-wordmark-icon .sprout-right,
+.brand-header-icon .sprout-right {
+  fill: #4e8a62;
+}
+
+.brand-psy {
+  color: #2f5d4a;
+}
+
+.brand-assist {
+  color: #4e8a62;
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  line-height: 1;
+}
+
+.brand-wordmark-icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-wordmark--lg {
+  gap: 0.65rem;
+}
+
+.brand-wordmark--lg .brand-wordmark-icon {
+  width: 3rem;
+  height: 3rem;
+}
+
+.brand-wordmark--lg .brand-wordmark-text {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand-wordmark--md .brand-wordmark-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.brand-wordmark--md .brand-wordmark-text {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand-wordmark--sm .brand-wordmark-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.brand-wordmark--sm .brand-wordmark-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.brand-login-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+
+.brand-tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  max-width: 18rem;
+}
+
+.page-center.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
+}
+
+.app-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brand-header-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.app-footer {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  justify-content: center;
+  opacity: 0.92;
+}
+
+.login-page .app-footer {
+  margin-top: 0.5rem;
+  border-top: none;
+  background: transparent;
+  padding-top: 0.25rem;
+}
+
+.survey-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.survey-layout .survey-screen {
+  flex: 1;
+  min-height: 0;
+}
+
+.survey-layout > .survey-screen.survey-session {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.survey-brand-hero {
+  padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.survey-layout .app-footer {
+  flex-shrink: 0;
+}

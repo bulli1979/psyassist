@@ -1,0 +1,125 @@
+{
+  "id": "opd_sf",
+  "version": "1.0.0",
+  "title": "OPD-Strukturfragebogen – Kurzversion (OPD-SF)",
+  "short_title": "OPD-SF",
+  "locale": "de-DE",
+  "status": "active",
+  "description": "Kurzversion OPD-SF-12. Skala 0–4, Summe 0–48. Zielauswertung der 95-Item-Vollversion (21 Subdimensionen, Umpolungen, Profil) Vollbogen/Schlüssel fehlen noch.",
+  "sections": [
+    {
+      "id": "opd_sf",
+      "title": "OPD-Strukturfragebogen"
+    }
+  ],
+  "items": [
+    {
+      "id": "OPDSF01",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Ich erlebe mich manchmal wie eine fremde Person",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF02",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Wenn ich viel über mich nachdenke, gerate ich eher in Verwirrung",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF03",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Wenn man andere zu nahe an sich heran lässt, kann das gefährlich werden",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF04",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Ich kann mich anderen oft schwer verständlich machen",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF05",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "In mir herrscht oft ein solches Gefühlschaos, dass ich es gar nicht beschreiben könnte",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF06",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Ich schätze manchmal falsch ein, wie mein Verhalten auf andere wirkt",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF07",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Wenn andere viel über mich wissen, fühle ich mich oft irgendwie kontrolliert oder beobachtet",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF08",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Meine Gefühle sind manchmal so intensiv, dass ich Angst bekomme",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF09",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Ich bin schon sehr verletzt worden, weil ich mich in einem Menschen getäuscht habe",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF10",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Es fällt mir schwer, zu anderen Kontakt aufzunehmen",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF11",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Ich habe kein gutes Selbstbewusstsein",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    },
+    {
+      "id": "OPDSF12",
+      "section_id": "opd_sf",
+      "domain": "opd_sf",
+      "label": "Meine Erfahrung ist: Wenn man Menschen zu sehr vertraut, kann man böse Überraschungen erleben",
+      "type": "likert",
+      "option_set": "opd_sf_agreement",
+      "required": true
+    }
+  ]
+}

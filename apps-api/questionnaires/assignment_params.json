@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "description": "Erweiterbare Themen für Gruppen-Zuweisungsvorschläge (Normabweichung).",
+  "params": [
+    {"id": "funktion", "title": "Körperliche Funktion", "domain": "funktion"},
+    {"id": "schlaf", "title": "Schlafbeeinträchtigung", "domain": "schlaf"},
+    {"id": "erschoepfung", "title": "Erschöpfung", "domain": "erschoepfung"},
+    {"id": "schmerz", "title": "Schmerzbeeinträchtigung", "domain": "schmerz"},
+    {"id": "schmerzstaerke", "title": "Schmerzstärke", "domain": "schmerzstaerke"},
+    {"id": "somatisierung", "title": "Somatisierung", "domain": "somatisierung"},
+    {"id": "angst", "title": "Angst", "domain": "angst"},
+    {"id": "depressivitaet", "title": "Depressivität", "domain": "depression"},
+    {"id": "sozial", "title": "Soziale Beeinträchtigung", "domain": "sozial"}
+  ]
+}

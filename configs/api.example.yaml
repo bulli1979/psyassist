@@ -1,0 +1,89 @@
+# Beispiel-API-Config. Lokal: alle storage-Strategien = local (Ordner im Backend).
+# Cluster: strategy auf postgres / qdrant / neo4j / s3 umstellen.
+
+storage:
+  root: ./data
+  data:
+    strategy: local          # local | postgres
+    local:
+      path: ./data/db
+    postgres:
+      url_env: DATABASE_URL
+  vector:
+    strategy: local          # local | qdrant
+    local:
+      path: ./data/vectors
+    qdrant:
+      url_env: QDRANT_URL
+      collection: gi_ps_prom
+  graph:
+    strategy: local          # local | neo4j
+    local:
+      path: ./data/graph
+    neo4j:
+      bolt_url_env: NEO4J_BOLT_URL
+      user_env: NEO4J_USER
+      password_env: NEO4J_PASSWORD
+  documents:
+    strategy: local          # local | s3
+    local:
+      path: ./data/documents
+    s3:
+      bucket_env: S3_BUCKET
+      endpoint_env: S3_ENDPOINT
+      prefix: prom
+
+auth:
+  # msal = Entra JWT+RBAC (Default, auch Dev-Tenant). insecure nur Lab.
+  # Pipeline überschreibt tenant_id/audience via ENTRA_TENANT_ID / AUTH_AUDIENCE.
+  mode: msal
+  tenant_id: "REPLACE_TENANT_ID"
+  audience: "api://prom-api"
+  issuer: "https://login.microsoftonline.com/REPLACE_TENANT_ID/v2.0"
+  jwks_uri: "https://login.microsoftonline.com/REPLACE_TENANT_ID/discovery/v2.0/keys"
+  leeway_seconds: 60
+  required_roles:
+    chat:
+      - PromChat.User
+      - PromChat.Admin
+    settings_write:
+      - PromChat.Admin
+    patient:
+      - PromChat.User
+      - PromChat.Admin
+
+llm:
+  default_provider: azure_openai
+  default_model: gpt-4o
+  models:
+    - id: gpt-4o
+      provider: azure_openai
+    - id: llama3-local
+      provider: ollama
+
+rag:
+  top_k: 6
+  collection: gi_ps_prom
+
+graph:
+  similar:
+    criteria: ["diagnosen", "alter", "geschlecht"]
+    # Details (ICD-Stamm, Altersfenster, Gewichtung) noch offen
+    limit: 10
+
+survey:
+  public_base_url: "http://localhost:3003"
+  # Deeplink: {public_base_url}/s/{uuid}
+  path_template: "/s/{uuid}"
+  after_complete: invalidate   # nach Abschluss Link ungültig (TTL später)
+
+cors:
+  allow_origins:
+    - https://chat.example.local
+    - https://settings.example.local
+    - https://patient.example.local
+    - https://survey.example.local
+    - http://localhost:3000
+    - http://localhost:3001
+    - http://localhost:3002
+    - http://localhost:3003

@@ -1,0 +1,46 @@
+# API-Config im Docker-Compose-Profil local-fs (Ordner unter /data)
+
+storage:
+  root: /data
+  data:
+    strategy: local
+    local:
+      path: /data/db
+  vector:
+    strategy: local
+    local:
+      path: /data/vectors
+  graph:
+    strategy: local
+    local:
+      path: /data/graph
+  documents:
+    strategy: local
+    local:
+      path: /data/documents
+
+auth:
+  mode: msal
+  # tenant_id / audience kommen aus Env: ENTRA_TENANT_ID, AUTH_AUDIENCE
+  audience: "api://prom-api"
+
+survey:
+  public_base_url: "http://localhost:3003"
+  path_template: "/s/{uuid}"
+  after_complete: invalidate
+
+graph:
+  similar:
+    criteria: ["diagnosen", "alter", "geschlecht"]
+    limit: 10
+
+rag:
+  top_k: 6
+  collection: gi_ps_prom
+
+cors:
+  allow_origins:
+    - http://localhost:3000
+    - http://localhost:3001
+    - http://localhost:3002
+    - http://localhost:3003

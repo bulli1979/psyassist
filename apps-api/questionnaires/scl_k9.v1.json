@@ -1,0 +1,120 @@
+{
+  "id": "scl_k9",
+  "version": "1.1.1",
+  "title": "SCL-K-9 – Symptom-Checkliste, Kurzform (9 Fragen)",
+  "short_title": "SCL-K-9",
+  "locale": "de-DE",
+  "status": "draft",
+  "description": "9-Item-Screener für globale psychische Belastung (SCL-K-9). Name, Vorname, Geburtsdatum, Alter, Geschlecht, Datum und Messzeitpunkt stehen am Patienten und werden nicht gefragt. Normierung/Auswertung: Petrowski et al. 2019 (Sum Score 0–36, optional GSI = Summe/9, Perzentile nach Geschlecht×Alter).",
+  "citation": "petrowski2019sclk9",
+  "source_files": [
+    "Petrowski et al. - 2019 - Symptom-Checklist-K-9 Norm values and factorial structure in a representative German sample.pdf"
+  ],
+  "scoring": {
+    "type": "sum_and_mean",
+    "sum_score": {
+      "min": 0,
+      "max": 36,
+      "formula": "sum(items)"
+    },
+    "gsi_mean": {
+      "min": 0,
+      "max": 4,
+      "formula": "sum(items) / 9"
+    },
+    "norms": "scl_k9_norms.petrowski2019.json",
+    "percentile_by": [
+      "sex",
+      "age_band"
+    ]
+  },
+  "sections": [
+    {
+      "id": "scl",
+      "title": "Wie sehr litten Sie in den letzten 7 Tagen unter …?"
+    }
+  ],
+  "items": [
+    {
+      "id": "SCL1",
+      "section_id": "scl",
+      "domain": "hostility",
+      "label": "Gefühlsausbrüchen, gegenüber denen Sie machtlos waren",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    },
+    {
+      "id": "SCL2",
+      "section_id": "scl",
+      "domain": "depression_oc",
+      "label": "dem Gefühl, dass es Ihnen schwerfällt, etwas anzufangen",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    },
+    {
+      "id": "SCL3",
+      "section_id": "scl",
+      "domain": "anxiety",
+      "label": "dem Gefühl, sich zu viele Sorgen machen zu müssen",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    },
+    {
+      "id": "SCL4",
+      "section_id": "scl",
+      "domain": "interpersonal_sensitivity",
+      "label": "Verletzlichkeit in Gefühlsdingen",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    },
+    {
+      "id": "SCL5",
+      "section_id": "scl",
+      "domain": "paranoid_ideation",
+      "label": "dem Gefühl, dass andere Sie beobachten oder über Sie reden",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    },
+    {
+      "id": "SCL6",
+      "section_id": "scl",
+      "domain": "anxiety",
+      "label": "dem Gefühl, gespannt oder aufgeregt zu sein",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    },
+    {
+      "id": "SCL7",
+      "section_id": "scl",
+      "domain": "somatization",
+      "label": "Schweregefühl in den Armen oder den Beinen",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    },
+    {
+      "id": "SCL8",
+      "section_id": "scl",
+      "domain": "phobic_anxiety",
+      "label": "Nervosität, wenn Sie alleine gelassen werden",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    },
+    {
+      "id": "SCL9",
+      "section_id": "scl",
+      "domain": "depression",
+      "label": "Einsamkeitsgefühlen, selbst wenn Sie in Gesellschaft sind",
+      "type": "choice",
+      "option_set": "scl_k9",
+      "required": true
+    }
+  ]
+}

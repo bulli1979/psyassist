@@ -1,0 +1,16 @@
+# Beispiel-Config Patienten-App (Klinik-UI). Keine Secrets committen.
+
+api:
+  # Nur Graph-API der Backend-API
+  graph_base_url: "http://localhost:8080/graph"
+
+auth:
+  tenant_id: "REPLACE_TENANT_ID"
+  client_id: "REPLACE_PATIENT_SPA_CLIENT_ID"
+  redirect_uri: "http://localhost:3002"
+  api_scope: "api://prom-api/.default"
+
+features:
+  medications: true
+  # weitere Module später (Diagnosen-UI, …)
+  extensible_profile: true

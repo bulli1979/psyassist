@@ -1,0 +1,319 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-web
+  namespace: prom
+  labels:
+    app: chat-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chat-web
+  template:
+    metadata:
+      labels:
+        app: chat-web
+    spec:
+      containers:
+        - name: web
+          image: prom/apps-chat-web:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          env:
+            - name: API_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: API_PUBLIC_URL
+            - name: AUTH_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: AUTH_MODE
+            - name: TENANT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: ENTRA_TENANT_ID
+            - name: CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: CHAT_CLIENT_ID
+            - name: API_SCOPE
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: API_SCOPE
+            - name: REDIRECT_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: CHAT_REDIRECT_URI
+            - name: CHAT_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: CHAT_APP_URL
+            - name: PATIENT_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: PATIENT_APP_URL
+            - name: SETTINGS_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: SETTINGS_APP_URL
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat-web
+  namespace: prom
+spec:
+  selector:
+    app: chat-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: settings-web
+  namespace: prom
+  labels:
+    app: settings-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: settings-web
+  template:
+    metadata:
+      labels:
+        app: settings-web
+    spec:
+      containers:
+        - name: web
+          image: prom/apps-settings-web:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          env:
+            - name: API_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: API_PUBLIC_URL
+            - name: AUTH_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: AUTH_MODE
+            - name: TENANT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: ENTRA_TENANT_ID
+            - name: CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: SETTINGS_CLIENT_ID
+            - name: API_SCOPE
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: API_SCOPE
+            - name: REDIRECT_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: SETTINGS_REDIRECT_URI
+            - name: CHAT_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: CHAT_APP_URL
+            - name: PATIENT_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: PATIENT_APP_URL
+            - name: SETTINGS_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: SETTINGS_APP_URL
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: settings-web
+  namespace: prom
+spec:
+  selector:
+    app: settings-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: patient-web
+  namespace: prom
+  labels:
+    app: patient-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: patient-web
+  template:
+    metadata:
+      labels:
+        app: patient-web
+    spec:
+      containers:
+        - name: web
+          image: prom/apps-patient-web:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          env:
+            - name: API_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: API_PUBLIC_URL
+            - name: AUTH_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: AUTH_MODE
+            - name: TENANT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: ENTRA_TENANT_ID
+            - name: CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: PATIENT_CLIENT_ID
+            - name: API_SCOPE
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: API_SCOPE
+            - name: REDIRECT_URI
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: PATIENT_REDIRECT_URI
+            - name: CHAT_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: CHAT_APP_URL
+            - name: PATIENT_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: PATIENT_APP_URL
+            - name: SETTINGS_APP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: SETTINGS_APP_URL
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: patient-web
+  namespace: prom
+spec:
+  selector:
+    app: patient-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: survey-web
+  namespace: prom
+  labels:
+    app: survey-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: survey-web
+  template:
+    metadata:
+      labels:
+        app: survey-web
+    spec:
+      containers:
+        - name: web
+          image: prom/apps-survey-web:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          env:
+            - name: API_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: API_PUBLIC_URL
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: survey-web
+  namespace: prom
+spec:
+  selector:
+    app: survey-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

@@ -1,0 +1,39 @@
+# Kopie nach api.local.yaml und Dev-Tenant eintragen.
+# api.local.yaml ist gitignored; Pipeline nutzt eigene ConfigMap/Secrets.
+
+storage:
+  root: ./data
+  data:
+    strategy: local
+    local:
+      path: ./data/db
+  vector:
+    strategy: local
+    local:
+      path: ./data/vectors
+  graph:
+    strategy: local
+    local:
+      path: ./data/graph
+  documents:
+    strategy: local
+    local:
+      path: ./data/documents
+
+auth:
+  mode: msal
+  tenant_id: "REPLACE_DEV_TENANT_ID"
+  audience: "api://prom-api"
+  leeway_seconds: 60
+
+survey:
+  public_base_url: "http://localhost:3003"
+  path_template: "/s/{uuid}"
+  after_complete: invalidate
+
+cors:
+  allow_origins:
+    - http://localhost:3000
+    - http://localhost:3001
+    - http://localhost:3002
+    - http://localhost:3003

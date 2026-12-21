@@ -1,0 +1,108 @@
+{
+  "id": "ebi",
+  "version": "1.1.0",
+  "title": "Fragebogen zum emotionalen Durchbruch (EBI)",
+  "short_title": "EBI",
+  "locale": "de-DE",
+  "status": "draft",
+  "description": "Finale 6-Item-Version nach Roseman et al. 2019 (Original-Items 1, 2, 3, 5, 6, 8). VAS 0–100; Gesamtwert = Mittelwert (0–100). Arbeitsübersetzung, keine DE-Normen.",
+  "citation": "roseman2019ebi",
+  "source_files": [
+    "Roseman_2019_EBI.pdf"
+  ],
+  "scoring": {
+    "type": "mean",
+    "items": [
+      "EBI1",
+      "EBI2",
+      "EBI3",
+      "EBI4",
+      "EBI5",
+      "EBI6"
+    ],
+    "item_scale": {
+      "min": 0,
+      "max": 100
+    },
+    "total": {
+      "min": 0,
+      "max": 100,
+      "formula": "mean(items)"
+    },
+    "norms": null
+  },
+  "sections": [
+    {
+      "id": "ebi",
+      "title": "Emotionaler Durchbruch"
+    }
+  ],
+  "items": [
+    {
+      "id": "EBI1",
+      "section_id": "ebi",
+      "domain": "emotional_breakthrough",
+      "label": "Ich habe mich emotional schwierigen Gefühlen gestellt, die ich sonst beiseiteschiebe.",
+      "type": "number",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "note": "0 = nein, nicht mehr als sonst. 100 = ja, völlig oder vollständig."
+    },
+    {
+      "id": "EBI2",
+      "section_id": "ebi",
+      "domain": "emotional_breakthrough",
+      "label": "Ich habe die Lösung eines persönlichen Konflikts oder Traumas erlebt.",
+      "type": "number",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "note": "0 = nein, nicht mehr als sonst. 100 = ja, völlig oder vollständig."
+    },
+    {
+      "id": "EBI3",
+      "section_id": "ebi",
+      "domain": "emotional_breakthrough",
+      "label": "Ich fühlte mich in der Lage, belastende Gefühle und Erinnerungen zu erkunden.",
+      "type": "number",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "note": "0 = nein, nicht mehr als sonst. 100 = ja, völlig oder vollständig."
+    },
+    {
+      "id": "EBI4",
+      "section_id": "ebi",
+      "domain": "emotional_breakthrough",
+      "label": "Ich hatte einen emotionalen Durchbruch.",
+      "type": "number",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "note": "0 = nein, nicht mehr als sonst. 100 = ja, völlig oder vollständig."
+    },
+    {
+      "id": "EBI5",
+      "section_id": "ebi",
+      "domain": "emotional_breakthrough",
+      "label": "Ich konnte bei einem emotionalen Problem zu einem Abschluss kommen.",
+      "type": "number",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "note": "0 = nein, nicht mehr als sonst. 100 = ja, völlig oder vollständig."
+    },
+    {
+      "id": "EBI6",
+      "section_id": "ebi",
+      "domain": "emotional_breakthrough",
+      "label": "Ich habe eine emotionale Entlastung erreicht, gefolgt von einem Gefühl der Erleichterung.",
+      "type": "number",
+      "required": true,
+      "min": 0,
+      "max": 100,
+      "note": "0 = nein, nicht mehr als sonst. 100 = ja, völlig oder vollständig."
+    }
+  ]
+}

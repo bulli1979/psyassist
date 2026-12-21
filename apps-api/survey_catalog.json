@@ -1,0 +1,19 @@
+{
+  "version": "legacy-redirect",
+  "title": "DEPRECATED — bitte questionnaires/ nutzen (Default: jipsi)",
+  "items": [
+    {
+      "id": "GLOBAL02",
+      "domain": "physical",
+      "label": "Wie würden Sie Ihre körperliche Gesundheit im Allgemeinen einschätzen?",
+      "type": "likert",
+      "options": [
+        {"value": 5, "label": "Ausgezeichnet"},
+        {"value": 4, "label": "Sehr gut"},
+        {"value": 3, "label": "Gut"},
+        {"value": 2, "label": "Mittelmässig"},
+        {"value": 1, "label": "Schlecht"}
+      ]
+    }
+  ]
+}

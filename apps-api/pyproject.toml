@@ -1,0 +1,41 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q --strict-markers"
+markers = [
+  "security: security-related regression tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = [".venv", "vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = [
+  "S101",  # assert in tests ok
+  "B008",  # FastAPI Depends() in defaults
+  "E501",  # long lines in SQL/queries acceptable
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+"src/prom_api/storage/postgres.py" = ["E402"]
+"src/prom_api/ingest/**" = ["S105", "S110"]
+
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true
+files = ["src/prom_api"]
+
+[tool.coverage.run]
+source = ["prom_api"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true

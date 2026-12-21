@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "updated": "2026-12-16",
+  "note": "Öffentliche Instrumentenliste ohne Quelldatei-Pfade.",
+  "entries": [
+    { "instrument_id": "jipsi", "json": "jipsi.v1.json" },
+    { "instrument_id": "screening", "json": "screening.v1.json" },
+    { "instrument_id": "ace_d", "json": "ace_d.v1.json" },
+    { "instrument_id": "ebi", "json": "ebi.v1.json" },
+    { "instrument_id": "scl_k9", "json": "scl_k9.v1.json" },
+    { "instrument_id": "opd_sf", "json": "opd_sf.v1.json" },
+    { "instrument_id": "opd_kf", "json": "opd_kf.v1.json" },
+    { "instrument_id": "opd_kf36", "json": "opd_kf36.v1.json" },
+    { "instrument_id": "entlassung", "json": "entlassung.v1.json" },
+    { "instrument_id": "anamnesebogen", "json": "anamnesebogen.v1.json" }
+  ]
+}

@@ -1,0 +1,52 @@
+# Node
+node_modules/
+.pnpm-store/
+.yarn/
+.npm/
+
+# Build
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+.env.local
+
+# Test / coverage
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+.playwright-browsers/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temp
+*.tmp
+*.temp
+*.bak
+*.orig
+*.tar
+
+# Keine Auftraggeber-Namen in oeffentlichen Repos
+*Stadtroda*

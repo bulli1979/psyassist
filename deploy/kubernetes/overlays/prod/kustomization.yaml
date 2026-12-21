@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - ingress.yaml
+images:
+  - name: prom/apps-api
+    newTag: latest
+  - name: prom/apps-chat-web
+    newTag: latest
+  - name: prom/apps-settings-web
+    newTag: latest
+  - name: prom/apps-patient-web
+    newTag: latest
+  - name: prom/apps-survey-web
+    newTag: latest
+  - name: prom/apps-ingest
+    newTag: latest
+configMapGenerator:
+  - name: prom-runtime
+    behavior: merge
+    literals:
+      - API_PUBLIC_URL=http://api.prom.local
+      - SURVEY_PUBLIC_BASE_URL=http://survey.prom.local
+      - CHAT_APP_URL=http://chat.prom.local
+      - SETTINGS_APP_URL=http://settings.prom.local
+      - PATIENT_APP_URL=http://patient.prom.local
+      - CHAT_REDIRECT_URI=http://chat.prom.local
+      - SETTINGS_REDIRECT_URI=http://settings.prom.local
+      - PATIENT_REDIRECT_URI=http://patient.prom.local
+generatorOptions:
+  disableNameSuffixHash: true

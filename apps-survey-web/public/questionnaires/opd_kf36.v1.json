@@ -1,0 +1,425 @@
+{
+  "id": "opd_kf36",
+  "version": "0.1.0",
+  "title": "OPD-Konfliktfragebogen Kurzversion (OPD-KF36)",
+  "short_title": "OPD-KF36",
+  "locale": "de-DE",
+  "status": "draft",
+  "description": "Kurzversion nach Volz et al. 36 Item-Slots mit Langversions-Nummern aus Tabelle 2; Itemtexte sind Platzhalter bis zur finalen Zuordnung.",
+  "sections": [
+    {
+      "id": "k0",
+      "title": "K0: Abgewehrte Konflikt- und Gefühlswahrnehmung"
+    },
+    {
+      "id": "k1a",
+      "title": "K1a: Individuation vs. Abhängigkeit aktiv"
+    },
+    {
+      "id": "k1p",
+      "title": "K1p: Individuation vs. Abhängigkeit passiv"
+    },
+    {
+      "id": "k2a",
+      "title": "K2a: Unterwerfung vs. Kontrolle aktiv"
+    },
+    {
+      "id": "k2p",
+      "title": "K2p: Unterwerfung vs. Kontrolle passiv"
+    },
+    {
+      "id": "k3a",
+      "title": "K3a: Versorgung vs. Autarkie aktiv"
+    },
+    {
+      "id": "k3p",
+      "title": "K3p: Versorgung vs. Autarkie passiv"
+    },
+    {
+      "id": "k4a",
+      "title": "K4a: Selbstwertkonflikt aktiv"
+    },
+    {
+      "id": "k4p",
+      "title": "K4p: Selbstwertkonflikt passiv"
+    },
+    {
+      "id": "k5a",
+      "title": "K5a: Schuldkonflikt aktiv"
+    },
+    {
+      "id": "k5p",
+      "title": "K5p: Schuldkonflikt passiv"
+    },
+    {
+      "id": "k6a",
+      "title": "K6a: Ödipaler Konflikt aktiv"
+    },
+    {
+      "id": "k6p",
+      "title": "K6p: Ödipaler Konflikt passiv"
+    }
+  ],
+  "items": [
+    {
+      "id": "OPDKF36_L3",
+      "section_id": "k0",
+      "domain": "k0",
+      "label": "[OPD-KF36] Langversions-Item Nr. 3 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 3 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L47",
+      "section_id": "k0",
+      "domain": "k0",
+      "label": "[OPD-KF36] Langversions-Item Nr. 47 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 47 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L62",
+      "section_id": "k0",
+      "domain": "k0",
+      "label": "[OPD-KF36] Langversions-Item Nr. 62 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 62 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L15",
+      "section_id": "k1a",
+      "domain": "k1a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 15 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 15 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L59",
+      "section_id": "k1a",
+      "domain": "k1a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 59 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 59 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L14",
+      "section_id": "k1a",
+      "domain": "k1a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 14 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 14 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L41",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 41 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 41 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L56",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 56 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 56 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L32",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 32 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 32 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L64",
+      "section_id": "k1p",
+      "domain": "k1p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 64 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 64 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L60",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 60 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 60 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L31",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 31 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 31 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L49",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 49 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 49 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L25",
+      "section_id": "k2a",
+      "domain": "k2a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 25 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 25 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L20",
+      "section_id": "k2p",
+      "domain": "k2p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 20 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 20 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L2",
+      "section_id": "k2p",
+      "domain": "k2p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 2 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 2 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L65",
+      "section_id": "k2p",
+      "domain": "k2p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 65 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 65 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L57",
+      "section_id": "k3a",
+      "domain": "k3a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 57 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 57 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L48",
+      "section_id": "k3a",
+      "domain": "k3a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 48 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 48 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L38",
+      "section_id": "k3p",
+      "domain": "k3p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 38 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 38 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L37",
+      "section_id": "k3p",
+      "domain": "k3p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 37 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 37 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L8",
+      "section_id": "k4a",
+      "domain": "k4a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 8 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 8 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L45",
+      "section_id": "k4a",
+      "domain": "k4a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 45 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 45 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L55",
+      "section_id": "k4a",
+      "domain": "k4a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 55 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 55 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L1",
+      "section_id": "k4p",
+      "domain": "k4p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 1 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 1 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L4",
+      "section_id": "k4p",
+      "domain": "k4p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 4 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 4 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L18",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 18 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 18 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L27",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 27 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 27 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L12",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 12 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 12 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L58",
+      "section_id": "k5a",
+      "domain": "k5a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 58 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 58 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L11",
+      "section_id": "k5p",
+      "domain": "k5p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 11 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 11 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L10",
+      "section_id": "k5p",
+      "domain": "k5p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 10 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 10 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L30",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 30 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 30 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L6",
+      "section_id": "k6a",
+      "domain": "k6a",
+      "label": "[OPD-KF36] Langversions-Item Nr. 6 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 6 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L36",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 36 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 36 der Langversion"
+    },
+    {
+      "id": "OPDKF36_L26",
+      "section_id": "k6p",
+      "domain": "k6p",
+      "label": "[OPD-KF36] Langversions-Item Nr. 26 – Wortlaut aus ESM/Benecke-66 zu übernehmen",
+      "type": "likert",
+      "option_set": "agreement_5",
+      "required": true,
+      "note": "Volz et al. OPD-KF36: Item Nr. 26 der Langversion"
+    }
+  ]
+}

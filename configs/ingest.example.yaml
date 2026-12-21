@@ -1,0 +1,11 @@
+api_base_url: "http://localhost:8080"
+watch_dir: ./ingest-in
+
+# Bestes offenes Deutsch-Embedding (GPU)
+embedding:
+  provider: sentence_transformers
+  model: Qwen/Qwen3-Embedding-4B
+  # device: cuda
+
+# Quellen werden primär über Settings-App / API gesteuert (PATCH /settings ingest).
+# Worker-Datei-Import: nächster Schritt (local_files).

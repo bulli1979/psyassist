@@ -1,0 +1,641 @@
+{
+  "id": "screening",
+  "version": "1.3.0",
+  "title": "Screening",
+  "short_title": "Screening",
+  "locale": "de-DE",
+  "status": "active",
+  "description": "Modul 3 des gi-ps: Abhängigkeit, Essstörung, Medien, Medikamente, SVV, Trauma; plus Sexualität und chronische Erkrankungen. Dieselben Fragen stehen nicht noch einmal im GIPSY-Bogen.",
+  "sections": [
+    {
+      "id": "essstoerung",
+      "title": "Essstörungen"
+    },
+    {
+      "id": "trauma",
+      "title": "Trauma"
+    },
+    {
+      "id": "alkohol",
+      "title": "Alkohol"
+    },
+    {
+      "id": "nikotin",
+      "title": "Nikotin"
+    },
+    {
+      "id": "selbstverletzung",
+      "title": "SVV"
+    },
+    {
+      "id": "substanzen",
+      "title": "Substanzen"
+    },
+    {
+      "id": "verhaltenssucht",
+      "title": "Verhaltenssucht"
+    },
+    {
+      "id": "medien",
+      "title": "Medien"
+    },
+    {
+      "id": "medikamente",
+      "title": "Medikamente"
+    },
+    {
+      "id": "sexualitaet",
+      "title": "Sexualität"
+    },
+    {
+      "id": "erkrankungen",
+      "title": "Chronische Erkrankungen"
+    }
+  ],
+  "items": [
+    {
+      "id": "ESS1",
+      "section_id": "essstoerung",
+      "domain": "eating",
+      "label": "Haben Sie öfter das Gefühl, dass Sie nicht kontrollieren können, wie viel und was Sie essen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ESS2",
+      "section_id": "essstoerung",
+      "domain": "eating",
+      "label": "Kreisen Ihre Gedanken oft um das Essen und haben Sie ständig Angst, Gewicht zuzunehmen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ESS3",
+      "section_id": "essstoerung",
+      "domain": "eating",
+      "label": "Essen Sie regelmäßig und ausgewogen (auch Obst und Gemüse, wenig Fastfood)?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "TRAUMA1",
+      "section_id": "trauma",
+      "domain": "trauma",
+      "label": "Haben Sie ein traumatisches Ereignis erlebt, in dem Sie oder jemand anderes von sexueller Gewalt bedroht waren?",
+      "type": "choice",
+      "option_set": "trauma_frequency",
+      "required": true
+    },
+    {
+      "id": "TRAUMA2",
+      "section_id": "trauma",
+      "domain": "trauma",
+      "label": "Wenn ja: Wie alt waren Sie bei Auftreten des für Sie schlimmsten Ereignisses?",
+      "type": "choice",
+      "option_set": "trauma_age",
+      "required": false
+    },
+    {
+      "id": "TRAUMA_VIOLENCE",
+      "section_id": "trauma",
+      "domain": "trauma",
+      "label": "Haben Sie selber oder als Zeuge/Zeugin einen gewalttätigen Angriff erlebt (körperlich angegriffen, angeschossen oder mit einer Schusswaffe bedroht werden, Stichverletzung zugefügt bekommen)?",
+      "type": "choice",
+      "option_set": "trauma_frequency",
+      "required": true
+    },
+    {
+      "id": "TRAUMA_JOB",
+      "section_id": "trauma",
+      "domain": "trauma",
+      "label": "Sind Sie im Rahmen einer beruflichen Tätigkeit (Polizei, Militär, Wachschutz o.ä.) körperlich angegriffen, angeschossen oder mit einer Schusswaffe bedroht worden?",
+      "type": "choice",
+      "option_set": "trauma_frequency",
+      "required": true
+    },
+    {
+      "id": "TRAUMA_WAR",
+      "section_id": "trauma",
+      "domain": "trauma",
+      "label": "Waren Sie zu einem Kampfeinsatz im Krieg, oder haben Sie sich in einem Kriegsgebiet aufgehalten?",
+      "type": "choice",
+      "option_set": "trauma_frequency",
+      "required": true
+    },
+    {
+      "id": "TRAUMA_CAPTIVITY",
+      "section_id": "trauma",
+      "domain": "trauma",
+      "label": "Waren Sie jemals in Gefangenschaft (z.B. Strafgefangener, Kriegsgefangener, Geisel), bzw. sind Sie jemals gefoltert worden?",
+      "type": "choice",
+      "option_set": "trauma_frequency",
+      "required": true
+    },
+    {
+      "id": "ALK1",
+      "section_id": "alkohol",
+      "domain": "alcohol",
+      "label": "Trinken Sie Alkohol?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ALK2",
+      "section_id": "alkohol",
+      "domain": "alcohol",
+      "label": "Wenn ja: Haben Sie jemals daran gedacht, weniger zu trinken?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ALK3",
+      "section_id": "alkohol",
+      "domain": "alcohol",
+      "label": "Haben Sie sich schon einmal darüber geärgert, dass Sie von anderen wegen Ihres Alkoholkonsums kritisiert wurden?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ALK4",
+      "section_id": "alkohol",
+      "domain": "alcohol",
+      "label": "Haben Sie sich jemals wegen Ihres Trinkens schuldig gefühlt?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "ALK5",
+      "section_id": "alkohol",
+      "domain": "alcohol",
+      "label": "Haben Sie jemals morgens als erstes Alkohol getrunken, um sich nervlich zu stabilisieren oder einen Kater loszuwerden?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "NIKOTIN1",
+      "section_id": "nikotin",
+      "domain": "nicotine",
+      "label": "Rauchen Sie (einschließlich E-Zigaretten)?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "NIKOTIN2",
+      "section_id": "nikotin",
+      "domain": "nicotine",
+      "label": "Wenn ja: Wieviele Zigaretten rauchen Sie pro Tag?",
+      "type": "choice",
+      "option_set": "cigarettes_per_day_bands",
+      "required": false
+    },
+    {
+      "id": "NIKOTIN3",
+      "section_id": "nikotin",
+      "domain": "nicotine",
+      "label": "Wann nach dem Aufstehen rauchen Sie Ihre erste Zigarette?",
+      "type": "choice",
+      "option_set": "first_cigarette",
+      "required": false
+    },
+    {
+      "id": "NIKOTIN4",
+      "section_id": "nikotin",
+      "domain": "nicotine",
+      "label": "Finden Sie es schwierig, an Orten, wo das Rauchen verboten ist, das Rauchen zu unterlassen?",
+      "type": "choice",
+      "option_set": "yes_no_lower",
+      "required": false
+    },
+    {
+      "id": "NIKOTIN5",
+      "section_id": "nikotin",
+      "domain": "nicotine",
+      "label": "Auf welche Zigarette würden Sie nicht verzichten wollen?",
+      "type": "choice",
+      "option_set": "which_cigarette",
+      "required": false
+    },
+    {
+      "id": "NIKOTIN6",
+      "section_id": "nikotin",
+      "domain": "nicotine",
+      "label": "Wie viele Zigaretten rauchen Sie im allgemeinen pro Tag?",
+      "type": "choice",
+      "option_set": "cigarettes_per_day_ftnd",
+      "required": false
+    },
+    {
+      "id": "NIKOTIN7",
+      "section_id": "nikotin",
+      "domain": "nicotine",
+      "label": "Rauchen Sie am Morgen im allgemeinen mehr als am Rest des Tages?",
+      "type": "choice",
+      "option_set": "yes_no_lower",
+      "required": false
+    },
+    {
+      "id": "NIKOTIN8",
+      "section_id": "nikotin",
+      "domain": "nicotine",
+      "label": "Kommt es vor, dass Sie rauchen, wenn Sie krank sind und tagsüber im Bett bleiben müssen?",
+      "type": "choice",
+      "option_set": "yes_no_lower",
+      "required": false
+    },
+    {
+      "id": "SV1",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Haben Sie sich jemals absichtlich verletzt oder Schmerzen zugefügt?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "SV2",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Hatten Sie in den letzten 7 Tagen Gedanken daran, sich das Leben zu nehmen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "SV_CURRENT",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Ist Ihre Belastung derzeit manchmal so hoch, dass Sie sich selber verletzen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "SUICIDE_PAST",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Haben Sie in der Vergangenheit schon einmal darüber nachgedacht, sich das Leben zu nehmen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "SUICIDE_ATTEMPT",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Haben Sie in der Vergangenheit schon einmal versucht, sich das Leben zu nehmen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "SUICIDE_CURRENT",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Ist Ihre Belastung derzeit so hoch, dass Sie manchmal darüber nachdenken, sich das Leben zu nehmen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "ANGER_ATTACK",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Haben Sie sich in der Vergangenheit jemals so wütend gefühlt, dass Sie jemand anderen angegriffen haben?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "HURT_OTHERS",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Haben Sie derzeit das Gefühl, andere verletzen zu wollen?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "CONVICTION",
+      "section_id": "selbstverletzung",
+      "domain": "self_harm",
+      "label": "Sind Sie jemals rechtskräftig verurteilt worden?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "DROGEN1",
+      "section_id": "substanzen",
+      "domain": "substances",
+      "label": "Nutzen Sie hin und wieder eine der folgenden Substanzen: Cannabis, Ecstasy, Kokain, GHB/GBL, Amphetamine, Ketamin, Crystal, LSD, 2CB?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "Sucht1",
+      "section_id": "verhaltenssucht",
+      "domain": "behavioral_addiction",
+      "label": "Haben Sie in den letzten 12 Monaten das Gefühl gehabt, ein bestimmtes Verhalten geradezu suchtartig auszuführen oder ist Ihnen gesagt worden, dass Sie süchtig nach diesem Verhalten seien?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "SEX2",
+      "section_id": "sexualitaet",
+      "domain": "sexuality",
+      "label": "Sind Sie in irgendeiner Form sexuell aktiv? Das kann Geschlechtsverkehr ebenso wie z.B. Selbstbefriedigung oder Petting sein.",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "SEX3",
+      "section_id": "sexualitaet",
+      "domain": "sexuality",
+      "label": "Gibt es Probleme oder haben Sie Schmerzen beim Sex?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": false
+    },
+    {
+      "id": "MEDIEN1",
+      "section_id": "medien",
+      "domain": "media",
+      "label": "Haben Sie den Eindruck, dass Ihre Nutzung von Smartphone, Internet oder sozialen Medien zu viel Raum in Ihrem Alltag einnimmt und andere Lebensbereiche (z.B. Schlaf, Arbeit, Partnerschaft, Freizeit) beeinträchtigt?",
+      "type": "choice",
+      "option_set": "agreement_5",
+      "required": true
+    },
+    {
+      "id": "MEDIEN2",
+      "section_id": "medien",
+      "domain": "media",
+      "label": "Wieviel Zeit verbringen Sie durchschnittlich am Tag am Smartphone/Tablet?",
+      "type": "choice",
+      "option_set": "smartphone_hours",
+      "required": true
+    },
+    {
+      "id": "MEDIEN3",
+      "section_id": "medien",
+      "domain": "media",
+      "label": "Womit verbringen Sie die meiste Zeit?",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "MEDIK_OPIATE",
+      "section_id": "medikamente",
+      "domain": "medication",
+      "label": "Werden Sie mit Opiaten behandelt oder nehmen sie diese ohne Verordnung ein (z.B. Fentanylpflaster, Morphine)?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "MEDIK_BENZO",
+      "section_id": "medikamente",
+      "domain": "medication",
+      "label": "Werden Sie mit Benzodiazepinen behandelt oder nehmen sie diese ohne Verordnung ein (z.B. Tavor, Diazepam)?",
+      "type": "choice",
+      "option_set": "yes_no",
+      "required": true
+    },
+    {
+      "id": "Q13_1",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "keine chronischen Erkrankungen",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_2",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Herzerkrankung (z.B.Herzinfarkt)",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_3",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Bluthochdruck",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_4",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Beinschmerz bei Laufen",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_5",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Lungenerkrankung (z.B. Asthma)",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_6",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Diabetes",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_7",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Nierenerkrankung",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_8",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Lebererkrankung",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_9",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Bluterkrankungen (z.B. Anämie),",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_10",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Schlaganfall",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_11",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Nervenerkrankung (z.B. Parkinson)",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_12",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Krebs (in den letzten 5 Jahren)",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_13",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Arthritis (z.B. Rheuma)",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_14",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Arthrose (z.B. Gelenkabnutzung)",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_15",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Magen-Darm-Erkrankungen",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_16",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Hauterkrankungen",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_17",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Rückenschmerzen",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_18",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Chronische Schmerzerkrankung",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_19",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Depression",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_20",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Angststörung",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_21",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Suchterkrankung",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_22",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Somatoforme Störung (unerklärte körperliche Beschwerden)",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_23",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Persönlichkeitsstörung",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_24",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "Schizophrenie",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    },
+    {
+      "id": "Q13_25",
+      "section_id": "erkrankungen",
+      "domain": "erkrankungen",
+      "label": "sonstige",
+      "type": "choice",
+      "required": true,
+      "option_set": "yes_no"
+    }
+  ]
+}

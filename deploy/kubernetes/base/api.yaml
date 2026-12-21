@@ -1,0 +1,165 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: prom
+  labels:
+    app: api
+    app.kubernetes.io/part-of: prom
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: prom/apps-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: CONFIG_PATH
+              value: /config/api.yaml
+            - name: DATA_ROOT
+              value: /data
+            - name: GI_PS_ROOT
+              value: /app/vendor/gi_ps
+            - name: INGEST_WATCH_DIR
+              value: /ingest-in
+            - name: AUTH_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: AUTH_MODE
+            - name: SURVEY_PUBLIC_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: SURVEY_PUBLIC_BASE_URL
+            - name: OLLAMA_BASE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: OLLAMA_BASE_URL
+            - name: EMBEDDING_PROVIDER
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: EMBEDDING_PROVIDER
+            - name: EMBEDDING_MODEL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: EMBEDDING_MODEL
+            - name: EMBEDDING_ALLOW_HASH_FALLBACK
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: EMBEDDING_ALLOW_HASH_FALLBACK
+            - name: LLM_PROVIDER
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: LLM_PROVIDER
+            - name: LLM_MODEL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: LLM_MODEL
+            - name: ENTRA_TENANT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: ENTRA_TENANT_ID
+            - name: AUTH_AUDIENCE
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: AUTH_AUDIENCE
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: DATABASE_URL
+                  optional: true
+            - name: QDRANT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: QDRANT_URL
+                  optional: true
+            - name: NEO4J_BOLT_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: NEO4J_BOLT_URL
+                  optional: true
+            - name: NEO4J_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: prom-runtime
+                  key: NEO4J_USER
+                  optional: true
+            - name: NEO4J_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: prom-auth
+                  key: NEO4J_PASSWORD
+                  optional: true
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+            - name: data
+              mountPath: /data
+            - name: ingest-in
+              mountPath: /ingest-in
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+      volumes:
+        - name: config
+          configMap:
+            name: api-config
+        - name: data
+          persistentVolumeClaim:
+            claimName: prom-data
+        - name: ingest-in
+          persistentVolumeClaim:
+            claimName: prom-ingest-in
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: prom
+  labels:
+    app: api
+spec:
+  selector:
+    app: api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

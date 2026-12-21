@@ -1,0 +1,30 @@
+#!/bin/sh
+set -e
+
+CONFIG_PATH="/usr/share/nginx/html/config.js"
+
+export API_BASE_URL="${API_BASE_URL:-}"
+export AUTH_MODE="${AUTH_MODE:-msal}"
+export TENANT_ID="${TENANT_ID:-}"
+export CLIENT_ID="${CLIENT_ID:-}"
+export API_SCOPE="${API_SCOPE:-}"
+export REDIRECT_URI="${REDIRECT_URI:-}"
+export CHAT_APP_URL="${CHAT_APP_URL:-http://localhost:3000}"
+export PATIENT_APP_URL="${PATIENT_APP_URL:-http://localhost:3002}"
+export SETTINGS_APP_URL="${SETTINGS_APP_URL:-http://localhost:3001}"
+
+envsubst '$API_BASE_URL $AUTH_MODE $TENANT_ID $CLIENT_ID $API_SCOPE $REDIRECT_URI $CHAT_APP_URL $PATIENT_APP_URL $SETTINGS_APP_URL' <<'EOF' > "$CONFIG_PATH"
+window.__ENV__ = {
+  API_BASE_URL: "$API_BASE_URL",
+  AUTH_MODE: "$AUTH_MODE",
+  TENANT_ID: "$TENANT_ID",
+  CLIENT_ID: "$CLIENT_ID",
+  API_SCOPE: "$API_SCOPE",
+  REDIRECT_URI: "$REDIRECT_URI",
+  CHAT_APP_URL: "$CHAT_APP_URL",
+  PATIENT_APP_URL: "$PATIENT_APP_URL",
+  SETTINGS_APP_URL: "$SETTINGS_APP_URL"
+};
+EOF
+
+exec nginx -g 'daemon off;'

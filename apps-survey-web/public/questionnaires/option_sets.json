@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "description": "Wiederverwendbare Antwortoptionen. Jede Option hat immer value + label (optional label_short).",
+  "sets": {
+    "yes_no": {
+      "title": "Ja / Nein",
+      "options": [
+        {
+          "value": 1,
+          "label": "Ja"
+        },
+        {
+          "value": 0,
+          "label": "Nein"
+        }
+      ]
+    },
+    "yes_no_lower": {
+      "title": "ja / nein",
+      "options": [
+        {
+          "value": 1,
+          "label": "ja"
+        },
+        {
+          "value": 0,
+          "label": "nein"
+        }
+      ]
+    },
+    "promis_global_health": {
+      "title": "PROMIS globale Gesundheit",
+      "options": [
+        {
+          "value": 5,
+          "label": "Ausgezeichnet"
+        },
+        {
+          "value": 4,
+          "label": "Sehr gut"
+        },
+        {
+          "value": 3,
+          "label": "Gut"
+        },
+        {
+          "value": 2,
+          "label": "Mittelmässig"
+        },
+        {
+          "value": 1,
+          "label": "Schlecht"
+        }
+      ]
+    },
+    "promis_ability": {
+      "title": "PROMIS Fähigkeit / Alltag",
+      "options": [
+        {
+          "value": 5,
+          "label": "Vollständig"
+        },
+        {
+          "value": 4,
+          "label": "Grösstenteils"
+        },
+        {
+          "value": 3,
+          "label": "Mässig"
+        },
+        {
+          "value": 2,
+          "label": "Ein wenig"
+        },
+        {
+          "value": 1,
+          "label": "Überhaupt nicht"
+        }
+      ]
+    },
+    "promis_fatigue": {
+      "title": "PROMIS Erschöpfung",
+      "options": [
+        {
+          "value": 1,
+          "label": "Keine"
+        },
+        {
+          "value": 2,
+          "label": "Leicht"
+        },
+        {
+          "value": 3,
+          "label": "Mittel"
+        },
+        {
+          "value": 4,
+          "label": "Schwer"
+        },
+        {
+          "value": 5,
+          "label": "Sehr schwer"
+        }
+      ]
+    },
+    "promis_frequency": {
+      "title": "PROMIS Häufigkeit",
+      "options": [
+        {
+          "value": 1,
+          "label": "Nie"
+        },
+        {
+          "value": 2,
+          "label": "Selten"
+        },
+        {
+          "value": 3,
+          "label": "Manchmal"
+        },
+        {
+          "value": 4,
+          "label": "Oft"
+        },
+        {
+          "value": 5,
+          "label": "Immer"
+        }
+      ]
+    },
+    "ability_difficulty": {
+      "title": "Körperliche Funktion (Schwierigkeit)",
+      "options": [
+        {
+          "value": 1,
+          "label": "unfähig",
+          "label_short": "unfähig"
+        },
+        {
+          "value": 2,
+          "label": "mit großen Schwierigkeiten",
+          "label_short": "große Schwierigkeiten"
+        },
+        {
+          "value": 3,
+          "label": "mit einigen Schwierigkeiten",
+          "label_short": "einige Schwierigkeiten"
+        },
+        {
+          "value": 4,
+          "label": "mit geringen Schwierigkeiten",
+          "label_short": "geringe Schwierigkeiten"
+        },
+        {
+          "value": 5,
+          "label": "ohne Schwierigkeiten",
+          "label_short": "ohne Schwierigkeiten"
+        }
+      ]
+    },
+    "intensity_5": {
+      "title": "Intensität 5-stufig",
+      "options": [
+        {
+          "value": 1,
+          "label": "gar nicht"
+        },
+        {
+          "value": 2,
+          "label": "wenig"
+        },
+        {
+          "value": 3,
+          "label": "einigermaßen"
+        },
+        {
+          "value": 4,
+          "label": "ziemlich"
+        },
+        {
+          "value": 5,
+          "label": "sehr"
+        }
+      ]
+    },
+    "frequency_5": {
+      "title": "Häufigkeit 5-stufig",
+      "options": [
+        {
+          "value": 1,
+          "label": "nie"
+        },
+        {
+          "value": 2,
+          "label": "selten"
+        },
+        {
+          "value": 3,
+          "label": "manchmal"
+        },
+        {
+          "value": 4,
+          "label": "oft"
+        },
+        {
+          "value": 5,
+          "label": "immer"
+        }
+      ]
+    },
+    "sss8": {
+      "title": "SSS-8 Beschwerdestärke",
+      "options": [
+        {
+          "value": 0,
+          "label": "Überhaupt nicht",
+          "label_short": "gar nicht"
+        },
+        {
+          "value": 1,
+          "label": "Wenig",
+          "label_short": "wenig"
+        },
+        {
+          "value": 2,
+          "label": "Einigermaßen",
+          "label_short": "mittelmäßig"
+        },
+        {
+          "value": 3,
+          "label": "Stark",
+          "label_short": "stark"
+        },
+        {
+          "value": 4,
+          "label": "Sehr stark",
+          "label_short": "sehr stark"
+        }
+      ]
+    },
+    "scl_k9": {
+      "title": "SCL-K-9 Belastungsgrad (0–4)",
+      "options": [
+        {
+          "value": 0,
+          "label": "überhaupt nicht",
+          "label_short": "0"
+        },
+        {
+          "value": 1,
+          "label": "ein wenig",
+          "label_short": "1"
+        },
+        {
+          "value": 2,
+          "label": "ziemlich",
+          "label_short": "2"
+        },
+        {
+          "value": 3,
+          "label": "stark",
+          "label_short": "3"
+        },
+        {
+          "value": 4,
+          "label": "sehr stark",
+          "label_short": "4"
+        }
+      ]
+    },
+    "scale_0_10": {
+      "title": "Skala 0–10",
+      "options": [
+        {
+          "value": 0,
+          "label": "0"
+        },
+        {
+          "value": 1,
+          "label": "1"
+        },
+        {
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "value": 3,
+          "label": "3"
+        },
+        {
+          "value": 4,
+          "label": "4"
+        },
+        {
+          "value": 5,
+          "label": "5"
+        },
+        {
+          "value": 6,
+          "label": "6"
+        },
+        {
+          "value": 7,
+          "label": "7"
+        },
+        {
+          "value": 8,
+          "label": "8"
+        },
+        {
+          "value": 9,
+          "label": "9"
+        },
+        {
+          "value": 10,
+          "label": "10"
+        }
+      ]
+    },
+    "trauma_frequency": {
+      "title": "Trauma-Häufigkeit",
+      "options": [
+        {
+          "value": 0,
+          "label": "Nein"
+        },
+        {
+          "value": 1,
+          "label": "Einmalig"
+        },
+        {
+          "value": 2,
+          "label": "Mehrmals"
+        },
+        {
+          "value": 3,
+          "label": "Über einen längeren Zeitraum gehäuft"
+        }
+      ]
+    },
+    "trauma_age": {
+      "title": "Alter bei schlimmstem Ereignis",
+      "options": [
+        {
+          "value": 1,
+          "label": "≤ 6 Jahre"
+        },
+        {
+          "value": 2,
+          "label": "7-12 Jahre"
+        },
+        {
+          "value": 3,
+          "label": "13-17 Jahre"
+        },
+        {
+          "value": 4,
+          "label": "≥ 18 Jahre"
+        }
+      ]
+    },
+    "cigarettes_per_day_bands": {
+      "title": "Zigaretten pro Tag (Bänder)",
+      "options": [
+        {
+          "value": 1,
+          "label": "1-10"
+        },
+        {
+          "value": 2,
+          "label": "11-20"
+        },
+        {
+          "value": 3,
+          "label": "21-30"
+        },
+        {
+          "value": 4,
+          "label": ">30"
+        }
+      ]
+    },
+    "first_cigarette": {
+      "title": "Erste Zigarette nach dem Aufstehen",
+      "options": [
+        {
+          "value": 3,
+          "label": "nach 5 Minuten",
+          "label_short": "innerhalb 5 Min."
+        },
+        {
+          "value": 2,
+          "label": "nach 6 - 30 Minuten",
+          "label_short": "6–30 Min."
+        },
+        {
+          "value": 1,
+          "label": "nach 31 - 60 Minuten",
+          "label_short": "31–60 Min."
+        },
+        {
+          "value": 0,
+          "label": "nach mehr als 60 Minuten",
+          "label_short": "nach 60 Min."
+        }
+      ]
+    },
+    "which_cigarette": {
+      "title": "Wichtigste Zigarette",
+      "options": [
+        {
+          "value": 1,
+          "label": "die erste am Morgen"
+        },
+        {
+          "value": 0,
+          "label": "andere"
+        }
+      ]
+    },
+    "cigarettes_per_day_ftnd": {
+      "title": "Zigaretten pro Tag (FTND-Richtung)",
+      "options": [
+        {
+          "value": 3,
+          "label": "31 und mehr",
+          "label_short": "31 oder mehr"
+        },
+        {
+          "value": 2,
+          "label": "21 - 30",
+          "label_short": "21–30"
+        },
+        {
+          "value": 1,
+          "label": "11-20",
+          "label_short": "11–20"
+        },
+        {
+          "value": 0,
+          "label": "bis 10",
+          "label_short": "bis 10"
+        }
+      ]
+    },
+    "agreement_5": {
+      "title": "Zustimmung 5-stufig",
+      "options": [
+        {
+          "value": 0,
+          "label": "trifft gar nicht zu"
+        },
+        {
+          "value": 1,
+          "label": "trifft eher nicht zu"
+        },
+        {
+          "value": 2,
+          "label": "teils / teils"
+        },
+        {
+          "value": 3,
+          "label": "trifft eher zu"
+        },
+        {
+          "value": 4,
+          "label": "trifft völlig zu"
+        }
+      ]
+    },
+    "opd_sf_agreement": {
+      "title": "OPD-SF Zustimmung",
+      "options": [
+        {
+          "value": 0,
+          "label": "trifft gar nicht zu"
+        },
+        {
+          "value": 1,
+          "label": "trifft eher nicht zu"
+        },
+        {
+          "value": 2,
+          "label": "trifft teils /teils zu"
+        },
+        {
+          "value": 3,
+          "label": "trifft eher zu"
+        },
+        {
+          "value": 4,
+          "label": "trifft völlig zu"
+        }
+      ]
+    },
+    "smartphone_hours": {
+      "title": "Smartphone-Zeit pro Tag",
+      "options": [
+        {
+          "value": 0,
+          "label": "unter 1 Stunde"
+        },
+        {
+          "value": 1,
+          "label": "1–2 Stunden"
+        },
+        {
+          "value": 2,
+          "label": "2–3 Stunden"
+        },
+        {
+          "value": 3,
+          "label": "3–5 Stunden"
+        },
+        {
+          "value": 4,
+          "label": "mehr als 5 Stunden"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+api_base_url: "http://api:8080"
+watch_dir: /ingest-in
+# index.json Einträge: { "id", "text", "patient_number?", "pdf_ref?" }
+embedding_dim: 8
